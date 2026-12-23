@@ -29,3 +29,7 @@ The standalone v6.2 HTML passed offline About open and close and Dortmund search
 ## v6.3 Contact link
 
 The new header contact link was checked at 1280, 390 and 320 CSS pixels. It points to the same email address as the footer. Search, the 140 listed cards, and narrow-screen layout remained functional. The registry is byte-identical to v6.2; no additional source validation is implied.
+
+## v6.4 result counter
+
+Verified the dynamically calculated visible/total count on first load, PD search, filtering, empty state and reset at 1280, 390 and 320 CSS pixels. Registry unchanged; no additional source validation implied.

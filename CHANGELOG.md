@@ -17,3 +17,7 @@ Shorter About text only. Registry and search behavior unchanged.
 ## v6.3
 
 - Added a direct Contact email link in the header, accessible without scrolling. The footer contact and registry remain unchanged.
+
+## v6.4
+
+- Made the current search result count more prominent and dynamic (Showing X of Y datasets), with responsive layout on small screens.

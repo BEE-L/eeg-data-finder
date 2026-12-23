@@ -230,7 +230,7 @@ function draw(){
  const sort=$('big').checked||words.some(w=>['large','largest'].includes(w))
  if(!sort&&(pop.includes(healthy)||words.some(w=>['healthy','hc','controls'].includes(w))))found.sort((x,y)=>Number(y.ref)-Number(x.ref))
  if(sort)found.sort((x,y)=>Number(y.r.people||-1)-Number(x.r.people||-1))
- $('count').textContent=found.length+(found.length===1?' dataset':' datasets')+(sort?' · by people':'')
+ $('count').textContent='Showing '+found.length+' of '+rows.length+' datasets'
  $('note').textContent=(pop.includes(archive)||words.includes('epilepsy'))&&found.some(o=>o.p.includes(archive))?'Mixed archives may include epilepsy. Counts cover all referrals. Verify diagnoses.':''
  let last=''
  $('list').innerHTML=found.map(o=>{const section=o.p.includes(archive)?archive:o.ref&&(pop.includes(healthy)||words.some(w=>['healthy','hc','controls'].includes(w)))?'Reference cohorts':o.r.section
