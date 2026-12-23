@@ -53,6 +53,8 @@ Know a relevant dataset, spotted a correction, or have a suggestion? I'd love to
 BEE-Lab · Tel Aviv Sourasky Medical Center (Ichilov)  
 [vereddan@tlvmc.gov.il](mailto:vereddan@tlvmc.gov.il)
 
+Built in collaboration with OpenAI Codex.
+
 ---
 
 <sub>Release: v6.2 · [Changelog](CHANGELOG.md) · [Maintenance and updates](MAINTENANCE.md)</sub>
