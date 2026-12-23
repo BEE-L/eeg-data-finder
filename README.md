@@ -10,9 +10,7 @@ A lightweight web application for discovering publicly available EEG and related
 
 **140 dataset releases** &nbsp;·&nbsp; **119 open routes** &nbsp;·&nbsp; **21 controlled-access routes**
 
-[Dataset registry](datasets.csv) · [Evidence & quality checks](QA.md) · [Maintenance guide](MAINTENANCE.md)
-
-<!-- Add the verified live website URL here after deployment. -->
+**[Visit EEG Data Finder](https://bee-l.github.io/eeg-data-finder/)** · [Dataset registry](datasets.csv) · [Maintenance guide](MAINTENANCE.md)
 
 </div>
 
