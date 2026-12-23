@@ -6,11 +6,13 @@
 
 **Find the right EEG dataset for your next research question.**
 
-A curated, searchable catalog of publicly available EEG and related neurophysiology datasets for clinical neuroscience research.
+A lightweight web application for discovering publicly available EEG and related neurophysiology datasets for clinical neuroscience research.
 
 **140 dataset releases** &nbsp;·&nbsp; **119 open routes** &nbsp;·&nbsp; **21 controlled-access routes**
 
-[Explore the catalog](index.html) · [Dataset registry](datasets.csv) · [Maintenance guide](MAINTENANCE.md)
+[Dataset registry](datasets.csv) · [Evidence & quality checks](QA.md) · [Maintenance guide](MAINTENANCE.md)
+
+<!-- Add the verified live website URL here after deployment. -->
 
 </div>
 
@@ -27,19 +29,21 @@ EEG Data Finder brings scattered research datasets into one simple interface, so
 - **Compare cohorts:** reported sample sizes, age and sex, diagnoses, recording protocols, clinical measures and original providers.
 - **Go to the evidence:** source publications, selected studies using the data, and citation dashboards where available.
 
-## Get started
+## Using the website
 
-1. Open [`index.html`](index.html) in GitHub and download the raw file.
-2. Open the file in any modern browser. The catalog works offline; external source links require internet.
-3. Search or combine filters to find datasets relevant to your question.
+Search by dataset, diagnosis or clinical measure, then combine filters to narrow the results. Open a dataset’s details to check protocols, access requirements, source publications and related studies.
 
-Try `PD clinical scores`, `healthy eyes open age`, `AD MCI` or `DBS`.
+Try `PD clinical scores`, `healthy eyes open age`, `AD MCI` or `DBS`. No download or account is needed to browse the catalog. Individual data providers may require access approval.
 
 ## A note on the data
 
 The catalog includes externally available releases, including those requiring an application or data-use agreement. It does not host the EEG recordings or patient-level data. Releases may overlap, and a reported count may refer to people, recordings, files or sessions. Check the original sources, verification scope and access terms before analysis.
 
 For details about review coverage and unresolved source checks, see [QA & evidence](QA.md).
+
+## About this repository
+
+This repository contains the source code for EEG Data Finder and the curated dataset registry that powers the website. The lightweight static interface is built with HTML, CSS and JavaScript. See [MAINTENANCE.md](MAINTENANCE.md) for how to contribute dataset records, rebuild the site, and run its tests.
 
 ## Help improve the catalog
 
@@ -51,4 +55,4 @@ BEE-Lab · Tel Aviv Sourasky Medical Center (Ichilov)
 
 ---
 
-<sub>Current review release: v6.2 · [Changelog](CHANGELOG.md) · [Maintenance and updates](MAINTENANCE.md)</sub>
+<sub>Release: v6.2 · [Changelog](CHANGELOG.md) · [Maintenance and updates](MAINTENANCE.md)</sub>
