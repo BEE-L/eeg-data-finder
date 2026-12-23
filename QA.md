@@ -25,3 +25,7 @@ The v6 registry is byte-identical. This is a display update with no new literatu
 
 ## About update
 The standalone v6.2 HTML passed offline About open and close and Dortmund search tests at 1280, 390 and 320 CSS pixels in Chromium. HTML outside About was byte-identical. The full regression log and screenshots are from v6.1.
+
+## v6.3 Contact link
+
+The new header contact link was checked at 1280, 390 and 320 CSS pixels. It points to the same email address as the footer. Search, the 140 listed cards, and narrow-screen layout remained functional. The registry is byte-identical to v6.2; no additional source validation is implied.

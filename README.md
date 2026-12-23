@@ -55,4 +55,4 @@ Built in collaboration with OpenAI Codex.
 
 ---
 
-<sub>Release: v6.2 · [Changelog](CHANGELOG.md) · [Maintenance and updates](MAINTENANCE.md)</sub>
+<sub>Release: v6.3 · [Changelog](CHANGELOG.md) · [Maintenance and updates](MAINTENANCE.md)</sub>

@@ -69,3 +69,7 @@ footer p{font-size:13px;margin-top:9px}
 .full b{color:#385269}
 
 @media(max-width:650px){dl>div{grid-template-columns:max(7.8em,30%) minmax(0,1fr);font-size:12px}dt{overflow-wrap:normal}} @media(max-width:300px){dl>div{display:block}}
+header{flex-wrap:wrap}
+.contact-link{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 13px;color:#006658;background:#fff;border:1px solid #83aaa3;border-radius:8px;font-size:14px;text-decoration:none}
+.contact-link:hover,.contact-link:focus-visible{background:#e8f5f2;text-decoration:underline}
+@media(max-width:360px){header{gap:6px}header b{padding-right:6px}header h1{font-size:16px}.contact-link{padding:0 8px}}

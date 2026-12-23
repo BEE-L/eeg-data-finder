@@ -13,3 +13,7 @@
 
 ## v6.2
 Shorter About text only. Registry and search behavior unchanged.
+
+## v6.3
+
+- Added a direct Contact email link in the header, accessible without scrolling. The footer contact and registry remain unchanged.
