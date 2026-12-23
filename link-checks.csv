@@ -1,0 +1,418 @@
+id,role,url,page_check
+HEEDB 4.1,data,https://bdsp.io/content/harvard-eeg-db/4.1/,Page returned
+HEEDB 4.1,source,https://registry.opendata.aws/bdsp-harvard-eeg/,URL format only
+HEEDB 4.1,paper,https://doi.org/10.1111/epi.18487,Unconfirmed
+BDSP Neurotech 1.0,data,https://www.bdsp.io/content/nf89816gtxbon11kbr9a/1.0/,Page returned
+BDSP Neurotech 1.0,reference,https://github.com/bdsp-core/Neurotech-EEG-Wrangling/blob/main/manuscript-materials/manuscript-draft.md,URL format only
+nm000181,data,https://www.nemar.org/dataset/nm000181,Page returned
+nm000181,paper,https://doi.org/10.3389/fnins.2021.755817,Unconfirmed
+nm000181,manifest,https://data.nemar.org/nm000181/v1.0.0/manifest.json,URL format only
+TUEG 2.0.2,data,https://isip.piconepress.com/projects/nedc/html/tuh_eeg/,Page returned
+TUEG 2.0.2,paper,https://doi.org/10.3389/fnins.2016.00196,Unconfirmed
+TUAB 3.0.1,data,https://isip.piconepress.com/projects/nedc/html/tuh_eeg/,Page returned
+TUAB 3.0.1,reuse,https://doi.org/10.1186/s13064-026-00256-7,Unconfirmed
+TUAR 3.0.1,data,https://isip.piconepress.com/projects/nedc/html/tuh_eeg/,Page returned
+TUAR 3.0.1,reuse,https://pmc.ncbi.nlm.nih.gov/articles/PMC10844293/,Page returned
+TUSL 2.0.1,data,https://isip.piconepress.com/projects/nedc/html/tuh_eeg/,Page returned
+BDSP morgoth1 1.0.0,data,https://www.bdsp.io/content/morgoth1/1.0.0/,Page returned
+BDSP morgoth1 1.0.0,paper,https://pubmed.ncbi.nlm.nih.gov/42642264/,Page returned
+TUEV 2.0.1,data,https://isip.piconepress.com/projects/nedc/html/tuh_eeg/,Page returned
+TUEV 2.0.1,reuse,https://doi.org/10.1080/27706710.2026.2773855,Unconfirmed
+TUEP v3.1.0,data,https://isip.piconepress.com/projects/nedc/html/tuh_eeg/,Page returned
+TUEP v3.1.0,reuse,https://www.mdpi.com/2079-7737/15/23/2274,Page returned
+TUEP v3.1.0,reference,https://isip.piconepress.com/conferences/ieee_spmb/2022/papers/l01_05_slides.pdf#page=10,URL format only
+ds005873,data,https://openneuro.org/datasets/ds005873,Portal shell only
+ds005873,source,https://nemar.org/dataset/on005873,URL format only
+ds005873,paper,https://doi.org/10.1038/s41597-025-05580-x,Unconfirmed
+ds005873,manifest,https://s3.amazonaws.com/openneuro.org/?list-type=2&prefix=ds005873%2F,URL format only
+Zenodo 4940267 / nm001121,data,https://www.nemar.org/dataset/nm001121,Page returned
+Zenodo 4940267 / nm001121,paper,https://doi.org/10.1038/sdata.2019.39,Unconfirmed
+Zenodo 4940267 / nm001121,manifest,https://data.nemar.org/nm001121/v1.0.1/manifest.json,URL format only
+ds003555,data,https://openneuro.org/datasets/ds003555,Portal shell only
+ds003555,source,https://nemar.org/dataset/on003555,URL format only
+ds003555,paper,https://pmc.ncbi.nlm.nih.gov/articles/PMC8042248/,Page returned
+ds003555,manifest,https://s3.amazonaws.com/openneuro.org/?list-type=2&prefix=ds003555%2F,URL format only
+chbmit 1.0.0,data,https://physionet.org/content/chbmit/1.0.0/,Page returned
+chbmit 1.0.0,paper,https://hdl.handle.net/1721.1/54669,Unconfirmed
+chbmit 1.0.0,reuse,https://www.mdpi.com/1424-8220/26/3/863,Page returned
+chbmit 1.0.0,reuse,https://www.mdpi.com/2079-9292/15/21/5070,Page returned
+siena-scalp-eeg,data,https://physionet.org/content/siena-scalp-eeg/1.0.0/,Page returned
+siena-scalp-eeg,source,https://nemar.org/dataset/nm000385,URL format only
+siena-scalp-eeg,paper,https://doi.org/10.3390/pr8070846,Unconfirmed
+siena-scalp-eeg,reuse,https://www.mdpi.com/1424-8220/26/3/863,Page returned
+siena-scalp-eeg,reference,https://pmc.ncbi.nlm.nih.gov/articles/PMC12489712/,URL format only
+TUSZ 2.0.6,data,https://isip.piconepress.com/projects/nedc/html/tuh_eeg/,Page returned
+TUSZ 2.0.6,paper,https://arxiv.org/abs/1801.08085,Page returned
+TUSZ 2.0.6,reuse,https://www.mdpi.com/2227-9059/11/9/2370,Page returned
+TUSZ 2.0.6,reference,https://pmc.ncbi.nlm.nih.gov/articles/PMC12489712/,URL format only
+nm001001,data,https://nemar.org/dataset/nm001001,Page returned
+nm001001,source,https://doi.org/10.5061/dryad.xsj3tx99w,URL format only
+nm001001,paper,https://doi.org/10.1212/WNL.0000000000009439,Unconfirmed
+vEpiSet,data,https://doi.org/10.6084/m9.figshare.28069568.v2,Automated request returned 403
+vEpiSet,paper,https://doi.org/10.1038/s41597-025-04572-1,Unconfirmed
+CHSZ,data,https://zenodo.org/records/19333249,Automated request returned 403
+CHSZ,paper,https://doi.org/10.1088/1741-2552/ad0859,Unconfirmed
+CHSZ,reuse,https://doi.org/10.1093/nsr/nwaf086,Unconfirmed
+Cyclops 2.0,data,https://bdsp.io/content/cyclops/2.0/,Page returned
+ds004789,data,https://openneuro.org/datasets/ds004789,Portal shell only
+ds004789,source,https://nemar.org/dataset/on004789,Page returned
+ds004789,manifest,https://s3.amazonaws.com/openneuro.org/?list-type=2&prefix=ds004789%2F,URL format only
+ds005398,data,https://openneuro.org/datasets/ds005398,Portal shell only
+ds005398,source,https://nemar.org/dataset/on005398,URL format only
+ds005398,paper,https://doi.org/10.1111/epi.18545,Unconfirmed
+ds005398,manifest,https://s3.amazonaws.com/openneuro.org/?list-type=2&prefix=ds005398%2F,URL format only
+nm000362,data,https://www.nemar.org/dataset/nm000362,Page returned
+nm000362,paper,https://doi.org/10.1002/ana.25304,Unconfirmed
+nm000362,manifest,https://data.nemar.org/nm000362/v1.0.2/manifest.json,URL format only
+ds004080,data,https://openneuro.org/datasets/ds004080,Portal shell only
+ds004080,source,https://nemar.org/dataset/on004080,Page returned
+ds004080,paper,https://doi.org/10.1038/s41593-023-01272-0,Page returned
+ds004080,manifest,https://s3.amazonaws.com/openneuro.org/?list-type=2&prefix=ds004080%2F,URL format only
+ds004100,data,https://openneuro.org/datasets/ds004100,Portal shell only
+ds004100,source,https://nemar.org/dataset/on004100,URL format only
+ds004100,paper,https://pmc.ncbi.nlm.nih.gov/articles/PMC10232272/,Page returned
+ds004100,reuse,https://onlinelibrary.wiley.com/doi/10.1111/epi.18128,Page returned
+ds004100,reuse,https://www.sciencedirect.com/science/article/pii/S0169260724004760,Unconfirmed
+ds004100,manifest,https://s3.amazonaws.com/openneuro.org/?list-type=2&prefix=ds004100%2F,URL format only
+nm000276,data,https://nemar.org/dataset/nm000276?v=v1.0.0,Page returned
+nm000276,paper,https://arxiv.org/abs/2506.20354,Page returned
+nm000276,manifest,https://data.nemar.org/nm000276/v1.0.0/manifest.json,URL format only
+ds003876,data,https://openneuro.org/datasets/ds003876,Portal shell only
+ds003876,source,https://nemar.org/dataset/on003876,URL format only
+ds003876,paper,https://pmc.ncbi.nlm.nih.gov/articles/PMC10232272/,Page returned
+ds003876,reference,https://doi.org/10.1093/brain/awac300,URL format only
+ds003876,manifest,https://s3.amazonaws.com/openneuro.org/?list-type=2&prefix=ds003876%2F,URL format only
+ds003029,data,https://openneuro.org/datasets/ds003029,Portal shell only
+ds003029,source,https://nemar.org/dataset/on003029,URL format only
+ds003029,paper,https://pmc.ncbi.nlm.nih.gov/articles/PMC10232272/,Page returned
+ds003029,reference,https://doi.org/10.1038/s41593-021-00901-w,URL format only
+ds003029,manifest,https://s3.amazonaws.com/openneuro.org/?list-type=2&prefix=ds003029%2F,URL format only
+nm000402,data,https://www.nemar.org/dataset/nm000402?v=v1.0.0,Page returned
+nm000402,manifest,https://data.nemar.org/nm000402/v1.0.0/manifest.json,URL format only
+ds004944,data,https://openneuro.org/datasets/ds004944,Portal shell only
+ds004944,source,https://nemar.org/dataset/on004944,Page returned
+ds004944,paper,https://doi.org/10.1038/s41467-024-47495-y,URL format only
+ds004944,reference,https://doi.org/10.1038/s41467-024-47495-y,URL format only
+ds004944,manifest,https://s3.amazonaws.com/openneuro.org/?list-type=2&prefix=ds004944%2F,URL format only
+Pennsieve 662 / nm000454,data,https://nemar.org/dataset/nm000454?v=v1.0.2,Page returned
+Pennsieve 662 / nm000454,paper,https://doi.org/10.1038/s41597-025-06075-5,Unconfirmed
+Pennsieve 662 / nm000454,manifest,https://data.nemar.org/nm000454/v1.0.0/manifest.json,URL format only
+ds004752,data,https://openneuro.org/datasets/ds004752,Portal shell only
+ds004752,source,https://nemar.org/dataset/on004752,Page returned
+ds004752,paper,https://doi.org/10.7554/eLife.78677,Unconfirmed
+ds004752,manifest,https://s3.amazonaws.com/openneuro.org/?list-type=2&prefix=ds004752%2F,URL format only
+ds004194,data,https://openneuro.org/datasets/ds004194,Portal shell only
+ds004194,source,https://nemar.org/dataset/on004194,Page returned
+ds004194,paper,https://doi.org/10.1523/JNEUROSCI.1812-21.2022,Unconfirmed
+ds004194,manifest,https://data.nemar.org/on004194/v1.0.0/manifest.json,URL format only
+DANDI 000055 / nm000358,data,https://www.nemar.org/dataset/nm000358?v=v1.0.2,Page returned
+DANDI 000055 / nm000358,paper,https://doi.org/10.1523/ENEURO.0007-21.2021,Unconfirmed
+DANDI 000055 / nm000358,manifest,https://data.nemar.org/nm000358/v1.0.2/manifest.json,URL format only
+ds007095,data,https://openneuro.org/datasets/ds007095,Portal shell only
+ds007095,source,https://nemar.org/dataset/on007095,Page returned
+ds007095,paper,https://doi.org/10.3389/fnins.2026.1815732,Unconfirmed
+ds007095,manifest,https://data.nemar.org/on007095/v1.0.0/manifest.json,URL format only
+ds006065,data,https://openneuro.org/datasets/ds006065,Portal shell only
+ds006065,source,https://nemar.org/dataset/on006065,Page returned
+ds006065,paper,https://doi.org/10.1038/s41467-025-59417-7,Unconfirmed
+ds006065,manifest,https://s3.amazonaws.com/openneuro.org/?list-type=2&prefix=ds006065%2F,URL format only
+ds003844,data,https://openneuro.org/datasets/ds003844,Portal shell only
+ds003844,source,https://nemar.org/dataset/on003844,Page returned
+ds003844,paper,https://doi.org/10.1007/s12021-022-09567-6,Unconfirmed
+ds003844,manifest,https://s3.amazonaws.com/openneuro.org/?list-type=2&prefix=ds003844%2F,URL format only
+Pennsieve 455 / nm000462,data,https://www.nemar.org/dataset/nm000462,Page returned
+Pennsieve 455 / nm000462,source,https://doi.org/10.26275/toip-zio0,URL format only
+Pennsieve 455 / nm000462,paper,https://doi.org/10.1101/2025.08.29.25334082,Unconfirmed
+Pennsieve 455 / nm000462,manifest,https://data.nemar.org/nm000462/v1.0.2/manifest.json,URL format only
+Bonn Andrzejak 2001,data,https://www.upf.edu/web/ntsa/downloads,Page returned
+Bonn Andrzejak 2001,source,https://nemar.org/dataset/nm000353,URL format only
+Bonn Andrzejak 2001,paper,https://doi.org/10.1103/PhysRevE.64.061907,Unconfirmed
+Bern-Barcelona,data,https://nemar.org/dataset/nm000359,Automated request returned 403
+Bern-Barcelona,source,https://www.upf.edu/web/ntsa/downloads,Page returned
+EPILEPSIAE,data,https://www.epilepsy.uni-freiburg.de/database,Page returned
+EPILEPSIAE,source,https://campus-technologies.de/en/the-european-epilepsy-database-2/,URL format only
+EPILEPSIAE,paper,https://doi.org/10.1016/j.cmpb.2010.08.011,Unconfirmed
+EPILEPSIAE,reference,https://pmc.ncbi.nlm.nih.gov/articles/PMC13495059/,URL format only
+nm000456,data,https://nemar.org/dataset/nm000456,Page returned
+nm001508,data,https://nemar.org/dataset/nm001508,Page returned
+nm000413,data,https://nemar.org/dataset/nm000413,Page returned
+ds003498,data,https://nemar.org/dataset/on003498,Page returned
+ds003498,source,https://nemar.org/dataset/on003498,Page returned
+ds007445,reference,https://nemar.org/dataset/on007445,Unconfirmed
+ds007445,source,https://openneuro.org/datasets/ds007445,URL format only
+ds007445,paper,https://doi.org/10.64898/2026.02.03.26345480,Unconfirmed
+nm000183,data,https://nemar.org/dataset/nm000183,Page returned
+nm000183,paper,https://doi.org/10.1038/s41597-020-0532-5,Unconfirmed
+nm000444,data,https://nemar.org/dataset/nm000444,Page returned
+nm000463,data,https://nemar.org/dataset/nm000463,Automated request returned 403
+nm000376,data,https://nemar.org/dataset/nm000376,Automated request returned 403
+ds004584,data,https://openneuro.org/datasets/ds004584,Portal shell only
+ds004584,source,https://nemar.org/dataset/on004584,URL format only
+ds004584,paper,https://doi.org/10.1038/s41531-023-00602-0,Unconfirmed
+ds004584,reuse,https://www.mdpi.com/2079-9292/15/16/3563,Page returned
+ds004584,manifest,https://s3.amazonaws.com/openneuro.org/?list-type=2&prefix=ds004584%2F,URL format only
+ds004584,citation_url,https://dashboard.nemar.org/citations/dataset/on004584/,Page returned
+PRED d014,data,https://predict.cs.unm.edu/downloads.php,Page returned
+PRED d014,paper,https://doi.org/10.1038/s41531-021-00158-x,Unconfirmed
+ds007020,data,https://openneuro.org/datasets/ds007020,Portal shell only
+ds007020,source,https://pubmed.ncbi.nlm.nih.gov/40672500/,URL format only
+ds007020,paper,https://pubmed.ncbi.nlm.nih.gov/41439144/,Page returned
+ds007020,manifest,https://s3.amazonaws.com/openneuro.org/?list-type=2&prefix=ds007020%2F,URL format only
+PRED d013,data,https://predict.cs.unm.edu/downloads.php,Page returned
+PRED d013,paper,https://doi.org/10.1016/j.parkreldis.2020.08.001,Unconfirmed
+ds003506,data,https://openneuro.org/datasets/ds003506,Portal shell only
+ds003506,source,https://nemar.org/dataset/on003506,URL format only
+ds003506,paper,https://doi.org/10.1016/j.brainres.2019.146541,Unconfirmed
+ds003506,manifest,https://s3.amazonaws.com/openneuro.org/?list-type=2&prefix=ds003506%2F,URL format only
+ds003509,data,https://openneuro.org/datasets/ds003509,Portal shell only
+ds003509,source,https://nemar.org/dataset/on003509,URL format only
+ds003509,paper,https://doi.org/10.1016/j.neuropsychologia.2018.05.020,Unconfirmed
+ds003509,manifest,https://s3.amazonaws.com/openneuro.org/?list-type=2&prefix=ds003509%2F,URL format only
+PRED d002,data,https://predict.cs.unm.edu/downloads.php,Page returned
+PRED d002,paper,https://www.sciencedirect.com/science/article/pii/S1388245717311719,Unconfirmed
+ds003490,data,https://openneuro.org/datasets/ds003490,Portal shell only
+ds003490,source,https://nemar.org/dataset/on003490,URL format only
+ds003490,paper,https://doi.org/10.1016/j.clinph.2017.11.023,Unconfirmed
+ds003490,reuse,https://www.mdpi.com/2079-9292/15/16/3563,Page returned
+ds003490,reuse,https://doi.org/10.1002/hbm.25995,Unconfirmed
+ds003490,reuse,https://pmc.ncbi.nlm.nih.gov/articles/PMC10657430/,Page returned
+ds003490,manifest,https://s3.amazonaws.com/openneuro.org/?list-type=2&prefix=ds003490%2F,URL format only
+ds003490,citation_url,https://dashboard.nemar.org/citations/dataset/on003490/,Page returned
+ds007864,data,https://openneuro.org/datasets/ds007864,Portal shell only
+ds007864,source,https://nemar.org/dataset/on007864,URL format only
+ds007864,manifest,https://s3.amazonaws.com/openneuro.org/?list-type=2&prefix=ds007864%2F,URL format only
+OSF PEHJ9,data,https://osf.io/pehj9/,"HTML returned, contents unconfirmed"
+OSF PEHJ9,paper,https://doi.org/10.1101/2020.05.08.084343,Unconfirmed
+OSF PEHJ9,reuse,https://pmc.ncbi.nlm.nih.gov/articles/PMC13559478/,Page returned
+OSF PEHJ9,manifest,https://api.osf.io/v2/nodes/pehj9/files/osfstorage/5ead625a62d4ab004d6cec1c/,URL format only
+PRED d011,data,https://predict.cs.unm.edu/downloads.php,Page returned
+PRED d011,paper,https://doi.org/10.1016/j.clinph.2019.12.399,Unconfirmed
+ds002778,data,https://openneuro.org/datasets/ds002778,Portal shell only
+ds002778,source,https://nemar.org/dataset/on002778,URL format only
+ds002778,paper,https://doi.org/10.1523/ENEURO.0151-19.2019,Unconfirmed
+ds002778,reuse,https://www.mdpi.com/2504-3110/6/12/737,Page returned
+ds002778,manifest,https://s3.amazonaws.com/openneuro.org/?list-type=2&prefix=ds002778%2F,URL format only
+ds002778,citation_url,https://dashboard.nemar.org/citations/dataset/on002778/,Page returned
+ds007865,data,https://openneuro.org/datasets/ds007865,Portal shell only
+ds007865,source,https://nemar.org/dataset/on007865,URL format only
+ds007865,manifest,https://s3.amazonaws.com/openneuro.org/?list-type=2&prefix=ds007865%2F,URL format only
+ds003194,data,https://openneuro.org/datasets/ds003194,Portal shell only
+ds003194,source,https://nemar.org/dataset/on003194,URL format only
+ds003194,paper,https://doi.org/10.3389/fnins.2022.841428,Unconfirmed
+ds003194,manifest,https://s3.amazonaws.com/openneuro.org/?list-type=2&prefix=ds003194%2F,URL format only
+ds003195,data,https://openneuro.org/datasets/ds003195,Portal shell only
+ds003195,source,https://nemar.org/dataset/on003195,URL format only
+ds003195,paper,https://doi.org/10.3389/fnins.2022.841428,Unconfirmed
+ds003195,manifest,https://s3.amazonaws.com/openneuro.org/?list-type=2&prefix=ds003195%2F,URL format only
+ds004574,data,https://openneuro.org/datasets/ds004574/versions/1.0.0,Portal shell only
+ds004574,source,https://nemar.org/dataset/on004574,Page returned
+ds004574,paper,https://doi.org/10.1136/jnnp-2022-330154,Unconfirmed
+ds004574,manifest,https://github.com/OpenNeuroDatasets/ds004574/tree/1.0.0,URL format only
+ds004579,data,https://openneuro.org/datasets/ds004579/versions/1.0.0,Portal shell only
+ds004579,source,https://nemar.org/dataset/on004579,Page returned
+ds004579,paper,https://doi.org/10.1136/jnnp-2022-330154,Unconfirmed
+ds004579,manifest,https://github.com/OpenNeuroDatasets/ds004579/tree/1.0.0,URL format only
+ds004580,data,https://openneuro.org/datasets/ds004580/versions/1.0.0,Portal shell only
+ds004580,source,https://nemar.org/dataset/on004580,Page returned
+ds004580,paper,https://doi.org/10.1136/jnnp-2022-330154,Unconfirmed
+ds004580,manifest,https://github.com/OpenNeuroDatasets/ds004580/tree/1.0.0,URL format only
+FoG-Xuanwu,data,https://data.mendeley.com/datasets/t8j8v4hnm4/1,Page returned
+FoG-Xuanwu,source,https://data.mendeley.com/datasets/r8gmbtv7w2/1,URL format only
+FoG-Xuanwu,paper,https://doi.org/10.1038/s41597-022-01713-8,Unconfirmed
+nm000446,data,https://www.nemar.org/dataset/nm000446,Page returned
+nm000446,paper,https://doi.org/10.7554/eLife.82467,Unconfirmed
+nm000446,manifest,https://data.nemar.org/nm000446/v1.0.3/manifest.json,URL format only
+nm000405,data,https://www.nemar.org/dataset/nm000405,Page returned
+nm000405,paper,https://doi.org/10.7554/eLife.75126,Unconfirmed
+nm000405,manifest,https://data.nemar.org/nm000405/v1.0.3/manifest.json,URL format only
+nm000434,data,https://nemar.org/dataset/nm000434?v=v1.0.1,Page returned
+nm000434,paper,https://doi.org/10.1093/brain/awae223,Unconfirmed
+nm000434,manifest,https://data.nemar.org/nm000434/v1.0.1/manifest.json,URL format only
+CAUEEG,data,https://github.com/ipis-mjkim/caueeg-dataset,Page returned
+CAUEEG,source,https://forms.gle/gqas9pXfDZLPWqX97,URL format only
+CAUEEG,paper,https://doi.org/10.1016/j.neuroimage.2023.120054,Unconfirmed
+CAUEEG,reuse,https://www.mdpi.com/1099-4300/28/9/1034,Page returned
+CAUEEG,reference,https://ars.els-cdn.com/content/image/1-s2.0-S1053811923002008-gr2.jpg,URL format only
+10.5061/dryad.8gtht76pw,data,https://datadryad.org/dataset/doi:10.5061/dryad.8gtht76pw,"HTML returned, contents unconfirmed"
+10.5061/dryad.8gtht76pw,paper,https://doi.org/10.1371/journal.pone.0255529,Unconfirmed
+Figshare 5450293 v1,data,https://figshare.com/articles/dataset/EEG_Database/5450293,Automated request returned 403
+Figshare 5450293 v1,source,https://www.sciencedirect.com/science/article/pii/S1746809426014898,URL format only
+Figshare 5450293 v1,paper,https://doi.org/10.1007/s11517-021-02427-6,Unconfirmed
+Figshare 5450293 v1,reference,https://www.sciencedirect.com/science/article/pii/S1746809426014898,URL format only
+OSF 2V5MD,data,https://osf.io/2v5md/,"HTML returned, contents unconfirmed"
+OSF 2V5MD,paper,https://doi.org/10.1038/s41598-023-32664-8,Unconfirmed
+OSF 2V5MD,manifest,https://api.osf.io/v2/nodes/2v5md/files/osfstorage/,URL format only
+ds004504,data,https://openneuro.org/datasets/ds004504,Portal shell only
+ds004504,source,https://nemar.org/dataset/on004504,URL format only
+ds004504,paper,https://doi.org/10.3390/data8060095,Unconfirmed
+ds004504,reuse,https://www.nature.com/articles/s41598-026-43431-w,Unconfirmed
+ds004504,reuse,https://www.mdpi.com/2078-2489/17/7/703,Page returned
+ds004504,reuse,https://pmc.ncbi.nlm.nih.gov/articles/PMC13557975/,Page returned
+ds004504,manifest,https://s3.amazonaws.com/openneuro.org/?list-type=2&prefix=ds004504%2F,URL format only
+ds004504,citation_url,https://dashboard.nemar.org/citations/dataset/on004504/,Page returned
+ds006036,data,https://openneuro.org/datasets/ds006036,Portal shell only
+ds006036,source,https://nemar.org/dataset/on006036,Page returned
+ds006036,paper,https://doi.org/10.3390/data10050064,Unconfirmed
+ds006036,reuse,https://www.nature.com/articles/s41598-026-43431-w,Unconfirmed
+ds006036,reuse,https://pmc.ncbi.nlm.nih.gov/articles/PMC12939542/,Page returned
+ds006036,reuse,https://pmc.ncbi.nlm.nih.gov/articles/PMC13557975/,Page returned
+ds006036,manifest,https://s3.amazonaws.com/openneuro.org/?list-type=2&prefix=ds006036%2F,URL format only
+ds006036,citation_url,https://dashboard.nemar.org/citations/dataset/on006036/,Page returned
+ds005048,data,https://openneuro.org/datasets/ds005048/versions/1.0.1,Portal shell only
+ds005048,source,https://nemar.org/dataset/on005048,URL format only
+ds005048,paper,https://doi.org/10.1038/s41598-024-63727-z,Unconfirmed
+ds005048,manifest,https://s3.amazonaws.com/openneuro.org/?list-type=2&prefix=ds005048%2F,URL format only
+Mendeley Data sgzbgwjfkr,data,https://data.mendeley.com/datasets/sgzbgwjfkr/5,Page returned
+OSF JBYSN,data,https://osf.io/jbysn/,"HTML returned, contents unconfirmed"
+OSF JBYSN,paper,https://doi.org/10.1088/0967-3334/27/11/004,Unconfirmed
+OSF JBYSN,manifest,https://api.osf.io/v2/nodes/jbysn/files/osfstorage/,URL format only
+ds003800,data,https://openneuro.org/datasets/ds003800,Portal shell only
+ds003800,source,https://nemar.org/dataset/on003800,URL format only
+ds003800,paper,https://pmc.ncbi.nlm.nih.gov/articles/PMC8800012/,Page returned
+ds003800,manifest,https://s3.amazonaws.com/openneuro.org/?list-type=2&prefix=ds003800%2F,URL format only
+syn51549340,data,https://www.synapse.org/Synapse:syn51549340,Page returned
+syn51549340,paper,https://doi.org/10.1038/s41597-023-02806-8,Unconfirmed
+syn51549340,reuse,https://pmc.ncbi.nlm.nih.gov/articles/PMC11887350/,Page returned
+syn51549340,reference,https://www.synapse.org/Synapse:syn52742636,URL format only
+syn51549340,manifest,https://www.synapse.org/Synapse:syn53972960,URL format only
+Isfahan MCI,data,https://misp.mui.ac.ir/en/eeg-data-0,Page returned
+Isfahan MCI,paper,https://doi.org/10.1038/s41598-024-63180-y,Page returned
+Isfahan MCI,reference,https://doi.org/10.1155/2022/2014001,URL format only
+BDSP 1.1 SPaRCNet,data,https://www.bdsp.io/content/bdsp-sparcnet/1.1/,Page returned
+BDSP 1.1 SPaRCNet,source,https://pmc.ncbi.nlm.nih.gov/articles/PMC10136013/,URL format only
+BDSP 1.1 SPaRCNet,paper,https://doi.org/10.1212/WNL.0000000000207127,Unconfirmed
+I-CARE 2.0,data,https://www.bdsp.io/content/bdsp-icare/2.0/,Page returned
+I-CARE 2.0,source,https://www.physionet.org/content/i-care/2.1/,Page returned
+I-CARE 2.0,paper,https://doi.org/10.1097/CCM.0000000000006074,Unconfirmed
+PhysioNet i-care 2.1,data,https://www.physionet.org/content/i-care/2.1/,Page returned
+PhysioNet i-care 2.1,paper,https://doi.org/10.1097/CCM.0000000000006074,Unconfirmed
+PhysioNet i-care 2.1,reuse,https://www.mdpi.com/1424-8220/25/7/2332,Page returned
+BDSP saheeg 1.0,data,https://bdsp.io/content/saheeg/1.0/,Page returned
+BDSP saheeg 1.0,source,https://pubmed.ncbi.nlm.nih.gov/36182752/,URL format only
+BDSP saheeg 1.0,paper,https://doi.org/10.1016/j.clinph.2022.08.023,Unconfirmed
+nm000158,data,https://www.nemar.org/dataset/nm000158?v=v1.0.5,Page returned
+nm000158,source,https://nemar.org/dataset/nm001208,Page returned
+nm000158,paper,https://doi.org/10.1038/s41597-023-02787-8,Unconfirmed
+nm000158,reference,https://nemar.org/dataset/nm001208,Page returned
+nm000158,manifest,https://data.nemar.org/nm000158/v1.0.5/manifest.json,URL format only
+Bath 1632,data,https://researchdata.bath.ac.uk/1632/,Page returned
+Bath 1632,paper,https://www.nature.com/articles/s43856-026-01574-x,Unconfirmed
+nm000309,data,https://nemar.org/dataset/nm000309,Page returned
+nm000309,manifest,https://data.nemar.org/nm000309/v1.0.1/manifest.json,URL format only
+nm000306,data,https://www.nemar.org/dataset/nm000306,Page returned
+nm000306,manifest,https://data.nemar.org/nm000306/v1.1.0/manifest.json,URL format only
+6wx4n25h4v,data,https://data.mendeley.com/datasets/6wx4n25h4v/1,Page returned
+ds007801,data,https://nemar.org/dataset/on007801,Page returned
+ds007801,source,https://github.com/OpenNeuroDatasets/ds007801/blob/main/README,URL format only
+nm001279,data,https://nemar.org/dataset/nm001279,Page returned
+Zenodo 7477575 v2.0,data,https://zenodo.org/records/7477575,Automated request returned 403
+Zenodo 7477575 v2.0,source,https://api.datacite.org/dois/10.5281/zenodo.7477575,URL format only
+Zenodo 7477575 v2.0,paper,https://doi.org/10.1038/s41597-023-02002-8,Page returned
+Zenodo 7477575 v2.0,reuse,https://pmc.ncbi.nlm.nih.gov/articles/PMC12115248/,Page returned
+ds005114,data,https://openneuro.org/datasets/ds005114,Portal shell only
+ds005114,source,https://nemar.org/dataset/on005114,Page returned
+ds005114,paper,https://doi.org/10.1007/s11682-019-00171-y,Unconfirmed
+ds005114,manifest,https://s3.amazonaws.com/openneuro.org/?list-type=2&prefix=ds005114%2F,URL format only
+ds003523,data,https://openneuro.org/datasets/ds003523,Portal shell only
+ds003523,source,https://nemar.org/dataset/on003523,Page returned
+ds003523,paper,https://doi.org/10.1016/j.neuropsychologia.2019.107125,Unconfirmed
+ds003523,manifest,https://s3.amazonaws.com/openneuro.org/?list-type=2&prefix=ds003523%2F,URL format only
+PRED d012,data,https://predict.cs.unm.edu/downloads.php,Page returned
+PRED d009,data,https://predict.cs.unm.edu/downloads.php,Page returned
+PRED d009,source,https://pmc.ncbi.nlm.nih.gov/articles/PMC6702033/,URL format only
+PRED d009,paper,https://pubmed.ncbi.nlm.nih.gov/31228481/,Page returned
+nm000149,data,https://nemar.org/dataset/nm000149,Page returned
+nm000149,paper,https://doi.org/10.1038/s41598-019-43594-9,Unconfirmed
+nm000149,manifest,https://data.nemar.org/nm000149/v1.1.0/manifest.json,URL format only
+nm000144,data,https://www.nemar.org/dataset/nm000144,Page returned
+nm000144,paper,https://doi.org/10.1371/journal.pone.0123727,Unconfirmed
+nm000144,manifest,https://data.nemar.org/nm000144/v1.0.2/manifest.json,URL format only
+nm000231,data,https://www.nemar.org/dataset/nm000231,Page returned
+nm000231,paper,https://doi.org/10.1016/j.jneumeth.2007.03.005,Unconfirmed
+nm000231,manifest,https://data.nemar.org/nm000231/v1.0.3/manifest.json,URL format only
+nm000169,data,https://www.nemar.org/dataset/nm000169,Page returned
+nm000169,paper,https://pubmed.ncbi.nlm.nih.gov/24282396/,Page returned
+nm000169,manifest,https://data.nemar.org/nm000169/v1.0.3/manifest.json,URL format only
+bigp3bci,data,https://www.physionet.org/content/bigp3bci/1.0.0/,Page returned
+CLIS ALS,data,https://doi.org/10.5281/zenodo.4501988,Automated request returned 403
+CLIS ALS,paper,https://doi.org/10.1016/j.clinph.2021.01.013,Unconfirmed
+nm000349,data,https://www.nemar.org/dataset/nm000349,Page returned
+nm000349,paper,https://doi.org/10.1093/braincomms/fcab061,Page returned
+nm000349,manifest,https://data.nemar.org/nm000349/v1.0.0/manifest.json,URL format only
+ds004381,data,https://openneuro.org/datasets/ds004381,Portal shell only
+ds004381,source,https://nemar.org/dataset/on004381,Page returned
+ds004381,paper,https://doi.org/10.1016/j.clinph.2023.03.008,Unconfirmed
+ds004381,manifest,https://s3.amazonaws.com/openneuro.org/?list-type=2&prefix=ds004381%2F,URL format only
+ds004642,data,https://openneuro.org/datasets/ds004642,Portal shell only
+ds004642,source,https://nemar.org/dataset/on004642,Page returned
+ds004642,paper,https://doi.org/10.1016/j.clinph.2023.07.002,Unconfirmed
+ds004642,manifest,https://s3.amazonaws.com/openneuro.org/?list-type=2&prefix=ds004642%2F,URL format only
+capslpdb,data,https://www.physionet.org/content/capslpdb/1.0.0/,Page returned
+capslpdb,source,https://pmc.ncbi.nlm.nih.gov/articles/PMC8750960/,URL format only
+capslpdb,paper,https://pubmed.ncbi.nlm.nih.gov/14592270/,Page returned
+ds007605,data,https://openneuro.org/datasets/ds007605/versions/1.0.3,Portal shell only
+ds007605,source,https://nemar.org/dataset/on007605,URL format only
+Lancaster 631,data,https://research.lancaster-university.uk/en/datasets/huntingtons-disease-and-controls-dataset/,Automated request returned 403
+Lancaster 631,source,https://doi.org/10.17635/lancaster/researchdata/631,Unconfirmed
+Lancaster 631,reuse,https://doi.org/10.3389/frsip.2024.1321861,Page returned
+SHHS PhysioNet,data,https://physionet.org/content/shhpsgdb/1.0.0/,Page returned
+SHHS PhysioNet,source,https://sleepdata.org/datasets/shhs/pages/05-polysomnography-introduction.md,URL format only
+nch-sleep 3.1.0,data,https://physionet.org/content/nch-sleep/3.1.0/,Page returned
+nch-sleep 3.1.0,source,https://www.nature.com/articles/s41597-022-01545-6,URL format only
+nch-sleep 3.1.0,paper,https://doi.org/10.1038/s41597-022-01545-6,Unconfirmed
+sleep-edfx 1.0.0,data,https://physionet.org/content/sleep-edfx/1.0.0/,Page returned
+sleep-edfx 1.0.0,source,https://pmc.ncbi.nlm.nih.gov/articles/PMC13789273/,Page returned
+sleep-edfx 1.0.0,paper,https://pubmed.ncbi.nlm.nih.gov/8552926/,Page returned
+sleep-edfx 1.0.0,reuse,https://pmc.ncbi.nlm.nih.gov/articles/PMC13789273/,Page returned
+TDBRAIN syn25671079,data,https://brainclinics.com/resources/tdbrain-dataset/introduction,Page returned
+TDBRAIN syn25671079,source,https://www.synapse.org/TDBRAIN,URL format only
+TDBRAIN syn25671079,paper,https://doi.org/10.1038/s41597-022-01409-z,Unconfirmed
+ds005385,data,https://openneuro.org/datasets/ds005385,Portal shell only
+ds005385,source,https://nemar.org/dataset/on005385,URL format only
+ds005385,paper,https://doi.org/10.1038/s41597-024-03797-w,Unconfirmed
+ds005385,reuse,https://www.mdpi.com/2076-3425/15/6/546,Page returned
+ds005385,manifest,https://s3.amazonaws.com/openneuro.org/?list-type=2&prefix=ds005385%2F,URL format only
+ds005486,data,https://openneuro.org/datasets/ds005486,Portal shell only
+ds005486,source,https://nemar.org/dataset/on005486,Page returned
+ds005486,paper,https://pmc.ncbi.nlm.nih.gov/articles/PMC11469350/,Page returned
+ds005486,reference,https://doi.org/10.1101/2024.06.16.24309005,URL format only
+ds005486,manifest,https://data.nemar.org/on005486/v1.0.0/manifest.json,URL format only
+ds004796,data,https://openneuro.org/datasets/ds004796,Portal shell only
+ds004796,source,https://nemar.org/dataset/on004796,URL format only
+ds004796,paper,https://doi.org/10.1038/s41597-024-03106-5,Unconfirmed
+ds004796,reference,https://pmc.ncbi.nlm.nih.gov/articles/PMC12231819/,URL format only
+ds004796,manifest,https://s3.amazonaws.com/openneuro.org/?list-type=2&prefix=ds004796%2F,URL format only
+ds007427,data,https://openneuro.org/datasets/ds007427,Portal shell only
+ds007427,source,https://nemar.org/dataset/on007427,URL format only
+ds007427,paper,https://doi.org/10.1371/journal.pone.0343722,Unconfirmed
+ds007427,manifest,https://s3.amazonaws.com/openneuro.org/?list-type=2&prefix=ds007427%2F,URL format only
+nm000179,data,https://nemar.org/dataset/nm000179,Page returned
+nm000179,source,https://fcon_1000.projects.nitrc.org/indi/retro/MPI_LEMON.html,URL format only
+nm000179,paper,https://doi.org/10.1038/sdata.2018.308,Unconfirmed
+ds007176,data,https://nemar.org/dataset/on007176,Page returned
+ds007176,source,https://nemar.org/dataset/on007176,Page returned
+ds005420,data,https://nemar.org/dataset/on005420,Page returned
+ds005420,source,https://nemar.org/dataset/on005420,Page returned
+nm001711,data,https://nemar.org/dataset/nm001711,Page returned
+ds007987,data,https://nemar.org/dataset/on007987,Page returned
+ds007987,source,https://nemar.org/dataset/on007987,Page returned
+ds006466,data,https://nemar.org/dataset/on006466,Page returned
+ds006466,source,https://nemar.org/dataset/on006466,Page returned
+nm001340,data,https://nemar.org/dataset/nm001340,Page returned
+nm001511,data,https://nemar.org/dataset/nm001511,Automated request returned 403
+nm001511,source,https://data.nemar.org/nm001511/v1.0.3/,URL format only
+nm001476,data,https://nemar.org/dataset/nm001476,Page returned
+nm001513,data,https://nemar.org/dataset/nm001513,Page returned
+nm001513,paper,https://doi.org/10.1002/mds.28513,Unconfirmed
+nm001527,data,https://nemar.org/dataset/nm001527,Page returned
+nm001462,data,https://nemar.org/dataset/nm001462,Page returned
+nm001462,source,https://doi.org/10.6084/m9.figshare.28828409.v2,URL format only
+nm000465,data,https://nemar.org/dataset/nm000465,Page returned
+nm000433,data,https://nemar.org/dataset/nm000433,Automated request returned 403
+nm000441,data,https://nemar.org/dataset/nm000441,Page returned
+nm000424,data,https://nemar.org/dataset/nm000424,Page returned
+nm000432,data,https://nemar.org/dataset/nm000432,Automated request returned 403
+nm000443,data,https://nemar.org/dataset/nm000443,Page returned
+nm000399,data,https://nemar.org/dataset/nm000399,Page returned
+nm000401,data,https://nemar.org/dataset/nm000401,Page returned
+ds007445,data,https://github.com/OpenNeuroDatasets/ds007445,URL format only

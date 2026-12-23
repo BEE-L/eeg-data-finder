@@ -1,0 +1,149 @@
+id,change,status,processing_or_subset_flag,modified_baseline_columns
+HEEDB 4.1,baseline retained,listed,review processing,
+BDSP Neurotech 1.0,baseline retained,listed,review processing,
+nm000181,revised,listed,,terms
+TUEG 2.0.2,baseline retained,listed,review processing,
+TUAB 3.0.1,baseline retained,listed,review processing,
+TUAR 3.0.1,baseline retained,listed,review processing,
+TUSL 2.0.1,baseline retained,listed,review processing,
+BDSP morgoth1 1.0.0,baseline retained,listed,review processing,
+nm001001,new,listed,review processing,
+Cyclops 2.0,new,listed,review processing,
+TUEV 2.0.1,baseline retained,listed,review processing,
+TUEP v3.1.0,baseline retained,listed,review processing,
+ds005873,revised,listed,,"protocol, groups, notes"
+Zenodo 4940267 / nm001121,baseline retained,listed,,
+ds003555,baseline retained,listed,review processing,
+chbmit 1.0.0,baseline retained,listed,,
+siena-scalp-eeg,revised,listed,,"source, notes"
+TUSZ 2.0.6,baseline retained,listed,review processing,
+vEpiSet,new,listed,,
+CHSZ,new,listed,review processing,
+ds004789,revised,listed,,"unit, groups, technical"
+ds005398,baseline retained,listed,review processing,
+nm000362,baseline retained,listed,review processing,
+ds004080,revised,listed,,"unit, demographics, technical"
+ds004100,revised,listed,,notes
+nm000276,revised,listed,review processing,"clinical, terms, data"
+ds003876,baseline retained,listed,review processing,
+ds003029,revised,listed,,"owner, notes"
+nm000402,revised,listed,,"protocol, owner, unit, groups, clinical, terms, family, notes"
+ds004944,revised,listed,review processing,"protocol, unit, paper, paper_type"
+Pennsieve 662 / nm000454,revised,listed,review processing,"recordings, unit, groups, terms, data, notes, paper, paper_type"
+ds004752,revised,listed,review processing,"protocol, unit, notes"
+ds004194,revised,listed,,"mode, protocol, unit"
+DANDI 000055 / nm000358,revised,listed,review processing,"protocol, unit"
+ds007095,revised,listed,review processing,"protocol, unit"
+ds006065,revised,listed,,"unit, notes"
+ds003844,revised,listed,review processing,groups
+Pennsieve 455 / nm000462,revised,listed,review processing,"unit, groups, source"
+Bonn Andrzejak 2001,status changed,listed,review processing,"section, protocol, recordings, unit, groups, access, status, terms, data, source, evidence, notes, tags"
+Bern-Barcelona,status changed,listed,review processing,"section, protocol, recordings, unit, technical, access, status, terms, data, source, evidence, notes, tags"
+EPILEPSIAE,status changed,listed,review processing,"section, access, status, terms, source, evidence, notes, tags, reference"
+nm000456,new,listed,,
+nm001508,new,listed,review processing,
+nm000413,new,listed,review processing,
+ds003498,new,listed,,
+ds007445,new,listed,,
+nm000183,new,listed,review processing,
+nm000444,new,listed,,
+nm000463,new,listed,review processing,
+nm000376,new,listed,review processing,
+ds004584,revised,listed,review processing,"clinical, technical, evidence"
+PRED d014,baseline retained,listed,,
+ds007020,revised,listed,,"groups, clinical, notes, question, limit"
+PRED d013,baseline retained,listed,,
+ds003506,baseline retained,listed,,
+ds003509,revised,listed,,notes
+PRED d002,baseline retained,listed,,
+ds003490,revised,listed,review processing,notes
+ds007864,baseline retained,listed,,
+OSF PEHJ9,baseline retained,listed,review processing,
+PRED d011,baseline retained,listed,,
+ds002778,baseline retained,listed,,
+ds007865,baseline retained,listed,,
+ds003194,baseline retained,listed,,
+ds003195,baseline retained,listed,,
+ds004574,new,listed,review processing,
+ds004579,new,listed,review processing,
+ds004580,new,listed,review processing,
+FoG-Xuanwu,new,listed,review processing,
+nm000446,baseline retained,listed,review processing,
+nm000405,revised,listed,review processing,terms
+nm000434,revised,listed,review processing,terms
+CAUEEG,revised,listed,review processing,"protocol, clinical, demographics"
+10.5061/dryad.8gtht76pw,revised,listed,,"people, groups, access, data, evidence, notes"
+Figshare 5450293 v1,revised,listed,,"groups, source, evidence, notes, reference"
+OSF 2V5MD,revised,listed,review processing,"protocol, use, owner, recordings, unit, technical, notes"
+ds004504,baseline retained,listed,,
+ds006036,baseline retained,listed,review processing,
+ds005048,revised,listed,,data
+Mendeley Data sgzbgwjfkr,revised,listed,review processing,"groups, data, notes"
+OSF JBYSN,baseline retained,listed,review processing,
+ds003800,baseline retained,listed,,
+syn51549340,revised,listed,review processing,groups
+Isfahan MCI,new,listed,,
+BDSP 1.1 SPaRCNet,revised,listed,review processing,"owner, groups, source, notes"
+I-CARE 2.0,revised,listed,review processing,notes
+PhysioNet i-care 2.1,revised,listed,review processing,unit
+BDSP saheeg 1.0,revised,listed,review processing,"recordings, unit, notes"
+nm000158,revised,listed,,"protocol, technical, terms, source, notes, reference"
+Bath 1632,revised,listed,,"paper, paper_type"
+nm000309,revised,listed,,"protocol, groups, technical, terms"
+nm000306,revised,listed,,"protocol, groups, technical, terms"
+6wx4n25h4v,revised,listed,,"unit, notes"
+ds007801,new,listed,,
+nm001279,new,listed,,
+Zenodo 7477575 v2.0,new,listed,review processing,
+ds005114,baseline retained,listed,,
+ds003523,baseline retained,listed,,
+PRED d012,baseline retained,listed,,
+PRED d009,revised,listed,,source
+nm000149,revised,listed,,"protocol, clinical, terms, data"
+nm000144,revised,listed,,"area, protocol, terms, tags"
+nm000231,revised,listed,,"area, protocol, groups, technical, terms, notes, tags"
+nm000169,revised,listed,,"technical, terms"
+bigp3bci,baseline retained,listed,,
+CLIS ALS,new,listed,review processing,
+nm000349,revised,listed,,"protocol, technical, terms"
+ds004381,revised,listed,,"area, clinical, tags"
+ds004642,baseline retained,listed,,
+capslpdb,revised,listed,,"source, notes"
+ds007605,new,listed,,
+Lancaster 631,new,listed,,
+SHHS PhysioNet,new,listed,review processing,
+nch-sleep 3.1.0,new,listed,review processing,
+sleep-edfx 1.0.0,new,listed,review processing,
+TDBRAIN syn25671079,revised,listed,,"terms, data"
+ds005385,revised,listed,review processing,"protocol, groups"
+ds005486,revised,listed,,"protocol, use, groups, clinical, question, limit, paper, paper_type, tags, reference"
+ds004796,revised,listed,,"protocol, clinical, demographics, reference"
+ds007427,revised,listed,,groups
+nm000179,new,listed,,
+ds007176,new,listed,,
+ds005420,new,listed,,
+nm001711,new,listed,,
+ds007987,new,listed,,
+ds006466,new,listed,,
+nm001340,new,listed,review processing,
+nm001511,new,listed,review processing,
+nm001476,new,listed,review processing,
+nm001513,new,listed,review processing,
+nm001527,new,listed,review processing,
+nm001462,new,listed,review processing,
+nm000465,new,listed,,
+nm000433,new,listed,review processing,
+nm000441,new,listed,review processing,
+nm000424,new,listed,review processing,
+nm000432,new,listed,review processing,
+nm000443,new,listed,,
+nm000399,new,listed,review processing,
+nm000401,new,listed,review processing,
+Zenodo 4316608,revised,sample,review processing,"source, notes"
+Mendeley Data 6jn36v666s v1,revised,sample,,terms
+Mendeley Data 9f6jzypp7s v1,revised,sample,,terms
+BDSP ceeg-sah-hemorrhage-dind 1.0,revised,pending,review processing,owner
+Narayanan study 14,baseline retained,pending,review processing,
+Figshare 19091771,revised,pending,review processing,"protocol, technical, paper_type"
+10.17632/mtpb9j8npf.1,revised,pending,review processing,"protocol, groups, technical"
+SeizeIT1,status changed,unavailable,,"access, status, terms, data, notes"
