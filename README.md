@@ -1,15 +1,54 @@
-# BEE-Lab · EEG Finder v6.2
+<div align="center">
 
-Download the standalone HTML and open it locally in a JavaScript-enabled browser. The package entry point is **index.html**. Search works offline. No analytics, accounts, patient records or EEG files are bundled. Provider links require internet. Contact [Daniel Vered](mailto:vereddan@tlvmc.gov.il) for corrections.
+<img src="mark.svg" alt="BEE-Lab" width="76">
 
-Search for a dataset ID, PD clinical scores, healthy eyes open age, AD MCI or DBS. Options within each menu combine with OR. Menus and search combine with AND. Largest first sorts reported cohort values, including explicitly marked proxies and estimates. Check units before comparing.
+# EEG Data Finder
 
-**Before analysis** open Details & sources. Confirm current access, version, group definitions and instrument coverage with the provider. Dataset citation dashboards count mentions under their own rules. The selected reuse links are studies with evidence of actual use. Cite original creators and relevant studies.
+**Find the right EEG dataset for your next research question.**
 
-## Maintenance
+A curated, searchable catalog of publicly available EEG and related neurophysiology datasets for clinical neuroscience research.
 
-Edit datasets.csv, the sole release registry. Preserve unique IDs and explicit units. Blank values indicate uncertainty. Include the original provider, reference type, family, access requirements, date and verification scope. Check article methods before adding reuse. Mark unclear releases pending. The build only shows listed releases. Review derived labels in app.js and facets.js whenever changing a record. Update link-checks.csv with the next route review.
+**140 dataset releases** &nbsp;·&nbsp; **119 open routes** &nbsp;·&nbsp; **21 controlled-access routes**
 
-Run `python build.py` in the package directory. Open index.html. Run `python test.py index.html` with Playwright and Chromium installed. BROWSER may specify the browser executable. Regression counts reflect this snapshot and need updating with catalog changes. Screenshots are generated locally.
+[Explore the catalog](index.html) · [Dataset registry](datasets.csv) · [Maintenance guide](MAINTENANCE.md)
 
-This package is a private review copy. No publication or hosting configuration is included. Private repository access does not guarantee private Pages visibility.
+</div>
+
+---
+
+## Explore
+
+![EEG Data Finder preview, showing a dementia dataset with cohort, protocol, clinical data and access information](assets/preview.png)
+
+EEG Data Finder brings scattered research datasets into one simple interface, so you can quickly discover existing cohorts, plan external validation, or identify data for a new study.
+
+- **Find relevant populations:** Parkinsonism, dementia and MCI, epilepsy, healthy controls and other neurological conditions.
+- **Filter by recording:** resting-state EEG, cognitive tasks, intracranial EEG and DBS-LFP, alongside recording setting and access.
+- **Compare cohorts:** reported sample sizes, age and sex, diagnoses, recording protocols, clinical measures and original providers.
+- **Go to the evidence:** source publications, selected studies using the data, and citation dashboards where available.
+
+## Get started
+
+1. Open [`index.html`](index.html) in GitHub and download the raw file.
+2. Open the file in any modern browser. The catalog works offline; external source links require internet.
+3. Search or combine filters to find datasets relevant to your question.
+
+Try `PD clinical scores`, `healthy eyes open age`, `AD MCI` or `DBS`.
+
+## A note on the data
+
+The catalog includes externally available releases, including those requiring an application or data-use agreement. It does not host the EEG recordings or patient-level data. Releases may overlap, and a reported count may refer to people, recordings, files or sessions. Check the original sources, verification scope and access terms before analysis.
+
+For details about review coverage and unresolved source checks, see [QA & evidence](QA.md).
+
+## Help improve the catalog
+
+Know a relevant dataset, spotted a correction, or have a suggestion? I'd love to hear from you.
+
+**Daniel Vered** · Data Scientist  
+BEE-Lab · Tel Aviv Sourasky Medical Center (Ichilov)  
+[vereddan@tlvmc.gov.il](mailto:vereddan@tlvmc.gov.il)
+
+---
+
+<sub>Current review release: v6.2 · [Changelog](CHANGELOG.md) · [Maintenance and updates](MAINTENANCE.md)</sub>
