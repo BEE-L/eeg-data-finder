@@ -1,3 +1,21 @@
+# 7.2
+
+- Clarified that age filters indicate inclusion, not exclusive cohort composition; source-defined labels may use different cutoffs.
+
+- Simplified cards with cohort, recordings, demographics and clinical fields. Open dataset and the access badge are in the header. Details separate clinical evidence, acquisition specifications, overlap, terms and scientific references.
+- Advanced filters include age group, study design, clinical fields and annotations. Keep typing diagnoses and signal forms. Removed the separate menus for diagnosis, comparator and signal form. Added removable filter chips.
+- Reworked comparison into a light, high-contrast table with sticky headings, distinct count units, caveats and persistent candidate warnings. Selected releases are shareable across searches.
+- Integrated 117 independent field suggestions across 46 releases, including the one-PSG PhysioNet SHHS correction. The number of listed releases remains 140. See [QA](QA.md) for coverage, non-equivalent counts and superseded evidence.
+- Structured 128 existing paper links as scientific references with separate DOI or article links. Audit provenance remains in the CSV export.
+
+## 7.1
+
+Added documented signal discovery and separated uncertain candidates from exact matches and exports. Added VaD and PDD exam labels plus additional clinical scope.
+
+## 7
+
+Introduced release comparison, filter links, CSV export, structured annotations and a bibliography. Retained the cohort registry and original public access routes.
+
 # v6 · review changes from v5.6
 
 - Added a brief About panel, a working footer email link, short evidence details, overlap alerts and five live NEMAR citation dashboard links. Retained the four multi-select menus, separate DBS-LFP signal category and compact result fields.
@@ -21,3 +39,4 @@ Shorter About text only. Registry and search behavior unchanged.
 ## v6.4
 
 - Made the current search result count more prominent and dynamic (Showing X of Y datasets), with responsive layout on small screens.
+

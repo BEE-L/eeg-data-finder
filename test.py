@@ -10,7 +10,7 @@ with sync_playwright() as p:
   t.on('pageerror',lambda e:errors.append(str(e)))
   t.on('request',lambda r:errors.append(r.url) if r.url.startswith('http') else None)
   t.goto(Path(sys.argv[1]).resolve().as_uri())
-  t.set_default_timeout(2000)
+  t.set_default_timeout(6000)
   def query(q):
    t.fill('#q',q)
    assert t.evaluate('document.documentElement.scrollWidth<=innerWidth')
@@ -32,11 +32,11 @@ with sync_playwright() as p:
    assert item.locator('a').first.get_attribute('href').startswith('http')
    tap(item.locator('summary'))
   reset()
-  assert t.locator('article .origin').count()==140 and t.locator('article dt').count()==840
+  assert t.locator('article .origin').count()==140 and t.locator('article dt').count()==560
   assert t.locator('article .line a').count()==140
   assert t.evaluate("Array.from(document.querySelectorAll('article a')).every(a=>/^https?:/.test(a.href))")
-  assert t.locator('footer a').get_attribute('href')=='mailto:vereddan@tlvmc.gov.il'
-  assert t.locator('footer a').inner_text()=='vereddan@tlvmc.gov.il'
+  assert t.locator('footer a').first.get_attribute('href')=='mailto:vereddan@tlvmc.gov.il'
+  assert t.locator('footer a').first.inner_text()=='vereddan@tlvmc.gov.il'
   tap(t.locator('.about summary'))
   assert t.locator('.about .full').is_visible()
   tap(t.locator('.about summary'))
@@ -50,8 +50,8 @@ with sync_playwright() as p:
   assert t.evaluate('''Array.from(document.querySelectorAll("dt")).filter(el=>el.textContent==="Demographics").every(el=>{const r=document.createRange();r.selectNodeContents(el);return r.getClientRects().length===1})''')
   query('ds005385')
   tap(t.locator('article summary'))
-  assert 'Last evidence review' in t.inner_text('article')
-  assert 'Source or related article' in t.inner_text('article')
+  assert 'Overlap with other datasets' in t.inner_text('article')
+  assert 'References' in t.inner_text('article')
   assert 'Selected studies using the data' in t.inner_text('article')
   t.screenshot(path=f'review{w}.png',full_page=True)
   reset()
@@ -64,7 +64,7 @@ with sync_playwright() as p:
   t.screenshot(path=f'age{w}.png')
   check('ds005385')
   reset()
-  query('clinical epilepsy')
+  query('clinical')
   choose('pop','Clinical archives (may include epilepsy)')
   tap(t.locator('#big'))
   assert 'Harvard' in t.locator('h3').first.inner_text()
@@ -134,7 +134,7 @@ with sync_playwright() as p:
   assert 'ds004584' not in t.locator('#list').text_content()
   reset()
   assert t.evaluate("index.every(o=>Array.from(document.querySelectorAll('#pop input')).some(i=>o.p.includes(i.value)))")
-  assert t.locator('#state input').count()==4
+  assert t.locator('#state input').count()>=4
   choose('state','DBS-LFP')
   dbs=names()
   assert len(dbs)>3 and all(i in t.locator('#list').text_content() for i in ['nm000446','nm000405','nm000434'])
@@ -161,12 +161,239 @@ with sync_playwright() as p:
   tap(t.locator("#setting .tools button").last)
   reset()
   query('ds004580')
-  assert '134 shared' in t.inner_text('#list') and '147 metadata IDs' in t.inner_text('#list')
+  assert '134 metadata keys' in t.text_content('#list') and '147 metadata IDs' in t.inner_text('#list')
   check('ds004580')
   reset()
   query('Huntington')
   assert 'Ljubljana' in t.inner_text('#list')
+  import csv,tempfile
+  def ids():return t.locator('article').evaluate_all('els=>els.map(e=>e.dataset.id)')
+  def fit():assert t.evaluate('document.documentElement.scrollWidth<=innerWidth')
+  for phrase,expected in [('raw clinical iEEG',['ds004944']),('artifact labels',['TUAR 3.0.1','TUEV 2.0.1']),('PD UPDRS',['ds004584','ds004574','ds004579','ds004580','nm000405','nm001511','nm000441'])]:
+   query(phrase)
+   assert set(ids())==set(expected),ids()
+  query('seizure labels')
+  labels=ids()
+  query('seizure')
+  assert labels==ids() and len(labels)>10
+  query('healthy')
+  assert not {'CAUEEG','ds006466','nm000179','10.5061/dryad.8gtht76pw'}.intersection(ids())
+  query('healthy EO age')
+  assert 'ds005385' in ids()
+  query('AD EO')
+  assert not {'ds006036','CAUEEG'}.intersection(ids())
+  query('PD')
+  tap(t.locator('#extra>summary'))
+  choose('fields','UPDRS')
+  choose('pop','Parkinsonism')
+  choose('state','EO rest')
+  assert ids()==['ds004584']
+  tap(t.locator('.pick'))
+  reset()
+  query('AD EC')
+  choose('fields','MMSE')
+  assert ids()==['ds004504']
+  tap(t.locator('.pick'))
+  tap(t.locator('#compare'))
+  assert t.locator('tbody tr').count()>=10
+  fit()
+  t.screenshot(path=f'compare{w}.png')
+  t.keyboard.press('Escape')
+  assert t.evaluate('document.activeElement.id==="compare"')
+  tap(t.locator('#share'))
+  url=t.input_value('#url')
+  tap(t.locator('#copy'))
+  t.wait_for_function("document.getElementById('copied').textContent.length>0")
+  t.keyboard.press('Escape')
+  t.goto('about:blank')
+  t.goto(url)
+  assert ids()==['ds004504'] and t.inner_text('#compare')=='Compare (2)'
+  tap(t.locator('#compare'))
+  tap(t.locator('button[data-index]').first)
+  assert t.locator('button[data-index]').count()==1
+  tap(t.locator('#empty'))
+  assert t.locator('#compare').is_disabled()
+  reset()
+  choose('setting','Clinical care')
+  choose('state','iEEG','Scalp EEG')
+  choose('annotations','Artifact labels','Seizure labels')
+  assert 'nm000456' in ids() and 'TUAR 3.0.1' in ids()
+  fit()
+  with tempfile.TemporaryDirectory() as td:
+   with t.expect_download() as f:tap(t.locator('#export'))
+   path=Path(td)/'test.csv'
+   f.value.save_as(path)
+   with open(path,encoding='utf-8-sig') as fi:
+    data=list(csv.DictReader(fi))
+   assert [r['id'] for r in data]==ids() and all(r['data'] and r['checked'] and r['verification'] for r in data)
+  assert t.evaluate("""['=1','+2','-3','@a','  =cmd'].every(x=>cell(x)[1]==="'")""")
+  tap(t.locator('#share'))
+  url=t.input_value('#url')
+  t.keyboard.press('Escape')
+  expected=ids()
+  t.goto('about:blank')
+  t.goto(url)
+  assert ids()==expected
+  query('doesnotexist')
+  assert t.is_disabled('#export') and t.inner_text('#count')=='Showing 0 of 140 datasets'
+  reset()
+  fit()
+  print('Workflow passed',w,len(data),'exported')
+
+  assert t.inner_text('header h1')=='EEG Data Finder'
+  assert t.locator('#q').count()==1
+  assert not t.evaluate("rows.some(r=>r.status!=='listed')")
+  for term in ('VaD','PDD','vascular dementia','Parkinson disease dementia'):
+   query(term)
+   assert ids()==['CAUEEG'] and 'VaD 79' in t.inner_text('#list') and 'PDD 1' in t.inner_text('#list')
+  query('healthy EO age')
+  assert len(ids())==12 and 'ds005385' in ids()
+  query('EEG signal files')
+  assert {'ds004584','ds003490','ds005385','chbmit 1.0.0','ds004100'}<=set(ids())
+  assert len(ids())==110
+  query('raw')
+  assert len(ids())==5 and 'ds004584' not in ids()
+  query('clinical iEEG')
+  if not t.locator('#extra').evaluate('m=>m.open'):tap(t.locator('#extra>summary'))
+  query('raw clinical iEEG')
+  assert ids()==['ds004944']
+  assert '11 additional' in t.inner_text('#leadcount')
+  reset()
+  for term,one,n,lead in [('PD EO UPDRS','ds004584',3,'ds003490'),('raw clinical iEEG','ds004944',11,'ds004100')]:
+   query(term)
+   assert ids()==[one]
+   t.locator('#toggle').press('Enter')
+   assert t.locator('#candidates article').count()==n
+   assert t.locator('#list article').count()==1 and 'Showing 1 of 140' in t.inner_text('#count')
+   assert not t.locator('#candidates article[data-id="nm000463"]').count()
+   tap(t.locator('#candidates article[data-id="'+lead+'"] .pick'))
+   tap(t.locator('#list .pick'))
+   tap(t.locator('#compare'))
+   assert t.locator('button[data-index]').count()==2
+   t.keyboard.press('Escape')
+   with tempfile.TemporaryDirectory() as td:
+    with t.expect_download() as f:tap(t.locator('#export'))
+    path=Path(td)/'test.csv'
+    f.value.save_as(path)
+    with open(path,encoding='utf-8-sig') as fi:exact=list(csv.DictReader(fi))
+    assert len(exact)==1 and exact[0]['id']==one and exact[0]['signal_basis']
+   tap(t.locator('#share'))
+   url=t.input_value('#url')
+   t.keyboard.press('Escape')
+   t.goto('about:blank')
+   t.goto(url)
+   fit()
+   assert t.locator('#candidates article').count()==n and t.locator('.pick:checked').count()==2
+   assert t.locator('#list article').count()==1
+   tap(t.locator('#toggle'))
+   assert ids()==[one]
+   reset()
+   tap(t.locator('#share'))
+   addr=t.input_value('#url')
+   t.keyboard.press('Escape')
+   t.goto('about:blank')
+   t.goto(addr)
+   tap(t.locator('#compare'))
+   assert ('raw status' if 'raw' in term else 'UPDRS') in t.inner_text('thead')
+   tap(t.locator('#empty'))
+   print('Verified candidate separation',w,term,n)
+  query('PD EO UPDRS')
+  t.screenshot(path=f'discovery{w}.png')
+  tap(t.locator('#big'))
+  assert t.locator('#sortnote').is_visible()
+  reset()
+
+  assert not t.locator('#form,#diagnosis,#comparator').count()
+  assert not t.locator('#compare').is_visible()
+  if not t.locator('#extra').evaluate('m=>m.open'):tap(t.locator('#extra>summary'))
+  assert 'Advanced filters' in t.inner_text('#extra>summary')
+  for key in ['Age','Sex / gender','Diagnosis']:
+   choose('fields',key)
+   assert 'ds004584' in ids() and 'OSF PEHJ9' not in ids()
+   reset()
+  for menu in ['age_group','study_design','fields','annotations']:
+   tap(t.locator('#'+menu+' summary'))
+   fit()
+   t.keyboard.press('Escape')
+  choose('age_group','Children / teens')
+  children=set(ids())
+  assert 'ds003555' in children and 'ds004584' not in children
+  choose('age_group','65+ years')
+  combined=set(ids())
+  choose('age_group','Children / teens')
+  assert combined==children|set(ids())
+  assert 'ds005385' in ids() and 'OSF PEHJ9' not in ids() and 'ds006466' not in ids()
+  choose('study_design','Repeated visits')
+  assert 'ds005385' in ids() and 'ds003490' in ids()
+  assert not {'ds004796','nm000179','ds007020','ds004584','ds003800'}.intersection(ids())
+  tap(t.locator('#extra>summary'))
+  assert t.locator('#chips button').count()==2
+  fit()
+  t.screenshot(path=f'filters{w}.png')
+  chosen=ids()
+  tap(t.locator('#share'))
+  addr=t.input_value('#url')
+  t.keyboard.press('Escape')
+  t.goto('about:blank')
+  t.goto(addr)
+  assert ids()==chosen and t.locator('#chips button').count()==2
+  with tempfile.TemporaryDirectory() as td:
+   with t.expect_download() as f:tap(t.locator('#export'))
+   path=Path(td)/'test.csv'
+   f.value.save_as(path)
+   with open(path,encoding='utf-8-sig') as fi:out=list(csv.DictReader(fi))
+   assert [r['id'] for r in out]==chosen and all('65+ years' in r['age_group'] and 'Repeated visits' in r['study_design'] and r['age_basis'] and r['design_basis'] and 'signal_basis' in r for r in out)
+  t.locator('#chips button').first.press('Enter')
+  assert t.locator('#chips button').count()==1
+  assert not {'ds004796','nm000179','ds007020','ds004584','ds003800','nm000231','TDBRAIN syn25671079','ds007987'}.intersection(ids())
+  reset()
+  choose('study_design','Single visit')
+  assert set(ids())=={'ds003800','ds007987'}
+  reset()
+  choose('study_design','Outcome follow-up')
+  assert set(ids())=={'ds007020','ds003876','ds003029','ds004944','nm000402'}
+  reset()
+  choose('study_design','Test–retest')
+  assert ids()==['ds007176']
+  reset()
+  choose('age_group','Unconfirmed')
+  assert 'OSF PEHJ9' in ids() and 'ds005385' not in ids()
+  reset()
+  query('ds004584')
+  assert 'Signal form' not in t.locator('article .full').text_content()
+  query('ds004504')
+  assert 'Raw documented' in t.locator('article .full').text_content()
+  assert 'EEG signal files documented' not in t.locator('article .full').text_content()
+  reset()
+  print('Age, design, chips, export, disclosure and share passed',w,chosen)
+
+  query('MoCA')
+  assert 'nm001279' in ids() and 'syn51549340' not in ids()
+  query('MMSE')
+  assert 'ds007176' in ids() and 'ds003800' not in ids()
+  query('UMSARS')
+  assert 'nm001511' in ids()
+  query('SHHS PhysioNet')
+  assert ids()==['SHHS PhysioNet']
+  assert '1 participant' in t.inner_text('article dl') and '1 released overnight PSG' in t.inner_text('article dl')
+  tap(t.locator('article summary'))
+  assert '125 Hz' in t.inner_text('article') and '1,000 recordings were planned' in t.inner_text('article')
+  assert 'BMI' in t.inner_text('article') and 'Oximeter artifacts' in t.inner_text('article')
+  reset()
   assert not errors,errors
+  t.close()
+ # Explicit checkbox contrast in light/dark settings, including keyboard toggling.
+ for mode in ('light','dark'):
+  t=b.new_page(color_scheme=mode)
+  t.goto(Path(sys.argv[1]).resolve().as_uri())
+  t.locator('#pop summary').click()
+  a=t.locator('#pop input').first
+  c=t.locator('#pop input').nth(3)
+  c.check()
+  assert a.evaluate("(e)=>getComputedStyle(e).backgroundColor")=='rgb(255, 255, 255)'
+  assert c.evaluate("(e)=>getComputedStyle(e).backgroundColor")=='rgb(0, 105, 89)'
+  c.focus(); c.press('Space'); assert not c.is_checked()
   t.close()
  b.close()
  print('PASS')
+

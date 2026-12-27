@@ -1,6 +1,6 @@
 # Maintenance and updates
 
-This guide is for maintaining EEG Data Finder. The catalog is a static website; it requires no server, account system, or database. The source of truth is [`datasets.csv`](datasets.csv). Do not edit the generated HTML by hand.
+This guide is for maintaining EEG Data Finder. The catalog is a static website; it requires no server, account system, or database. The release registry is [`datasets.csv`](datasets.csv). Structured fields and citations are maintained separately in [`annotations.csv`](annotations.csv) and [`papers.json`](papers.json). Do not edit the generated HTML by hand.
 
 ## 1. Find and verify a candidate dataset
 
@@ -16,11 +16,17 @@ This guide is for maintaining EEG Data Finder. The catalog is a static website; 
 
 1. Open `datasets.csv` and follow its existing schema and controlled labels. Preserve unique IDs, explicit units and the original source URLs.
 2. Update status, access, sources, evidence, clinical/demographic fields, family and overlap notes, verification and date as appropriate.
-3. Add release-level changes to `changes.csv`, provider-route results to `link-checks.csv` and significant limitations to `QA.md`. A blocked automated URL check alone does not mean the data are unavailable.
+3. Record release changes in `CHANGELOG.md`, provider route results in the registry and significant limitations in `QA.md`. A blocked automated URL check alone does not mean the data are unavailable.
 4. Update the review release, counts and changelog. The README snapshot and test expectations should match the new listed-release count.
 5. Review `app.js` and `facets.js` if introducing new values that affect search or filters.
 
 **Data safety:** only public-source dataset-level metadata belongs here. Never commit recordings, participant identifiers, private clinical values, internal lab files, access tokens or credentials. No external outreach or permission changes are needed to add verified public metadata.
+
+### Structured evidence
+
+Maintain one annotations.csv row per listed ID. Keep multi-value labels separated with ` | `. Supply age_basis and design_basis for each classification. Use ranges or named age groups, never means. Clinical fields require field-level evidence. Keep study-only mentions in field_mentions. Document column definitions, scope, exact peer or mirror relationships, units and processing. Use Not assessed when evidence is insufficient. Recheck clinical classifications against the release version on every update.
+
+Maintain papers.json by original URL. Preserve title, year, authors, journal or preprint source, DOI and reliable issue details and metadata provenance. Match title and DOI before adding a link. Keep paper role and evidence of reuse in datasets.csv.
 
 ## 3. Build and test
 
@@ -30,7 +36,7 @@ From the repository root:
 python build.py
 ```
 
-The build reads the CSV and embeds the site source into `index.html`. It is self-contained and opens locally. The current build checks for unique registry IDs and excluded releases.
+The build reads both CSVs and papers.json and embeds the site source into `index.html`. It is self-contained and opens locally. The current build checks for unique registry IDs and excluded releases.
 
 With Python, Playwright and Chromium installed:
 
@@ -38,6 +44,7 @@ With Python, Playwright and Chromium installed:
 python -m pip install playwright
 python -m playwright install chromium
 python test.py index.html
+python compare_test.py
 ```
 
 If using a different installed Chromium binary, set the `BROWSER` environment variable. The test suite includes snapshot-specific counts; update those expectations deliberately with each new registry version, rather than weakening them. Tests generate screenshots in the working directory.
@@ -52,6 +59,7 @@ Before committing, also test at desktop and phone widths:
 
 Commit changes coherently: updated registry, generated HTML, relevant source/tests and review documentation. Prefer a reviewed change set; do not mix in unrelated workspace files. If a published version exists, verify its live URL after deployment.
 
-This repository is currently a private review copy. Do not enable Pages, change visibility, transfer ownership or publish until approved by the repository owner. Private GitHub repository visibility does not necessarily mean Pages is private. Future scheduled additions should follow the same evidence and review process once the approved publication workflow is in place.
+The repository is public. Keep unapproved work in a separate preview until the owner authorizes release.
 
 Questions or corrections: [vereddan@tlvmc.gov.il](mailto:vereddan@tlvmc.gov.il).
+

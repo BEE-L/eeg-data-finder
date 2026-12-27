@@ -80,11 +80,10 @@ const archive='Clinical archives (may include epilepsy)',healthy='Healthy contro
 const index=rows.map(r=>{
  const f=facets(r),p=f.Population.slice(),s=f.Protocol.slice()
  if(r.section==='Large clinical EEG archives')p.push(archive)
- if(r.area==='Epilepsy')p.push('Epilepsy cohorts')
- const ref=['ds005385','ds004796','ds005486','nm000179','ds007176','ds005420','nm001711','ds007987'].includes(r.id),hc=design(r)==='Explicit healthy controls'
- if(ref||hc||r.id==='capslpdb')p.push(healthy)
- if(['ds004574','ds004579','ds004580','ds007427'].includes(r.id))p.push(healthy)
- if(r.id==='TDBRAIN syn25671079')p.push(healthy,'Parkinsonism','Other conditions')
+ if(r.diagnosis.includes("Epilepsy"))p.push('Epilepsy cohorts')
+ const ref=r.comparator.includes('Healthy reference'),hc=r.comparator.includes('Healthy controls')
+ if(ref||hc||r.comparator.some(c=>c.startsWith('Aging reference')))p.push(healthy)
+ if(r.id==='TDBRAIN syn25671079')p.push('Parkinsonism','Other conditions')
  const setting=r.setting||settingById[r.id]||'Unclear'
  if(/stroke|vascular|critical care|neonatal/i.test(r.area))p.push('Stroke & critical care')
  else if(r.area==='Traumatic injury')p.push('Brain injury')
@@ -92,53 +91,148 @@ const index=rows.map(r=>{
  else if(![archive,healthy,'Epilepsy cohorts','Parkinsonism','Dementia / MCI'].some(k=>p.includes(k))||/MS|neuroimmunology/i.test(r.area))p.push('Other conditions')
  if(/ieeg|ecog|seeg/i.test(r.mode))s.push('iEEG')
  if(/DBS-LFP/i.test(r.mode))s.push('DBS-LFP')
- if(['ds004796','nm000349','ds006466'].includes(r.id))s.push('Task')
- if(s.includes('Rest')&&s.includes('Eyes open'))s.push('Eyes-open rest')
  if(/scalp/i.test(r.mode))s.push('Scalp EEG')
  if(/ieeg|ecog|dbs/i.test(r.mode))s.push('Intracranial')
  if(/ambulatory/i.test(r.protocol))s.push('Ambulatory')
- const age=hasAge(r.demographics)
- const scales=[...new Set(r.clinical.match(/MoCA|UPDRS|MMSE|NAART|CDR|ADAS-Cog|BDI|Y-BOCS|DASS-42/gi)||[])]
- const terms=norm([r.name,r.id,r.owner,r.groups,r.mode,r.protocol,r.clinical,r.use,r.area,r.doi,r.access,...s].join(' '))
+ const age=hasAge(r.demographics)&&!['Pennsieve 662 / nm000454','Zenodo 4940267 / nm001121'].includes(r.id)
+ const scales=r.fields.filter(x=>['UPDRS','MoCA','MMSE','NAART','CRS-R','WHIM','ALSFRS-R'].includes(x))
+ const terms=norm([r.name,r.id,r.owner,r.groups,r.mode,r.protocol,r.clinical,r.area,r.doi,r.access,...r.fields,...r.field_dictionary,...r.diagnosis,...s].join(' '))
  return {r,p,s,setting,age,scales,terms,ref,hc}
 })
 for(const name of ['Stroke & critical care','Brain injury','ALS & motor disorders','Other conditions']){
  $('pop').add(new Option(name))
 }
+const signal='EEG signal files documented'
+const formWords={raw:'Raw documented',continuous:'Continuous recordings',signals:signal,signal,processed:'Processed signals',preprocessed:'Processed signals',epochs:'Clips / epochs',clips:'Clips / epochs',features:'Derived features'}
+const fieldWords=Object.fromEntries([...new Set(rows.flatMap(r=>[...r.fields,...r.field_mentions]))].map(x=>[x.toLowerCase(),x]))
+function possible(r,key,value){
+ if(key==='fields')return r.field_mentions.includes(value)
+ if(key!=='form'||value==='Unconfirmed')return false
+ if(value===signal)return /eeg|ecog/i.test(r.mode)
+ if(value==='Raw documented'&&r.form.includes('Processed signals'))return false
+ if(value==='Continuous recordings'&&r.form.includes('Clips / epochs'))return false
+ return r.form.includes(signal)||!r.form.length
+}
+// Require every other facet to match. Only explicitly supported uncertainty can relax a criterion.
+function classify(o,filters,words){
+ const missing=new Set()
+ function relax(k,v){
+  if(!possible(o.r,k,v))return false
+  missing.add(v)
+  return true
+ }
+ for(const [k,v] of filters){
+  if(v.length&&!v.some(x=>choices(k,o.r).includes(x))&&!v.some(x=>relax(k,x)))return null
+ }
+ for(const word of words){
+  if(match(o,word))continue
+  if(Object.hasOwn(formWords,word)&&relax('form',formWords[word]))continue
+  if(Object.hasOwn(fieldWords,word)&&relax('fields',fieldWords[word]))continue
+  return null
+ }
+ return [...missing]
+}
+let leads=[]
+function toggleCandidates(show){
+ const btn=$('toggle')
+ btn.setAttribute('aria-expanded',String(show))
+ btn.textContent=show?'Hide candidates':'Show candidates'
+ $('candidates').innerHTML=show?'<p>Outside the exact result count and CSV. Check each provider before use.</p>'+leads.map(({o,missing})=>'<div class=uncertain>Unconfirmed · '+esc(missing.join(', ').replace('Raw documented','raw status'))+'</div>'+item(o)).join(''):''
+ sync()
+}
+$('toggle').onclick=()=>toggleCandidates($('toggle').getAttribute('aria-expanded')!=='true')
+
+
 function match(o,word){
  const {p,s,terms,age,scales,r}=o
+ if(Object.hasOwn(formWords,word))return r.form.includes(formWords[word])
+ if(word==='age')return age
+ if(word==='sex'||word==='gender')return r.fields.includes('Sex / gender')
+ if(Object.hasOwn(fieldWords,word))return r.fields.includes(fieldWords[word])
  switch(word){
- case 'healthy':case 'hc':case 'controls':case 'control':return p.includes(healthy)
+ case 'vad':return r.diagnosis.includes('Vascular dementia (VaD)')
+ case 'pdd':return r.diagnosis.includes('Parkinson disease dementia (PDD)')
+ case 'healthy':case 'hc':return o.ref||o.hc
+ case 'controls':case 'control':return o.ref||o.hc||r.comparator.includes('No neurological disease')
  case 'dbs':case 'lfp':return s.includes('DBS-LFP')
  case 'ieeg':return s.includes('iEEG')
- case 'eo':return s.includes('Eyes open')
- case 'ec':return s.includes('Eyes closed')
- case 'msa':return /\bMSA\b/.test(r.groups)
+ case 'eo':return s.includes('EO rest')
+ case 'ec':return s.includes('EC rest')
+ case 'task':return s.includes('Task')
+ case 'photic':return r.id==='CAUEEG'||r.id==='ds006036'
+ 
+ case 'processed':case 'preprocessed':return r.form.includes('Processed signals')
+ case 'continuous':return r.form.includes('Continuous recordings')
+ case 'epochs':case 'clips':return r.form.includes('Clips / epochs')
+ case 'features':return r.form.includes('Derived features')
+ case 'artifact':case 'artifacts':return r.annotations.includes('Artifact labels')
+ case 'seizure':case 'seizures':return r.annotations.includes('Seizure labels')
+ case 'updrs':case 'mmse':case 'moca':case 'naart':return r.fields.includes(word.toUpperCase()==='MOCA'?'MoCA':word.toUpperCase())
+ case 'msa':return r.diagnosis.includes('Multiple system atrophy')
  case 'resting':case 'rest':return s.includes('Rest')
  case 'age':case 'aging':return age
  case 'large':case 'largest':return true
- case 'pd':case 'parkinson':case 'parkinsons':return p.includes('Parkinsonism')
+ case 'pd':case 'parkinson':case 'parkinsons':return r.diagnosis.includes('Parkinson disease')
  case 'scores':case 'score':case 'assessments':case 'assessment':case 'scales':return scales.length>0
- case 'cognition':case 'cognitive':return /MoCA|MMSE|NAART|cognitive testing/i.test(r.clinical)
- case 'epilepsy':return p.includes(archive)||r.area==='Epilepsy'
- case 'metadata':return !!r.clinical
+ case 'cognition':case 'cognitive':return scales.some(x=>['MoCA','MMSE','NAART'].includes(x))
+ case 'epilepsy':return r.diagnosis.includes('Epilepsy')
+ case 'metadata':return r.fields.length>0||r.annotations.length>0
  case 'differential':return /differential/i.test(r.use)||r.id==='CAUEEG'
- case 'clinical':return p.includes(archive)||terms.includes('clinical')||scales.length>0
- case 'ad':case 'alzheimers':case 'alzheimer':return /\bAD\b|alzheimer/i.test(r.groups+' '+r.name)
- case 'mci':return /\bMCI\b/.test(r.groups+' '+r.name)
+ case 'research':return o.setting==='Research study'
+ case 'clinical':return o.setting==='Clinical care'
+ case 'ied':case 'ieds':case 'spikes':case 'spike':return r.annotations.includes('Spikes / IEDs')
+ case 'eeg':return /eeg|ecog/i.test(r.mode)
+ case 'scalp':return s.includes('Scalp EEG')
+ case 'cdr':case 'bdi':case 'crs-r':case 'alsfrs-r':case 'whim':return r.fields.includes(word.toUpperCase())
+ case 'ad':case 'alzheimers':case 'alzheimer':return r.diagnosis.includes('Alzheimer disease')
+ case 'mci':return r.diagnosis.includes('MCI')
+ case 'ftd':return r.diagnosis.includes('FTD')
  default:return terms.includes(word)
  }
 }
-const labels={id:'Release',terms:'Access terms',evidence:'Count basis',notes:'Cautions',benchmark:'Version notes',route_check:'Provider link check',verification:'Review scope',checked:'Last evidence review'}
 const link=(url,label)=>'<a target=_blank rel=noreferrer href="'+esc(url)+'">'+esc(label)+' <svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3H2v11h11V10M8 2h6v6M14 2 7 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></a>'
-function detail(r){
- const urls=[...(r.id==='syn51549340'?[['Table 4 · Published group counts','https://pmc.ncbi.nlm.nih.gov/articles/PMC10710425/#Tab4']]:[]),['Dataset DOI',r.doi&&'https://doi.org/'+r.doi],['Additional source',r.source],['Dataset citation dashboard · live counts',r.citation_url],['Manifest',r.manifest],[r.reference.includes('draft')?'Unpublished draft':'Further evidence',r.reference], ]
- const refs=urls.filter(([l,u],i)=>u&&u!==r.paper&&urls.findIndex(z=>z[1]===u)===i).map(([l,u])=>link(u,l)).join('')
- const paper=r.paper?link(r.paper,r.paper_type||'Article · role unverified'):'No primary article verified here.'
- const reuse=r.reuse.split(' | ').filter(u=>u&&u!==r.paper)
- const studies=reuse.length?'<b>Selected studies using the data</b>'+reuse.map((u,i)=>link(u,'Study '+(i+1))).join('')+'<p>'+esc(r.paper_check)+'</p>':''
- return '<details><summary>Details & sources</summary><div class=full>'+Object.entries(labels).filter(([k])=>r[k]).map(([k,l])=>'<p><b>'+l+'</b>'+esc(r[k])+'</p>').join('')+'<b>Source or related article</b><p>'+paper+'</p>'+studies+(refs?'<b>Dataset & supporting references</b>'+refs:'')+'</div></details>'
+function paperName(u){
+ const p=papers[u]
+ return p?[p.authors,p.title,p.journal,p.year,p.doi].filter(Boolean).join(' · '):'Article'
 }
+function citation(u){
+ const p=papers[u]||{}
+ const title=p.title||'Article'
+ const tail=[p.journal,p.year].filter(Boolean).join('. ')+(p.volume?';'+p.volume+(p.issue?'('+p.issue+')':''):'')+(p.pages?':'+p.pages:'')
+ const target=p.doi?'https://doi.org/'+p.doi:u
+ const caption=p.doi?'doi:'+p.doi:'Article'
+ return '<li>'+(p.authors?esc(p.authors.replace(/\.$/,''))+'. ':'')+esc(title.replace(/\.$/,''))+'. '+(tail?'<i>'+esc(tail)+'</i>. ':'')+(!p.authors||!p.journal||!p.year?'<small>Partial reference</small> ':'')+link(target,caption).replace('<a ','<a aria-label="'+esc(caption+' · '+title)+'" ')+'</li>'
+}
+function overlap(r){
+ return [r.overlap_status,r.related_releases].filter(Boolean).join(' · ')
+}
+function articleRole(r){
+ const type=r.paper_type.toLowerCase()
+ if(/related|probable|pending|unresolved|uncertain|subset mapping/.test(type))return 'Related article'
+ if(/descriptor/.test(type))return 'Data descriptor'
+ if(/source|original/.test(type))return 'Source article'
+ return 'Related article'
+}
+function detail(r){
+ const line=(k,v)=>v?'<p><b>'+k+'</b>'+esc(v)+'</p>':''
+ const reuse=r.reuse.split(' | ').filter(u=>u&&u!==r.paper)
+ const refs=(r.paper?'<b>'+articleRole(r)+'</b><ul>'+citation(r.paper)+'</ul>':'')+
+ (reuse.length?'<b>Selected studies using the data</b><ul>'+reuse.map(citation).join('')+'</ul>':'')
+ const route=r.source&&['CAUEEG','EPILEPSIAE'].includes(r.id)?link(r.source,'Access application'):''
+ const tech=[['Channels',r.channels],['Sampling rate',r.sampling_rate],['Data format',r.data_format]]
+ const clinicalFields=r.fields.length?r.fields.join(', ')+' · '+r.clinical_status:''
+ return '<details><summary>Details & sources</summary><div class=full>'+
+ line('Release',[r.id,r.release_version&&!r.id.includes(r.release_version)?'v'+r.release_version:''].filter(Boolean).join(' · '))+
+ line('Full cohort',r.id==='syn51549340'||r.id==='TDBRAIN syn25671079'?r.groups:'')+line('Comparator',r.comparator.join(', '))+line('Age group',r.age_group.length?r.age_group.join(', ')+' · '+r.age_basis:'')+
+ line('Study design',r.study_design.length?r.study_design.join(', ')+' · '+r.design_basis:'')+
+ line('Clinical fields',clinicalFields)+line('Clinical context',r.clinical&&r.clinical.length>52&&!/audit|repository|provider|unverified|unconfirmed/i.test(r.clinical)?r.clinical:'')+line('Individual linkage unconfirmed',r.field_mentions.join(', '))+
+ line('Annotations',r.annotations.join(', '))+line('Signal form',r.form.filter(v=>v!==signal).join(', '))+
+ '<div class=technical>'+tech.map(([k,v])=>line(k,v||'Unknown')).join('')+'</div>'+
+ line('Overlap with other datasets',overlap(r))+
+ line('Before analysis',r.caution)+line('Access',r.access+(r.terms?' · '+r.terms:''))+(r.access!=='public'&&r.route_check!=='Page returned'?'<p>Confirm access with the provider before planning a study.</p>':'')+route+
+ (refs?'<h4>References</h4>'+refs:'')+'</div></details>'
+}
+
 function hasAge(d){
  if(!d||/\b(?:verify age|age (?:is )?(?:not|unknown|missing|unconfirmed|unavailable)|unknown age)\b/i.test(d))return false
  return /\b(?:ages?|aged|years?|months?|weeks?)\b|\d+\s*[–-]\s*\d+/i.test(d)
@@ -154,17 +248,18 @@ function demographics(r){
  if(!/\b(?:sex|gender|male|female|women|men|M|F)\b/i.test(d))return d+' · Sex unknown'
  return d
 }
-function clinical(r){
+function clinicalText(r){
  if(r.id==='TDBRAIN syn25671079')return 'BDI, Y-BOCS, DASS-42 and treatment response · Subsets only'
  const c=r.clinical
- if(r.id==='ds004584')return 'MoCA and UPDRS in TSV · UPDRS for PD'
- if(r.id==='ds002778')return 'MMSE, NAART and disease duration in TSV · Verify UPDRS'
- if(r.id==='ds003490')return 'Medication by visit · Verify UPDRS linkage'
+ if(r.id==='ds003490')return 'Medication by visit and task triggers'
+ if(r.id==='ds002778')return 'Handedness and side of deficits in TSV'
+ if(['ds004584','ds004574','ds004579','ds004580'].includes(r.id))return 'MoCA and UPDRS in TSV · UPDRS for PD'
+
  if(r.id==='OSF PEHJ9')return 'UPDRS and disease duration · Published summaries'
  if(r.id==='syn51549340')return 'MoCA, MMSE and CDR · Verify EEG subset'
  if(r.id==='BDSP Neurotech 1.0')return 'ICD-10, medications and comorbidities in a subset · Seizure and spike markers'
  if(r.id==='ds007020')return 'Vital status in TSV · Variable follow-up'
- if(r.id==='CAUEEG')return 'Diagnostic hierarchy and event markers'
+ if(r.id==='CAUEEG')return 'Exam diagnosis and event markers'
  if(c.includes('MDS-UPDRS'))return 'MDS-UPDRS III and dose · Check supplements'
  if(c.includes('Study reports cognitive'))return 'Cognitive testing and treatment arm · Verify linkage'
  if(c.includes('Reports no longer'))return 'Reports unavailable · Provider keyword search'
@@ -178,20 +273,65 @@ function protocol(r){
  if(r.id==='ds004796')return 'Rest · Eyes open and closed · MSIT and Sternberg tasks'
  return r.protocol.replace(/\bEO\b/g,'eyes open').replace(/\bEC\b/g,'eyes closed').replace('eyes open/eyes closed','eyes open and closed').replace('N refers to patients described in the study.','').replace(/\. Study L.*/,'')
 }
+const selected=new Set(),warnings=new Map()
+function credit(r){
+ const parts=r.owner.split(' / ')
+ const author=parts.findIndex(x=>/et al\./i.test(x))
+ if(author>0)parts.unshift(parts.splice(author,1)[0])
+ return parts.join(' · ')
+}
+function briefFields(r){
+ const named=r.fields.filter(x=>!['Age','Sex / gender','Diagnosis','Group','Exam diagnosis'].includes(x))
+ const values=[...new Set([...named,...r.annotations])]
+ if(r.id==='nm001279')return 'MoCA, UE-Fugl-Meyer, stroke type, lesion volume + more'
+ if(r.id==='nm001511')return 'UPDRS III (7/11), UMSARS II (4/11), LEDD, duration'
+ if(r.id==='nm000405')return 'UPDRS (15/16), duration, implant and contacts'
+ if(r.id==='nm000441')return 'UPDRS III OFF, LEDD, duration, handedness'
+ if(r.id==='HEEDB 4.1')return 'Clinical reports · diagnoses require review'
+ if(r.id==='TDBRAIN syn25671079')return 'Participant table · BDI, Y-BOCS, DASS-42, education and response'
+ if(['ds004584','ds004574','ds004579','ds004580'].includes(r.id))return 'MoCA and UPDRS in TSV · UPDRS for PD'
+ if(values.length)return values.slice(0,4).join(', ')+(values.length>4?' +'+(values.length-4):'')+(r.clinical_status==='Linked only in subset'?' · subset':'')
+ if(r.id==='CAUEEG')return 'Exam diagnosis and EO / EC / photic markers'
+ if(r.field_mentions.length)return r.field_mentions.slice(0,3).join(', ')+' · linkage unconfirmed'
+ if(!r.clinical||/Reports no longer|README|repository description/.test(r.clinical))return 'Not reported'
+ return clinicalText(r).split('. ')[0]
+}
+function briefDemo(r){
+ const d=r.demographics
+ if(r.id==='nm000149')return '20–78 years'
+ if(r.id==='nm000405')return '3 F, 13 M'
+ if(r.id==='nm000434')return '2 F, 2 M, 8 missing'
+ if(r.id==='ds007176')return '21–62 years · 28 F, 17 M (45 metadata IDs)'
+ if(r.id==='nm000402')return '4.3–58 years (28/29) · 17 F, 12 M'
+ if(r.id==='Zenodo 4940267 / nm001121')return 'Term neonates · 35 F, 42 M, 2 missing'
+ if(r.id==='Pennsieve 662 / nm000454')return '18 F, 12 M · full study, not iEEG subset'
+ if(!d||/verify age|clinical metadata subset/i.test(d))return 'Not reported'
+ if(r.id==='nm001711')return 'Study age bands only · no linked ages'
+ if(r.id==='SHHS PhysioNet')return 'Age and sex recorded'
+ if(r.id==='nm001279')return '51–85 years · 12 F, 15 M'
+ if(r.id==='nm000376')return '24–49 years · 4 F, 5 M'
+ if(r.id==='TDBRAIN syn25671079')return 'Age 5.04–87.89 · gender recorded'
+ if(r.id==='ds002778')return '47–82 years · gender recorded'
+ if(/Age not provided/.test(d))return 'Sex recorded'
+ if(/^(age, sex|age and sex|sex, age)$/i.test(d))return 'Age and sex recorded'
+ return d==='sex'?'Sex recorded':d
+}
 function item({r,setting}){
  const field=(name,v)=>'<div><dt>'+name+'</dt><dd>'+esc(v)+'</dd></div>'
- const counts=[r.people?num(r.people)+' '+(r.person_unit||'people'):'People unknown',r.recordings?num(r.recordings)+' '+(r.unit||'records'):'Record count unknown']
- if(r.id==='BDSP Neurotech 1.0')counts.push('Patient totals differ by source')
- let groups=r.groups.replace(/\bHC\b/g,'Healthy controls')
- if(r.id==='CAUEEG')groups='Overlapping exam labels · AD 230, MCI 417, VaD 79, FTD 14, parkinsonism 94 (PD 63), PDD 1, normal 459 (includes SMI)'
- if(!/\d/.test(groups)&&/controls|comparison| or | and controls/i.test(groups)&&!groups.includes('unknown')&&!groups.includes('unresolved'))groups+=' · Group sizes unknown'
- const author=/^[^/]+ et al\.$|^Singh \/ Narayanan$|^M\. F\. Anjum$|^Rabin \/ Geha$|^J\. F\. Cavanagh$/.test(r.owner)
- const origin=author?'Institution unknown · '+r.owner:r.owner
- return '<article data-id="'+esc(r.id)+'"><div class=line><h3>'+esc(r.name)+'</h3>'+link(r.data,'Provider')+'</div><div class=origin><span>Institution / team</span> '+esc(origin)+'</div><dl>'+
- field('Sample',counts.join(' · '))+field('Groups',groups)+
- field('Setting & signal',setting+' · '+r.mode)+field('Protocol',protocol(r))+
- field('Demographics',demographics(r))+field('Clinical data',clinical(r))+
- '</dl>'+(r.overlap?'<div class=overlap>'+esc(r.overlap)+'</div>':'')+'<div class=bottom><span class="'+(r.access.length>26?'long':'')+'">Access · '+esc(r.access)+'</span>'+detail(r)+'</div></article>'
+ const numPeople=r.people?num(r.people)+' '+r.person_unit:''
+ const count=r.recordings?num(r.recordings)+' '+r.unit:''
+ let groups=r.groups
+ if(r.id==='CAUEEG')groups='Nested exams · AD 230, MCI 417, VaD 79, FTD 14, parkinsonism 94 (PD 63), PDD 1, normal 459 incl. SMI'
+ if(r.id==='syn51549340')groups='157 in paper · 35 AD, 19 bvFTD, 29 PD, 32 MS, 42 controls'
+ if(r.id==='TDBRAIN syn25671079')groups='183 healthy, 25 Parkinson indications (15 formal), 314 MDD, 191 ADHD and others'
+ const context=setting==='Unclear'?'':setting
+ const record=[r.mode,context,protocol(r),count].filter(Boolean).join(' · ')
+ const open=link(r.data,'Open dataset').replace('<a ','<a aria-label="Open dataset · '+esc(r.name)+'" ')
+ const route=r.access==='public'?'Public':'Permission required'
+ const shared=r.overlap_status==='Confirmed overlap'||r.overlap_status==='Possible overlap'
+ return '<article data-id="'+esc(r.id)+'"><div class=line><div><h3>'+esc(r.name)+'</h3><div class=origin>'+esc(credit(r))+'</div></div><div class=route>'+open+'<span class="'+(r.access==='public'?'free':'restricted')+'">'+esc(route)+'</span></div></div><dl>'+
+ field('Cohort',[numPeople,groups].filter(Boolean).join(' · ')||'Not reported')+field('Recordings',record)+field('Demographics',briefDemo(r))+field('Clinical fields',briefFields(r))+
+ '</dl><div class=bottom><label class=choose><input type=checkbox class=pick '+(selected.has(r.id)?'checked ':'')+'aria-label="Compare '+esc(r.name)+'"> Compare</label>'+detail(r).replace('Details & sources','Details & sources'+(shared?' <small class=flag>'+esc(r.overlap_status)+'</small>':''))+'</div></article>'
 }
 
 const menus=[]
@@ -203,6 +343,8 @@ for(const select of document.querySelectorAll('.filters select')){
  m.dataset.title=select.options[0].text
  m.dataset.label=select.getAttribute('aria-label')
  m.innerHTML='<summary></summary><div class=panel><div class=choices role=group aria-label="'+m.dataset.label+'">'+[...select.options].slice(1).map(o=>'<label><input type=checkbox value="'+esc(o.value)+'">'+esc(o.text)+'</label>').join('')+'</div><div class=tools><button type=button>Clear</button><span>Match any</span><button type=button>Done</button></div></div>'
+ const help={age_group:'Includes some participants in the group, not necessarily the whole cohort. Numeric cutoffs: under 18, 18+, and 65+. When exact ages are unavailable, pediatric/adult labels follow the source. The groups can overlap.',study_design:'Repeated visits require distinct time points. Outcome follow-up may have only one EEG. Check subsets in Details.'}
+ if(help[m.id])m.querySelector('.panel').insertAdjacentHTML('afterbegin','<div class=hint>'+help[m.id]+'</div>')
  if(m.id==='setting')m.querySelector('.panel').insertAdjacentHTML('afterbegin','<div class="hint">Original purpose, inferred from the protocol. A hospital can host a research study.</div>')
  select.replaceWith(m)
  menus.push(m)
@@ -223,22 +365,190 @@ function picks(id){
  return a
 }
 
+function renderChips(){
+ const chips=$('chips')
+ const checked=menus.flatMap(m=>[...m.querySelectorAll(':checked')].map(el=>[m,el]))
+ chips.replaceChildren()
+ checked.forEach(([m,box],i)=>{
+  const chip=document.createElement('button')
+  chip.type='button'
+  const label=box.value==='Unconfirmed'?m.dataset.label+' unknown':box.value
+  chip.textContent=label+' ×'
+  chip.setAttribute('aria-label','Remove '+m.dataset.label+' filter: '+box.value)
+  chip.onclick=()=>{
+   box.checked=false
+   draw()
+   ;(chips.children[i]||chips.lastElementChild||$('q')).focus()
+  }
+  chips.append(chip)
+ })
+}
+
+let visible=[]
 function draw(){
- const q=norm($('q').value.trim()),words=q.replace(/eyes? open/g,'eo').replace(/eyes? closed/g,'ec').split(/\s+/)
+ const q=norm($('q').value.trim()),words=q.replace(/\b(?:eeg )?signal files?(?: documented)?\b/g,'signal').replace(/\bvascular dementia\b/g,'vad').replace(/\bparkinsons? (?:disease )?dementia\b/g,'pdd').replace(/\b(y bocs|dass 42|fog q)\b/g,x=>x.replace(' ','-')).replace(/\b(crs|alsfrs) r\b/g,'$1-r').replace(/\bclinical (scores?|assessments?|scales?)\b/g,'$1').replace(/\b(seizure|artifact|ied|spike)s? (labels?|annotations?)\b/g,'$1').replace(/\b(?:resting|rest) state\b/g,'rest').replace(/eyes? open/g,'eo').replace(/eyes? closed/g,'ec').split(/\s+/)
  const pop=picks('pop'),state=picks('state'),setting=picks('setting'),a=picks('access'),exact=index.find(o=>norm(o.r.id)===q)
- const found=index.filter(o=>(!setting.length||setting.includes(o.setting))&&(!pop.length||pop.some(x=>o.p.includes(x)))&&(!state.length||state.some(x=>o.s.includes(x)))&&(!a.length||a.includes(o.r.access==='public'?'Public':'Permission needed'))&&(exact?o===exact:words.every(w=>match(o,w))))
+ const filters=advanced.map(k=>[k,picks(k)]),n=filters.flatMap(x=>x[1]).length
+ $('extra').querySelector('summary').textContent='Advanced filters'+(n?' ('+n+')':'')
+ renderChips()
+ const found=[]
+ leads=[]
+ for(const o of index){
+  if(!((!setting.length||setting.includes(o.setting))&&(!pop.length||pop.some(x=>o.p.includes(x)))&&(!state.length||state.some(x=>o.s.includes(x)))&&(!a.length||a.includes(o.r.access==='public'?'Public':'Permission needed')))||(exact&&o!==exact))continue
+  const missing=classify(o,filters,exact?[]:words)
+  if(!missing)continue
+  if(missing.length)leads.push({o,missing})
+  else found.push(o)
+ }
  const sort=$('big').checked||words.some(w=>['large','largest'].includes(w))
  if(!sort&&(pop.includes(healthy)||words.some(w=>['healthy','hc','controls'].includes(w))))found.sort((x,y)=>Number(y.ref)-Number(x.ref))
+ if(sort)leads.sort((x,y)=>Number(y.o.r.people||-1)-Number(x.o.r.people||-1))
  if(sort)found.sort((x,y)=>Number(y.r.people||-1)-Number(x.r.people||-1))
+ $('sortnote').hidden=!sort
+ $('more').hidden=!leads.length
+ const requested=[...new Set(leads.flatMap(l=>l.missing))].join(', ').replace('Raw documented','raw status')
+ $('leadcount').textContent=leads.length+' additional '+(leads.length===1?'candidate':'candidates')+' · Unconfirmed: '+requested
+ toggleCandidates(false)
+ visible=found
+ $('export').disabled=!found.length
  $('count').textContent='Showing '+found.length+' of '+rows.length+' datasets'
- $('note').textContent=(pop.includes(archive)||words.includes('epilepsy'))&&found.some(o=>o.p.includes(archive))?'Mixed archives may include epilepsy. Counts cover all referrals. Verify diagnoses.':''
+ $('note').textContent=leads.length?'':words.includes('epilepsy')?'Epilepsy cohorts only. For mixed referrals, clear the keyword and choose Clinical archives.':words.some(x=>['updrs','mmse','moca','naart','raw','seizure','artifacts'].includes(x))?'Focused search uses documented release fields only. Unconfirmed matches are excluded.':(pop.includes(archive)||words.includes('epilepsy'))&&found.some(o=>o.p.includes(archive))?'Mixed archives may include epilepsy. Counts cover all referrals. Verify diagnoses.':''
  let last=''
  $('list').innerHTML=found.map(o=>{const section=o.p.includes(archive)?archive:o.ref&&(pop.includes(healthy)||words.some(w=>['healthy','hc','controls'].includes(w)))?'Reference cohorts':o.r.section
  const head=!sort&&section!==last?'<h2>'+esc(section)+'</h2>':''
  last=section
- return head+item(o)}).join('')||'<p>No matches. Try one fewer keyword or reset the filters.</p>'
+ return head+item(o)}).join('')||'<p>No matches. '+(/matched|matching/.test(q)?'Try “healthy EO age” and compare ages manually. Individual matching needs participant data.':/external|validation/.test(q)?'Try a diagnosis and recording state such as “AD EC”. Compare overlap before external validation.':words.includes('raw')?'Raw requires explicit evidence. Remove “raw” and check processing with the provider.':'Try one fewer keyword or reset the filters.')+'</p>'
+ sync()
 }
 document.querySelector('form').oninput=draw
 $('big').onchange=draw
 $('clear').onclick=()=>{document.querySelector('form').reset();$('big').checked=false;draw();$('q').focus()}
-draw()
+function sync(){
+ $('compare').hidden=!selected.size
+ $('compare').textContent='Compare ('+selected.size+(selected.size===4?'/4':'')+')'
+ $('compare').disabled=!selected.size
+ for(const el of document.querySelectorAll('.pick')){
+  el.checked=selected.has(el.closest('article').dataset.id)
+  el.disabled=!el.checked&&selected.size>=4
+ }
+ $('compare').title='Compare up to four releases across searches'
+}
+$('candidates').onchange=$('list').onchange=e=>{
+ if(!e.target.matches('.pick'))return
+ const id=e.target.closest('article').dataset.id
+ if(e.target.checked){
+  selected.add(id)
+  const lead=leads.find(l=>l.o.r.id===id)
+  if(lead)warnings.set(id,lead.missing)
+  else warnings.delete(id)
+ }
+ else selected.delete(id)
+ sync()
+}
+function modal(title,body){
+ $('heading').textContent=title
+ $('body').innerHTML=body
+ if(!$('dialog').open)$('dialog').showModal()
+}
+$('close').onclick=()=>$('dialog').close()
+$('dialog').onclose=()=>{if(!$('dialog').open&&!selected.size&&$('compare').disabled&&document.activeElement===document.body)$('q').focus()}
+function compare(){
+ const data=[...selected].map(id=>index.find(o=>o.r.id===id))
+ const caution=r=>{
+  const lead=leads.find(l=>l.o.r.id===r.id)||(warnings.has(r.id)?{missing:warnings.get(r.id)}:null)
+  return lead?'<br><span class=uncertain>Unconfirmed · '+esc(lead.missing.join(', ').replace('Raw documented','raw status'))+'</span>':''
+ }
+ const lines=[
+ ['Participants',r=>r.people&&num(r.people)+' '+r.person_unit],
+ ['Recordings',r=>r.recordings&&num(r.recordings)+' '+r.unit],
+ ['Cohort',r=>r.groups],
+ ['Design',r=>r.study_design.join(', ')],
+ ['Age range',r=>r.age_range],['Age groups',r=>r.age_group.join(', ')],['Sex / gender',r=>r.sex_summary],
+ ['Modality',r=>r.mode],['Setting',(r,o)=>o.setting==='Unclear'?'':o.setting],
+ ['State / task',protocol],['Signal form',r=>r.form.filter(v=>v!==signal).join(', ')],
+ ['Channels',r=>r.channels],['Sampling rate',r=>r.sampling_rate],['Format',r=>r.data_format],
+ ['Clinical fields',r=>r.fields.filter(v=>!['Age','Sex / gender','Diagnosis'].includes(v)).join(', ')],
+ ['Annotations',r=>r.annotations.join(', ')],
+ ['Access',r=>r.access+(r.terms&&!/^Check/.test(r.terms)?' · '+r.terms:'')],['Overlap',r=>r.overlap_status],
+ ['Related releases',r=>r.related_releases],
+ ['Caveats',r=>[r.caution,r.field_mentions.length?'Linkage unknown: '+r.field_mentions.join(', '):'',/subset|linkage|unresolved/i.test(r.clinical_status)?r.clinical_status:''].filter(Boolean).join(' · ')]
+ ]
+ function cellText(value){
+  if(!value)return '—'
+  if(value.length<=125)return esc(value)
+  const cut=value.lastIndexOf(' ',105)
+  return '<details><summary>'+esc(value.slice(0,cut))+'…</summary>'+esc(value)+'</details>'
+ }
+ const head=data.map(({r},i)=>'<th scope=col>'+link(r.data,r.name)+'<div class=compareID>'+esc(r.id)+'</div>'+caution(r)+'<button data-index="'+i+'" aria-label="Remove '+esc(r.name)+'">Remove</button></th>').join('')
+ const cells=lines.map(([k,fn])=>{
+  const values=data.map(o=>fn(o.r,o))
+  if(!values.some(Boolean)&&['Related releases','Signal form','Caveats'].includes(k))return ''
+  const section=['Modality','Channels','Clinical fields','Access'].includes(k)
+  return '<tr'+(section?' class=section':'')+'><th scope=row>'+k+'</th>'+values.map(v=>'<td>'+cellText(v)+'</td>').join('')+'</tr>'
+ }).join('')
+ modal('Compare releases','<p>— = not reported. Check units and overlap before pooling. <span class=swipe>Swipe sideways for more columns.</span></p><div class=scroll style="--table-width:calc(var(--rowwidth) + '+data.length+' * var(--colwidth))" tabindex=0 role=region aria-label="Scrollable comparison"><table><thead><tr><th scope=col>Release</th>'+head+'</tr></thead><tbody>'+cells+'</tbody></table></div><button id=empty>Clear comparison</button>')
+
+ $('empty').onclick=()=>{selected.clear();sync();$('dialog').close();$('q').focus()}
+ for(const b of $('body').querySelectorAll('[data-index]'))b.onclick=()=>{
+  selected.delete(data[b.dataset.index].r.id);sync()
+  if(!selected.size){$('dialog').close();$('q').focus();return}
+  compare();$('body').querySelector('[data-index]').focus()
+ }
+}
+$('compare').onclick=compare
+function address(){
+ const v=new URLSearchParams()
+ if($('q').value)v.set('q',$('q').value)
+ for(const m of menus)for(const x of picks(m.id))v.append(m.id,x)
+ if($('toggle').getAttribute('aria-expanded')==='true')v.set('candidates','1')
+ if($('big').checked)v.set('largest','1')
+ for(const id of selected){
+  v.append('compare',id)
+  for(const label of warnings.get(id)||[])v.append('check.'+id,label)
+ }
+ return location.href.split('#')[0]+'#'+v.toString()
+}
+function restore(){
+ const v=new URLSearchParams(location.hash.slice(1))
+ $('q').value=v.get('q')||''
+ for(const m of menus)for(const x of m.querySelectorAll('input'))x.checked=v.getAll(m.id).includes(x.value)
+ $('big').checked=v.has('largest')
+ $('extra').open=advanced.some(k=>picks(k).length)
+ selected.clear()
+ warnings.clear()
+ for(const id of v.getAll('compare')){
+  const r=rows.find(r=>r.id===id)
+  if(!r||selected.size>=4)continue
+  selected.add(id)
+  const missing=[...new Set(v.getAll('check.'+id))].filter(x=>r.field_mentions.includes(x)||Object.values(formWords).includes(x)&&!r.form.includes(x)&&possible(r,'form',x))
+  if(missing.length)warnings.set(id,missing)
+ }
+ draw()
+ if(leads.length&&v.has('candidates'))toggleCandidates(true)
+}
+window.addEventListener('hashchange',restore)
+$('share').onclick=()=>{
+ modal('Share search','<p>Includes keywords, filters, sort and comparison choices. Avoid entering sensitive information.</p>'+(location.protocol==='file:'?'<p>Offline preview. This link only works at the same local path.</p>':'')+'<input readonly id=url aria-label="Search link"><button id=copy>Copy link</button><span id=copied role=status></span>')
+ $('url').value=address()
+ $('url').select()
+ $('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText($('url').value);$('copied').textContent=' Link copied'}
+  catch{$('url').focus();$('url').select();$('copied').textContent=' Copy the selected link manually'}
+ }
+}
+function cell(v){
+ let s=Array.isArray(v)?v.join(' | '):String(v??'')
+ if(/^[\s\uFEFF]*[=+@-]/.test(s))s="'"+s
+ return '"'+s.replaceAll('"','""')+'"'
+}
+$('export').onclick=()=>{
+ const ds=visible.map(({r,setting,p,s})=>({...r,setting,population_filters:p,recording_filters:s,publication:r.paper?paperName(r.paper):'',reuse_titles:r.reuse.split(' | ').filter(Boolean).map(paperName),publication_doi:papers[r.paper]?.doi||'',reuse_dois:r.reuse.split(' | ').map(u=>papers[u]?.doi).filter(Boolean)}))
+ if(!ds.length)return
+ const csv=[Object.keys(ds[0]),...ds.map(Object.values)].map(row=>row.map(cell).join(',')).join('\r\n')
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}))
+ a.download='EEG-datasets-'+ds.length+'.csv'
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+restore()
+

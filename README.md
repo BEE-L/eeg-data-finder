@@ -25,13 +25,15 @@ EEG Data Finder brings scattered research datasets into one simple interface, so
 - **Find relevant populations:** Parkinsonism, dementia and MCI, epilepsy, healthy controls and other neurological conditions.
 - **Filter by recording:** resting-state EEG, cognitive tasks, intracranial EEG and DBS-LFP, alongside recording setting and access.
 - **Compare cohorts:** reported sample sizes, age and sex, diagnoses, recording protocols, clinical measures and original providers.
-- **Go to the evidence:** source publications, selected studies using the data, and citation dashboards where available.
+- **Go to the evidence:** source publications, documented reuse, access terms and cohort overlap.
 
 ## Using the website
 
-Search by dataset, diagnosis or clinical measure, then combine filters to narrow the results. Open a dataset’s details to check protocols, access requirements, source publications and related studies.
+Search by dataset, diagnosis or clinical measure, then combine filters to narrow the results. Advanced filters cover age group, study design, clinical fields and annotations. Select any values within one menu, then intersect with the next menu. Open a dataset’s details to check protocols, access requirements, source publications and related studies.
 
-Try `PD clinical scores`, `healthy eyes open age`, `AD MCI` or `DBS`. No download or account is needed to browse the catalog. Individual data providers may require access approval.
+Try `PD EO UPDRS`, `raw clinical iEEG`, `healthy eyes open age`, `AD MCI` or `DBS`. No download or account is needed to browse the catalog. Individual data providers may require access approval.
+
+Compare up to four releases across searches. Share search preserves the current choices. Export CSV includes exact matches only. Unconfirmed candidates are shown separately. Local links require the same file path.
 
 ## A note on the data
 
@@ -55,4 +57,5 @@ Built in collaboration with OpenAI Codex.
 
 ---
 
-<sub>Release: v6.4 · [Changelog](CHANGELOG.md) · [Maintenance and updates](MAINTENANCE.md)</sub>
+<sub>Release: v7.2 · [Changelog](CHANGELOG.md) · [Maintenance and updates](MAINTENANCE.md)</sub>
+

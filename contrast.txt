@@ -1,0 +1,6 @@
+1280 light PASS · 1–4 columns, sticky axes, links, escape, clear, remove
+1280 dark PASS · 1–4 columns, sticky axes, links, escape, clear, remove
+390 light PASS · 1–4 columns, sticky axes, links, escape, clear, remove
+390 dark PASS · 1–4 columns, sticky axes, links, escape, clear, remove
+320 light PASS · 1–4 columns, sticky axes, links, escape, clear, remove
+320 dark PASS · 1–4 columns, sticky axes, links, escape, clear, remove
