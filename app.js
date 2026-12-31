@@ -699,3 +699,19 @@ document.addEventListener('keydown',e=>{
  if(e.key!=='Escape'||$('dialog').open)return
  if($('options').open){$('options').open=false;$('options').querySelector('summary').focus()}
 })
+
+// Keep the trigger and its choices together when a menu opens near the fold.
+document.addEventListener('toggle',e=>{
+ const menu=e.target
+ if(!menu.open||!menu.matches('.filter,#options'))return
+ requestAnimationFrame(()=>{
+  if(!menu.open)return
+  const trigger=menu.querySelector('summary').getBoundingClientRect()
+  const panel=menu.querySelector('.panel,.commands').getBoundingClientRect()
+  const view=window.visualViewport
+  const top=view?view.offsetTop:0
+  const bottom=top+(view?view.height:innerHeight)
+  const shift=Math.min(trigger.top-top-8,panel.bottom-bottom+8)
+  if(shift>0)window.scrollBy(0,Math.ceil(shift))
+ })
+},true)
