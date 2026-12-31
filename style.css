@@ -593,3 +593,19 @@ footer#contact{margin-top:36px}
 #chips>span{font-size:14px;color:#526676;align-self:center}
 .filter summary:focus-visible,button:focus-visible,a:focus-visible{outline-offset:2px}
 @media(max-width:365px){.bar #clear{margin-left:2px}.bar{gap:9px}}
+
+/* Phone and touch filters expand in the page. Only the document scrolls. */
+.filter>summary{position:relative;display:flex;align-items:center}
+.filter>summary>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:800px),(pointer:coarse){
+ #filterBody .filters{display:block}
+ #filterBody .filter{position:static;margin:6px 0;color-scheme:light}
+ #filterBody .filter>summary{min-height:44px;height:auto;font-size:15px;padding:10px 28px 10px 12px}
+ #filterBody .filter[open]>summary:after{content:'▴'}
+ #filterBody .filter .panel{position:static;width:100%;max-width:none;box-shadow:none;margin-top:4px;background:#fff;color:#152e40}
+ #filterBody .choices{max-height:none;overflow:visible}
+ #filterBody .choices label{min-height:46px;padding:7px 6px;color:#152e40;overflow-wrap:anywhere}
+ #filterBody .tools{gap:4px;padding:2px 4px;flex-wrap:wrap}
+ #filterBody .tools button{min-height:44px;color:#00645e;background:#fff;font-size:16px;padding:6px}
+}
+

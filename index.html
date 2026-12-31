@@ -593,6 +593,22 @@ footer#contact{margin-top:36px}
 #chips>span{font-size:14px;color:#526676;align-self:center}
 .filter summary:focus-visible,button:focus-visible,a:focus-visible{outline-offset:2px}
 @media(max-width:365px){.bar #clear{margin-left:2px}.bar{gap:9px}}
+
+/* Phone and touch filters expand in the page. Only the document scrolls. */
+.filter>summary{position:relative;display:flex;align-items:center}
+.filter>summary>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:800px),(pointer:coarse){
+ #filterBody .filters{display:block}
+ #filterBody .filter{position:static;margin:6px 0;color-scheme:light}
+ #filterBody .filter>summary{min-height:44px;height:auto;font-size:15px;padding:10px 28px 10px 12px}
+ #filterBody .filter[open]>summary:after{content:'▴'}
+ #filterBody .filter .panel{position:static;width:100%;max-width:none;box-shadow:none;margin-top:4px;background:#fff;color:#152e40}
+ #filterBody .choices{max-height:none;overflow:visible}
+ #filterBody .choices label{min-height:46px;padding:7px 6px;color:#152e40;overflow-wrap:anywhere}
+ #filterBody .tools{gap:4px;padding:2px 4px;flex-wrap:wrap}
+ #filterBody .tools button{min-height:44px;color:#00645e;background:#fff;font-size:16px;padding:6px}
+}
+
 </style>
 <main><header><b><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" width="46" height="46" aria-hidden="true"><path d="M26 3Q30 1 34 3L52 13Q56 15 56 20V40Q56 45 52 47L34 57Q30 59 26 57L8 47Q4 45 4 40V20Q4 15 8 13Z" fill="#0B4545"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M11 31H16L20 26L24 37L29 17L34 43L39 26L43 31H49" stroke="#ffffff" stroke-width="3.1"/></g><circle cx="49" cy="31" r="4" fill="#ffce67"/></svg>BEE-Lab</b><button type=button id=about>About</button><a class="contact-link" href="mailto:vereddan@tlvmc.gov.il" aria-label="Contact Daniel Vered by email">Contact</a></header>
 <h1>EEG Data Finder</h1><div id=info hidden><div id=coverage></div><div class=full><b>v8.3 · Dec 2026</b> · Selected external releases. People count individuals. IDs and folders count indexed entries. A person may contribute several visits, files or epochs. Listings describe releases, which can share participants. The catalog does not host signals or certify waveform quality. Public access does not establish reuse rights. Check licenses and individual linkage at the source. <a href="mailto:vereddan@tlvmc.gov.il">Suggest a correction</a>.</div></div>
@@ -1014,7 +1030,7 @@ for(const select of document.querySelectorAll('.filters select')){
  m.className='filter'
  m.dataset.title=select.options[0].text
  m.dataset.label=select.getAttribute('aria-label')
- m.innerHTML='<summary></summary><div class=panel><div class=choices role=group aria-label="'+m.dataset.label+'">'+[...select.options].slice(1).map(o=>'<label><input type=checkbox value="'+esc(o.value)+'">'+esc(o.text)+'</label>').join('')+'</div><div class=tools><button type=button>Clear</button><span>Match any</span><button type=button>Done</button></div></div>'
+ m.innerHTML='<summary><span></span></summary><div class=panel><div class=choices role=group aria-label="'+m.dataset.label+'">'+[...select.options].slice(1).map(o=>'<label><input type=checkbox value="'+esc(o.value)+'">'+esc(o.text)+'</label>').join('')+'</div><div class=tools><button type=button>Clear</button><span>Match any</span><button type=button>Done</button></div></div>'
  const help={age_group:'Includes some participants in the group, not necessarily the whole cohort. Numeric cutoffs: under 18, 18+, and 65+. When exact ages are unavailable, pediatric/adult labels follow the source. The groups can overlap.',study_design:'Repeated visits require distinct time points. Outcome follow-up may have only one EEG. Check subsets in Details.'}
  if(help[m.id])m.querySelector('.panel').insertAdjacentHTML('afterbegin','<div class=hint>'+help[m.id]+'</div>')
  if(m.id==='setting')m.querySelector('.panel').insertAdjacentHTML('afterbegin','<div class="hint">Original purpose, inferred from the protocol. A hospital can host a research study.</div>')
@@ -1030,7 +1046,7 @@ document.addEventListener('focusin',e=>closeFilters(e.target.closest('.filter'))
 function picks(id){
  const m=$(id),a=[...m.querySelectorAll(':checked')].map(i=>i.value)
  const s=m.querySelector('summary')
- s.textContent=a.length===0?m.dataset.title:a.length===1?a[0]:m.dataset.label+' ('+a.length+')'
+ s.querySelector('span').textContent=a.length===0?m.dataset.title:a.length===1?a[0]:m.dataset.label+' ('+a.length+')'
  s.title=a.join(id==='fields'&&$('logic').value==='all'?' and ':' or ')
  s.setAttribute('aria-label',m.dataset.label+' · '+(s.title||'All'))
  m.classList.toggle('picked',!!a.length)
@@ -1339,6 +1355,7 @@ document.addEventListener('toggle',e=>{
   const top=view?view.offsetTop:0
   const bottom=top+(view?view.height:innerHeight)
   const shift=Math.min(trigger.top-top-8,panel.bottom-bottom+8)
+  if(trigger.top<top&&menu.matches('.filter')){window.scrollBy(0,trigger.top-top-8);return}
   if(shift>0)window.scrollBy(0,Math.ceil(shift))
  })
 },true)

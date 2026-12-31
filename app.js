@@ -387,7 +387,7 @@ for(const select of document.querySelectorAll('.filters select')){
  m.className='filter'
  m.dataset.title=select.options[0].text
  m.dataset.label=select.getAttribute('aria-label')
- m.innerHTML='<summary></summary><div class=panel><div class=choices role=group aria-label="'+m.dataset.label+'">'+[...select.options].slice(1).map(o=>'<label><input type=checkbox value="'+esc(o.value)+'">'+esc(o.text)+'</label>').join('')+'</div><div class=tools><button type=button>Clear</button><span>Match any</span><button type=button>Done</button></div></div>'
+ m.innerHTML='<summary><span></span></summary><div class=panel><div class=choices role=group aria-label="'+m.dataset.label+'">'+[...select.options].slice(1).map(o=>'<label><input type=checkbox value="'+esc(o.value)+'">'+esc(o.text)+'</label>').join('')+'</div><div class=tools><button type=button>Clear</button><span>Match any</span><button type=button>Done</button></div></div>'
  const help={age_group:'Includes some participants in the group, not necessarily the whole cohort. Numeric cutoffs: under 18, 18+, and 65+. When exact ages are unavailable, pediatric/adult labels follow the source. The groups can overlap.',study_design:'Repeated visits require distinct time points. Outcome follow-up may have only one EEG. Check subsets in Details.'}
  if(help[m.id])m.querySelector('.panel').insertAdjacentHTML('afterbegin','<div class=hint>'+help[m.id]+'</div>')
  if(m.id==='setting')m.querySelector('.panel').insertAdjacentHTML('afterbegin','<div class="hint">Original purpose, inferred from the protocol. A hospital can host a research study.</div>')
@@ -403,7 +403,7 @@ document.addEventListener('focusin',e=>closeFilters(e.target.closest('.filter'))
 function picks(id){
  const m=$(id),a=[...m.querySelectorAll(':checked')].map(i=>i.value)
  const s=m.querySelector('summary')
- s.textContent=a.length===0?m.dataset.title:a.length===1?a[0]:m.dataset.label+' ('+a.length+')'
+ s.querySelector('span').textContent=a.length===0?m.dataset.title:a.length===1?a[0]:m.dataset.label+' ('+a.length+')'
  s.title=a.join(id==='fields'&&$('logic').value==='all'?' and ':' or ')
  s.setAttribute('aria-label',m.dataset.label+' · '+(s.title||'All'))
  m.classList.toggle('picked',!!a.length)
@@ -712,6 +712,7 @@ document.addEventListener('toggle',e=>{
   const top=view?view.offsetTop:0
   const bottom=top+(view?view.height:innerHeight)
   const shift=Math.min(trigger.top-top-8,panel.bottom-bottom+8)
+  if(trigger.top<top&&menu.matches('.filter')){window.scrollBy(0,trigger.top-top-8);return}
   if(shift>0)window.scrollBy(0,Math.ceil(shift))
  })
 },true)
