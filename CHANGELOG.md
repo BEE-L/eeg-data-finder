@@ -1,3 +1,10 @@
+# 8.2
+
+- Separate modality and recording condition. Match any or all selected clinical fields within a release.
+- Compare up to four releases, navigate one column at a time on small screens and export the selection with its uncertainty notes.
+- Refine metadata and distinguish BIDS organization from file format. The 140 releases include 119 public and 21 controlled routes.
+- Run smoke.py for the current browser checks. The previous QA report describes v7.2.
+
 # 7.2
 
 - Clarified that age filters indicate inclusion, not exclusive cohort composition; source-defined labels may use different cutoffs.

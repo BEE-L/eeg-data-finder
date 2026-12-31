@@ -18,7 +18,7 @@ A lightweight web application for discovering publicly available EEG and related
 
 ## Explore
 
-![EEG Data Finder preview, showing a dementia dataset with cohort, protocol, clinical data and access information](assets/preview.png)
+![EEG Data Finder preview, showing clinical archives with cohort, protocol, clinical data and access information](assets/preview.png)
 
 EEG Data Finder brings scattered research datasets into one simple interface, so you can quickly discover existing cohorts, plan external validation, or identify data for a new study.
 
@@ -57,5 +57,5 @@ Built in collaboration with OpenAI Codex.
 
 ---
 
-<sub>Release: v7.2 · [Changelog](CHANGELOG.md) · [Maintenance and updates](MAINTENANCE.md)</sub>
+<sub>Release: v8.2 · [Changelog](CHANGELOG.md) · [Maintenance and updates](MAINTENANCE.md)</sub>
 

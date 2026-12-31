@@ -1,0 +1,139 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+import csv,io,os
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path=os.getenv('BROWSER') or None,args=['--disable-gpu','--disable-background-networking'])
+ for w in (1280,390,320):
+  t=b.new_page(viewport={'width':w,'height':880},color_scheme='dark' if w!=1280 else 'light')
+  t.context.set_offline(True)
+  t.set_default_timeout(3000)
+  errors=[]
+  t.on('pageerror',lambda e:errors.append(str(e)))
+  t.goto(Path('index.html').resolve().as_uri())
+  print(w,errors,t.inner_text('#coverage'))
+  def check():
+   assert not errors,errors
+   assert t.evaluate('document.documentElement.scrollWidth<=innerWidth')
+  def ids():return t.locator('#list article').evaluate_all('xs=>xs.map(x=>x.dataset.id)')
+  assert len(ids())==140
+  check()
+  rect=t.locator('#list article').first.bounding_box()
+  print('First card top and height',rect['y'],rect['height'])
+  if w<600:
+   assert 455<=rect['y']<=520
+   assert t.locator('.about summary').bounding_box()['x']>t.locator('#coverage').bounding_box()['x']+t.locator('#coverage').bounding_box()['width']
+  else:assert rect['height']<275
+  if os.getenv('SCREENSHOTS'):t.screenshot(path=f'home{w}.png')
+  for i,n in enumerate([1,3,1,14]):
+   if i==2 and w<600:t.click('#advance')
+   t.locator('.examples button').nth(i).click()
+   assert len(ids())==n
+  t.fill('#q','EO')
+  assert t.evaluate("leads.some(z=>z.o.r.id==='CAUEEG')") and 'CAUEEG' not in ids()
+  t.fill('#q','PD healthy EO')
+  assert t.evaluate("leads.some(z=>z.o.r.id==='TDBRAIN syn25671079')")
+  t.fill('#q','ds004580')
+  t.locator('#list summary').first.focus()
+  t.keyboard.press('Enter')
+  assert 'Source differences' in t.inner_text('#list')
+  t.keyboard.press('Enter')
+  for q in ['PD EO UPDRS','healthy EO age','AD vs MCI public','EEG test-retest age','seizure detection','sleep staging','age prediction','EEG 64 channels','BIDS','raw clinical iEEG','PD healthy EO','rest','xxxxzzz']:
+   t.fill('#q',q)
+   hits=ids()
+   if w==1280:print(q,len(hits),hits[:2])
+   if q=='age prediction':assert t.is_visible('#more')
+   if q=='AD vs MCI public':assert t.evaluate("visible.every(({r})=>r.diagnosis.includes('MCI')&&r.diagnosis.includes('Alzheimer disease')&&r.access==='public')")
+   if q=='EEG test-retest age':assert hits==['ds007176']
+   if q=='rest':assert 'nm001476' not in hits and 'CAUEEG' not in hits
+   if q=='PD healthy EO':assert 'TDBRAIN syn25671079' not in hits
+   if q in ('xxxxzzz','age prediction'):assert not hits
+   elif q not in ['PD healthy EO','raw clinical iEEG']:assert hits,q
+   check()
+  t.click('#clear')
+  t.click('#extra summary')
+  def choose(f,v):
+   t.click('#'+f+' summary')
+   check()
+   for x in v:t.check('#'+f+' input[value="'+x+'"]')
+   t.keyboard.press('Escape')
+  choose('fields',['MoCA','UPDRS'])
+  anyn=len(ids())
+  t.select_option('#logic','all')
+  print('fields',anyn,len(ids()))
+  assert anyn>len(ids())>=4
+  choose('modality',['Scalp EEG'])
+  choose('state',['EO rest'])
+  assert 'ds004584' in ids()
+  t.click('#extra summary')
+  t.evaluate("document.getElementById('chips').scrollIntoView()")
+  if os.getenv('SCREENSHOTS'):t.screenshot(path=f'results{w}.png')
+  t.click('#share')
+  url=t.input_value('#url')
+  t.keyboard.press('Escape')
+  old=ids()
+  t.goto(url)
+  assert t.input_value('#logic')=='all' and ids()==old
+  t.click('#clear')
+  for x in ['ds004584','ds003490','ds004574','ds004504']:
+   t.fill('#q',x)
+   t.check('#list .pick')
+   check()
+   if x=='ds003490':
+    t.click('#compare')
+    assert '134 metadata keys' not in t.inner_text('.notice')
+    t.keyboard.press('Escape')
+  t.click('#compare')
+  assert '134 metadata keys' in t.inner_text('.notice')
+  assert t.is_hidden('#dock')
+  assert t.eval_on_selector('thead th','e=>getComputedStyle(e).position')=='sticky'
+  assert t.eval_on_selector('tbody th','e=>getComputedStyle(e).position')=='sticky'
+  if os.getenv('SCREENSHOTS'):t.screenshot(path=f'compare{w}.png')
+  assert 'ds003490' not in t.inner_text('.notice') and 'ds004584' in t.inner_text('.notice')
+  assert t.eval_on_selector('.notice','el=>el.scrollHeight<=el.clientHeight+1')
+  if w<600:
+   assert t.is_hidden('#dock')
+   for step in (2,3,4):
+    t.click('#next')
+    t.wait_for_function(f"document.querySelector('#position').textContent=='{step} of 4'")
+   assert t.is_disabled('#next')
+   t.click('#prev')
+   t.wait_for_function("document.querySelector('#position').textContent=='3 of 4'")
+  with t.expect_download() as event:t.click('#chosen')
+  download=event.value
+  records=list(csv.DictReader(io.StringIO(download.path().read_text(encoding='utf-8-sig'))))
+  assert len(records)==4 and records[0]['data'].startswith('https')
+  if w<600:
+   t.eval_on_selector('.scroll', '''el=>{
+    const make=x=>new Touch({identifier:2,target:el,clientX:x,clientY:440})
+    el.dispatchEvent(new TouchEvent('touchstart',{touches:[make(50)]}))
+    el.dispatchEvent(new TouchEvent('touchend',{changedTouches:[make(235)]}))
+   }''')
+   assert t.inner_text('#position')=='2 of 4'
+  t.locator('[data-index]:visible').first.click()
+  assert t.locator('[data-index]').count()==3
+  t.click('#empty')
+  assert t.is_hidden('#dock')
+  check()
+  t.fill('#q','ds004584')
+  t.check('#list .pick')
+  t.fill('#q','age prediction')
+  t.click('#compare')
+  assert 'age prediction suitability' in t.inner_text('#body')
+  def exported_warning():
+   with t.expect_download() as event:t.click('#chosen')
+   return next(csv.DictReader(io.StringIO(event.value.path().read_text(encoding='utf-8-sig'))))['selection_uncertainty']
+  assert exported_warning()=='age prediction suitability'
+  t.click('#empty')
+  t.fill('#q','PD raw')
+  t.click('#toggle')
+  t.check('#candidates article[data-id="ds004584"] .pick')
+  t.fill('#q','age prediction')
+  t.click('#compare')
+  merged=exported_warning().split(' | ')
+  assert set(merged)=={'Raw documented','age prediction suitability'},merged
+  assert t.inner_text('thead .uncertain')=='Unconfirmed · '+', '.join(merged)
+  t.click('#empty')
+  check()
+  print('PASS',w)
+  t.close()
+ b.close()

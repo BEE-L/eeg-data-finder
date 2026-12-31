@@ -1394,5 +1394,19 @@
     "issue": "2",
     "pages": "409-418",
     "source": "https://api.crossref.org/works/10.1016/j.clinph.2017.11.023"
+  },
+  "https://doi.org/10.1038/s41597-026-07540-5": {
+    "title": "A multimodal epilepsy dataset of paired 3-Tesla and 7-Tesla MRI and intracranial EEG",
+    "year": "2026",
+    "authors": "Imtiaz, T., Lucas, A., Josyula, M., et al.",
+    "journal": "Scientific Data",
+    "source": "https://doi.org/10.1038/s41597-026-07540-5"
+  },
+  "https://doi.org/10.1038/s41597-022-01280-y": {
+    "title": "AJILE12: Long-term naturalistic human intracranial neural recordings and pose",
+    "year": "2022",
+    "authors": "Peterson, S. M., Singh, S. H., Dichter, B., et al.",
+    "journal": "Scientific Data",
+    "source": "https://doi.org/10.1038/s41597-022-01280-y"
   }
 }
