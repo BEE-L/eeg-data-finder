@@ -609,3 +609,7 @@ footer#contact{margin-top:36px}
  #filterBody .tools button{min-height:44px;color:#00645e;background:#fff;font-size:16px;padding:6px}
 }
 
+#fieldSearch{display:block;width:100%;min-width:0;font:inherit;font-size:16px;border:1px solid #91aaa9;border-radius:6px;padding:8px 10px;background:white;color:#152e40}
+#fieldHint:empty,#fieldChoices label[hidden]{display:none}
+#fieldHint{padding:6px 8px;line-height:1.4}
+#fields .panel{color-scheme:light}

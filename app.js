@@ -388,14 +388,44 @@ for(const select of document.querySelectorAll('.filters select')){
  m.dataset.title=select.options[0].text
  m.dataset.label=select.getAttribute('aria-label')
  m.innerHTML='<summary><span></span></summary><div class=panel><div class=choices role=group aria-label="'+m.dataset.label+'">'+[...select.options].slice(1).map(o=>'<label><input type=checkbox value="'+esc(o.value)+'">'+esc(o.text)+'</label>').join('')+'</div><div class=tools><button type=button>Clear</button><span>Match any</span><button type=button>Done</button></div></div>'
+ for(const [n,box] of m.querySelectorAll('.choices input').entries()){
+  box.id=m.id+'-choice-'+n
+  box.closest('label').htmlFor=box.id
+  box.setAttribute('aria-label',box.value)
+ }
+ const [clearChoices,done]=m.querySelectorAll('.tools button')
+ clearChoices.setAttribute('aria-label','Clear '+m.dataset.label)
+ done.setAttribute('aria-label','Done with '+m.dataset.label)
+ if(m.id==='fields'){
+  const choices=m.querySelector('.choices')
+  choices.id='fieldChoices'
+  choices.insertAdjacentHTML('beforebegin','<input id="fieldSearch" type="search" placeholder="Find a clinical field" aria-label="Find a clinical field" aria-controls="fieldChoices" autocomplete="off"><div class="hint" id="fieldHint" role="status"></div>')
+  const search=m.querySelector('#fieldSearch')
+  function narrow(){
+   const term=norm(search.value.trim())
+   let count=0
+   for(const label of choices.children){
+    label.hidden=!norm(label.textContent).includes(term)
+    if(!label.hidden)count++
+   }
+   choices.scrollTop=0
+   m.querySelector('#fieldHint').textContent=!count?'No matching fields. Try a shorter name.':term.includes('updrs')?'UPDRS III requires explicit Part III documentation. UPDRS includes unspecified scores.':''
+  }
+  search.oninput=e=>{e.stopPropagation();narrow()}
+  search.onkeydown=e=>{if(e.key==='Enter')e.preventDefault()}
+  const resetSearch=()=>{search.value='';narrow()}
+  m.addEventListener('toggle',()=>{if(!m.open)resetSearch()})
+  clearChoices.addEventListener('click',resetSearch)
+  document.querySelector('form').addEventListener('reset',resetSearch)
+ }
  const help={age_group:'Includes some participants in the group, not necessarily the whole cohort. Numeric cutoffs: under 18, 18+, and 65+. When exact ages are unavailable, pediatric/adult labels follow the source. The groups can overlap.',study_design:'Repeated visits require distinct time points. Outcome follow-up may have only one EEG. Check subsets in Details.'}
  if(help[m.id])m.querySelector('.panel').insertAdjacentHTML('afterbegin','<div class=hint>'+help[m.id]+'</div>')
  if(m.id==='setting')m.querySelector('.panel').insertAdjacentHTML('afterbegin','<div class="hint">Original purpose, inferred from the protocol. A hospital can host a research study.</div>')
  select.replaceWith(m)
  menus.push(m)
  m.querySelector('summary').onclick=()=>closeFilters(m)
- m.querySelector('button').onclick=()=>{m.querySelectorAll('input').forEach(i=>i.checked=false);draw()}
- m.querySelector('button:last-child').onclick=()=>{m.open=false;m.querySelector('summary').focus()}
+ clearChoices.onclick=()=>{m.querySelectorAll('.choices input').forEach(i=>i.checked=false);draw()}
+ done.onclick=()=>{m.open=false;m.querySelector('summary').focus()}
  m.onkeydown=e=>{if(e.key==='Escape'){m.open=false;m.querySelector('summary').focus()}}
 }
 document.addEventListener('click',e=>closeFilters(e.target.closest('.filter')))
@@ -467,6 +497,7 @@ function draw(){
  $('clear').hidden=!q&&!document.querySelector('.filter input:checked')&&!$('big').checked
  $('apply').textContent='Show '+found.length+(found.length===1?' result':' results')
  $('note').textContent=leads.length?'':words.includes('epilepsy')?'Epilepsy cohorts only. For mixed referrals, clear the keyword and choose Clinical archives.':words.some(x=>['updrs','mmse','moca','naart','raw','seizure','artifacts'].includes(x))?'Focused search uses documented release fields only. Unconfirmed matches are excluded.':(pop.includes(archive)||words.includes('epilepsy'))&&found.some(o=>o.p.includes(archive))?'Mixed archives may include epilepsy. Counts cover all referrals. Verify diagnoses.':''
+ if(!found.length&&picks('fields').includes('UPDRS III'))$('note').textContent='No matching release explicitly lists UPDRS III. Try UPDRS instead to include reports that do not specify the part.'
  let last=''
  $('list').innerHTML=found.map(o=>{const section=o.p.includes(archive)?archive:o.ref&&(pop.includes(healthy)||words.some(w=>['healthy','hc','controls'].includes(w)))?'Reference cohorts':o.r.section
  const head=!sort&&section!==last&&found.length>1?'<h2>'+esc(section)+'</h2>':''
@@ -514,6 +545,7 @@ function pairNote(data){
  const ids=data.map(o=>o.r.id)
  const notes=[]
  const iowa=ids.filter(x=>['ds004584','ds004574','ds004579','ds004580'].includes(x))
+ if(iowa.length&&ids.includes('ds007020'))notes.push('Possible overlap between Iowa mortality (ds007020) and '+iowa.join(', ')+'. Check participant independence before validation.')
  if(iowa.length>1)notes.push(iowa.join(' + ')+' · Iowa overlap. All four Iowa releases share 134 metadata keys (91 PD, 43 controls).')
  for(const [x,y,msg] of [['ds004504','ds006036','Same 88 participants, different protocols.'],['nm000444','nm000463','One participant in common.'],['HEEDB 4.1','BDSP morgoth1 1.0.0','HEEDB contributed pretraining data.'],['I-CARE 2.0','PhysioNet i-care 2.1','Shared training cohort.']]){
   if(ids.includes(x)&&ids.includes(y))notes.push(x+' + '+y+' · '+msg)
@@ -620,7 +652,7 @@ function address(){
 function restore(){
  const v=new URLSearchParams(location.hash.slice(1))
  $('q').value=v.get('q')||''
- for(const m of menus)for(const x of m.querySelectorAll('input'))x.checked=v.getAll(m.id).includes(x.value)
+ for(const m of menus)for(const x of m.querySelectorAll('.choices input'))x.checked=v.getAll(m.id).includes(x.value)
  $('logic').value=v.get('logic')==='all'?'all':'any'
  for(const el of $('modality').querySelectorAll('input'))if(v.getAll('state').includes(el.value))el.checked=true
  $('big').checked=v.has('largest')
