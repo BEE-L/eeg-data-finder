@@ -29,11 +29,11 @@ EEG Data Finder brings scattered research datasets into one simple interface, so
 
 ## Using the website
 
-Search by dataset, diagnosis or clinical measure, then combine filters to narrow the results. Advanced filters cover age group, study design, clinical fields and annotations. Select any values within one menu, then intersect with the next menu. Open a dataset’s details to check protocols, access requirements, source publications and related studies.
+Search by dataset, diagnosis or clinical measure, then open **Filters** to combine criteria to narrow the results. Advanced filters cover age group, study design, clinical fields and annotations. Select any values within one menu, then intersect with the next menu. Open a dataset’s details to check protocols, access requirements, source publications and related studies.
 
 Try `PD EO UPDRS`, `raw clinical iEEG`, `healthy eyes open age`, `AD MCI` or `DBS`. No download or account is needed to browse the catalog. Individual data providers may require access approval.
 
-Compare up to four releases across searches. Share search preserves the current choices. Export CSV includes exact matches only. Unconfirmed candidates are shown separately. Local links require the same file path.
+Compare up to four releases across searches. The **•••** menu offers sorting, sharing and CSV export. Share search preserves the current choices. Export CSV includes exact matches only. Unconfirmed candidates are shown separately. Local links require the same file path.
 
 ## A note on the data
 
@@ -57,5 +57,5 @@ Built in collaboration with OpenAI Codex.
 
 ---
 
-<sub>Release: v8.2 · [Changelog](CHANGELOG.md) · [Maintenance and updates](MAINTENANCE.md)</sub>
+<sub>Release: v8.3 · [Changelog](CHANGELOG.md) · [Maintenance and updates](MAINTENANCE.md)</sub>
 

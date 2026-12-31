@@ -19,12 +19,15 @@ with sync_playwright() as p:
   check()
   rect=t.locator('#list article').first.bounding_box()
   print('First card top and height',rect['y'],rect['height'])
-  if w<600:
-   assert 455<=rect['y']<=520
-   assert t.locator('.about summary').bounding_box()['x']>t.locator('#coverage').bounding_box()['x']+t.locator('#coverage').bounding_box()['width']
-  else:assert rect['height']<275
-  if os.getenv('SCREENSHOTS'):t.screenshot(path=f'home{w}.png')
+  assert t.is_hidden('#filterBody') and t.is_hidden('#list .pick')
+  if os.getenv('SCREENSHOTS'):t.screenshot(path=f'shots/home{w}.png')
+  assert t.is_hidden('#clear')
+  t.click('#about')
+  assert 'v8.3' in t.inner_text('#body')
+  t.keyboard.press('Escape')
   for i,n in enumerate([1,3,1,14]):
+   t.click('#filterBtn')
+   if not t.is_visible('.examples'):t.click('#samples summary')
    if i==2 and w<600:t.click('#advance')
    t.locator('.examples button').nth(i).click()
    assert len(ids())==n
@@ -50,7 +53,9 @@ with sync_playwright() as p:
    elif q not in ['PD healthy EO','raw clinical iEEG']:assert hits,q
    check()
   t.click('#clear')
+  t.click('#filterBtn')
   t.click('#extra summary')
+  if os.getenv('SCREENSHOTS'):t.screenshot(path=f'shots/filters{w}.png')
   def choose(f,v):
    t.click('#'+f+' summary')
    check()
@@ -65,8 +70,21 @@ with sync_playwright() as p:
   choose('state',['EO rest'])
   assert 'ds004584' in ids()
   t.click('#extra summary')
-  t.evaluate("document.getElementById('chips').scrollIntoView()")
-  if os.getenv('SCREENSHOTS'):t.screenshot(path=f'results{w}.png')
+  t.click('#apply')
+  t.evaluate('scrollTo(0,0)')
+  t.locator('#filterBtn').blur()
+  if os.getenv('SCREENSHOTS'):t.screenshot(path=f'shots/results{w}.png')
+  t.click('#list .record summary')
+  t.evaluate("document.querySelector('#list article').scrollIntoView()")
+  if os.getenv('SCREENSHOTS'):t.screenshot(path=f'shots/details{w}.png')
+  assert t.is_visible('#list .pick')
+  assert 'Clinical fields' in t.inner_text('#list .full')
+  assert t.locator('#list .full a').count()>0
+  t.click('#list .record summary')
+  t.click('#options summary')
+  with t.expect_download() as export:t.click('#export')
+  assert len(list(csv.DictReader(io.StringIO(export.value.path().read_text(encoding='utf-8-sig')))))==len(ids())
+  t.click('#options summary')
   t.click('#share')
   url=t.input_value('#url')
   t.keyboard.press('Escape')
@@ -74,6 +92,8 @@ with sync_playwright() as p:
   t.goto(url)
   assert t.input_value('#logic')=='all' and ids()==old
   t.click('#clear')
+  t.click('#selectMode')
+  assert t.is_visible('#list .pick')
   for x in ['ds004584','ds003490','ds004574','ds004504']:
    t.fill('#q',x)
    t.check('#list .pick')
@@ -87,7 +107,7 @@ with sync_playwright() as p:
   assert t.is_hidden('#dock')
   assert t.eval_on_selector('thead th','e=>getComputedStyle(e).position')=='sticky'
   assert t.eval_on_selector('tbody th','e=>getComputedStyle(e).position')=='sticky'
-  if os.getenv('SCREENSHOTS'):t.screenshot(path=f'compare{w}.png')
+  if os.getenv('SCREENSHOTS'):t.screenshot(path=f'shots/compare{w}.png')
   assert 'ds003490' not in t.inner_text('.notice') and 'ds004584' in t.inner_text('.notice')
   assert t.eval_on_selector('.notice','el=>el.scrollHeight<=el.clientHeight+1')
   if w<600:
@@ -134,6 +154,14 @@ with sync_playwright() as p:
   assert t.inner_text('thead .uncertain')=='Unconfirmed · '+', '.join(merged)
   t.click('#empty')
   check()
+  t.click('#selectMode')
+  assert t.is_hidden('#list .pick')
+  t.click('#clear')
+  t.click('#options summary')
+  t.check('#big')
+  t.keyboard.press('Escape')
+  assert t.is_visible('#sortnote')
+  assert t.evaluate("document.documentElement.scrollWidth<=innerWidth")
   print('PASS',w)
   t.close()
  b.close()

@@ -46,7 +46,7 @@ python -m playwright install chromium
 python smoke.py
 ```
 
-For v8.2 use smoke.py. The older test.py and compare_test.py cover the previous interface. If using a different installed Chromium binary, set the `BROWSER` environment variable. The test suite includes snapshot-specific counts; update those expectations deliberately with each new registry version, rather than weakening them. Tests generate screenshots in the working directory.
+For v8.3 use smoke.py. The older test.py and compare_test.py cover the previous interface. If using a different installed Chromium binary, set the `BROWSER` environment variable. The test suite includes snapshot-specific counts; update those expectations deliberately with each new registry version, rather than weakening them. Tests generate screenshots in the working directory.
 
 Before committing, also test at desktop and phone widths:
 - Search by PD, dementia/MCI, EEG, iEEG, DBS-LFP, clinical scores and dataset ID.

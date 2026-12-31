@@ -1,3 +1,9 @@
+# 8.3
+
+- Simplified the release list. Open Details for clinical fields, acquisition, contributors and references.
+- Open Filters for sample queries and advanced criteria. Select Compare to reveal selection boxes.
+- Retained all 140 listings, their metadata, and the existing comparison and export rules.
+
 # 8.2
 
 - Separate modality and recording condition. Match any or all selected clinical fields within a release.

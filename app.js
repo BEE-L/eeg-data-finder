@@ -249,7 +249,7 @@ const sourceDifferences={
  'ds007605':'98 recruited versus 97 indexed IDs.',
  'ds007176':'43 in the paper versus 45 indexed IDs.'
 }
-function detail(r){
+function detail(r,setting){
  const line=(k,v)=>v?'<p><b>'+k+'</b>'+esc(v)+'</p>':''
  const reuse=r.reuse.split(' | ').filter(u=>u&&u!==r.paper)
  const refs=(r.paper?'<b>'+articleRole(r)+'</b><ul>'+citation(r.paper)+'</ul>':'')+
@@ -257,11 +257,13 @@ function detail(r){
  const route=r.source&&['CAUEEG','EPILEPSIAE'].includes(r.id)?link(r.source,'Access application'):''
  const tech=[['Channels',r.channels],['Sampling rate',r.sampling_rate],['Data format',r.data_format],['Standard',r.standard],['Size',r.size_note]]
  const clinicalFields=r.fields.length?r.fields.join(', ')+' · '+r.clinical_status:''
- return '<details><summary>Details & sources</summary><div class=full>'+
- line('Release',[r.id,r.release_version&&!r.id.includes(r.release_version)?'v'+r.release_version:'',r.checked].filter(Boolean).join(' · '))+
- line('Source differences',sourceDifferences[r.id])+line('Full cohort',r.id==='syn51549340'||r.id==='TDBRAIN syn25671079'?r.groups:'')+line('Comparator',r.comparator.join(', '))+line('Age group',r.age_group.length?r.age_group.join(', ')+' · '+r.age_basis:'')+
+ return '<details class=record><summary>Details</summary><div class=full>'+
+ line('Research team',credit(r))+line('Cohort',r.groups.length>85||['CAUEEG','HEEDB 4.1','syn51549340','TDBRAIN syn25671079','BDSP Neurotech 1.0'].includes(r.id)?r.groups:'')+line('Demographics',briefDemo(r))+
+ line('Recordings',[r.recordings&&num(r.recordings)+' '+r.unit,setting==='Unclear'?'':setting,protocol(r)].filter(Boolean).join(' · '))+
+ line('Release',[r.id,r.release_version&&!r.id.includes(r.release_version)?'v'+r.release_version:'',r.checked?'Evidence date '+r.checked:''].filter(Boolean).join(' · '))+
+ line('Source differences',sourceDifferences[r.id])+line('Comparator',r.comparator.join(', '))+line('Age group',r.age_group.length?r.age_group.join(', ')+(/^Demographics/i.test(r.age_basis)?'':' · '+r.age_basis):'')+
  line('Study design',r.study_design.length?r.study_design.join(', ')+' · '+r.design_basis:'')+
- line('Clinical fields',clinicalFields)+line('Clinical context',r.clinical&&r.clinical.length>52&&!/audit|repository|unverified|unconfirmed/i.test(r.clinical)?r.clinical:'')+line('Individual linkage unconfirmed',r.field_mentions.join(', '))+
+ line('Clinical fields',clinicalFields||briefFields(r))+line('Clinical context',r.clinical&&r.clinical.length>52&&!/audit|repository|unverified|unconfirmed/i.test(r.clinical)?r.clinical:'')+line('Individual linkage unconfirmed',r.field_mentions.join(', '))+
  line('Annotations',r.annotations.join(', '))+line('Signal form',r.form.filter(v=>v!==signal).join(', '))+
  '<div class=technical>'+tech.filter(([,v],i)=>i<3||v).map(([k,v])=>line(k,v||'Unknown')).join('')+'</div>'+
  line('Overlap with other datasets',overlap(r))+
@@ -353,21 +355,28 @@ function briefDemo(r){
  return d==='sex'?'Sex recorded':d
 }
 function item({r,setting}){
- const field=(name,v,anchor='')=>'<div><dt>'+name+'</dt><dd>'+anchor+esc(v)+'</dd></div>'
- const numPeople=r.people?num(r.people)+' '+r.person_unit:''
- const count=r.recordings?num(r.recordings)+' '+r.unit:''
- let groups=r.groups
- if(r.id==='CAUEEG')groups='Nested exams · AD 230, MCI 417, VaD 79, FTD 14, parkinsonism 94 (PD 63), PDD 1, normal 459 incl. SMI'
- if(r.id==='syn51549340')groups='157 in paper · 35 AD, 19 bvFTD, 29 PD, 32 MS, 42 controls'
- if(r.id==='TDBRAIN syn25671079')groups='183 healthy, 25 Parkinson indications (15 formal), 314 MDD, 191 ADHD and others'
- const context=setting==='Unclear'?'':setting
- 
- const open=link(r.data,'Open dataset').replace('<a ','<a aria-label="Open dataset · '+esc(r.name)+'" ')
- const route=r.access==='public'?'Public':'Permission required'
- const shared=r.overlap_status==='Confirmed overlap'||r.overlap_status==='Possible overlap'
- return '<article data-id="'+esc(r.id)+'"><div class=line><div><h3>'+esc(r.name)+'</h3><div class=origin><span class=code>'+esc(r.id)+'</span> '+esc(credit(r))+'</div></div><div class=route>'+open+'<span class="'+(r.access==='public'?'free':'restricted')+'">'+esc(route)+'</span></div></div><dl>'+
- field('Cohort',groups||'',numPeople?'<div class=metric><strong>'+num(r.people)+'</strong> '+esc(r.person_unit)+'</div>':'')+field('Recordings',[protocol(r),count].filter(Boolean).join(' · '),'<div class=tags><b>'+esc(r.mode)+'</b> '+(context?esc(context):'')+'</div>')+field('Demographics',briefDemo(r))+field('Clinical fields',briefFields(r))+
- '</dl><div class=bottom><label class=choose><input type=checkbox class=pick '+(selected.has(r.id)?'checked ':'')+'aria-label="Compare '+esc(r.name)+'"> Compare</label>'+detail(r).replace('Details & sources','Details & sources'+(shared?' <small class=flag>'+esc(r.overlap_status)+'</small>':''))+'</div></article>'
+ const count=r.people?num(r.people)+' '+r.person_unit:r.recordings?num(r.recordings)+' '+r.unit:'Sample size not reported'
+ const access=r.access==='public'?'Public':'Permission required'
+ const shared=['Confirmed overlap','Possible overlap'].includes(r.overlap_status)
+ const warning=shared?r.overlap_status:''
+ const population={
+  'CAUEEG':'Dementia, MCI, parkinsonism and clinical comparators',
+  'syn51549340':'AD, bvFTD, Parkinson disease, MS and controls',
+  'TDBRAIN syn25671079':'Mixed indications and controls · EEG linkage uncertain',
+  'BDSP Neurotech 1.0':'Clinical referrals',
+  'HEEDB 4.1':'Mixed clinical referrals',
+ }[r.id] || (r.groups.length<=85?r.groups:r.diagnosis.length?r.diagnosis.join(', '):r.area)
+ let state=r.state.filter(x=>!(x==='Rest'&&r.state.some(y=>y.endsWith(' rest'))))
+ const condition=state.map(x=>({'EO rest':'eyes open','EC rest':'eyes closed'}[x]||x)).join(', ')
+ const recording=[r.mode.replace(/^scalp/,'Scalp'), r.id==='CAUEEG'?'Routine with photic stimulation':r.id==='nm001476'?'Neurofeedback task':r.id==='BDSP Neurotech 1.0'?'Routine and ambulatory':condition?(state.some(x=>x.endsWith(' rest'))?'Rest, ':'')+condition:setting==='Unclear'?'':setting].filter(Boolean).join(' · ')
+ const pick='<label class=choice><input type=checkbox class=pick '+(selected.has(r.id)?'checked ':'')+'aria-label="Compare '+esc(r.name)+'"> Compare</label>'
+ const caution=[warning,sourceDifferences[r.id]?'Sources differ':'',r.id==='CAUEEG'?'Labels count exams':''].filter(Boolean).join(' · ')
+ const title=r.name.replace(' (HEEDB, 2025 snapshot)',' (HEEDB)')
+ const sample=count+(r.id==='HEEDB 4.1'?' in 2025':'')
+ return '<article data-id="'+esc(r.id)+'"><div class=essentials><h3>'+esc(title)+'</h3><p class=population>'+esc([sample,population].filter(Boolean).join(' · '))+'</p><p class=recording>'+esc(recording)+'</p></div>'+
+ '<div class=visit>'+link(r.data,'Open dataset').replace('<a ','<a aria-label="Open dataset · '+esc(r.name)+'" ')+'<span>'+access+'</span></div>'+
+ '<div class=expand>'+detail(r,setting).replace('<summary>Details</summary>','<summary aria-label="Details for '+esc(title)+'">Details</summary>')+
+ (caution?'<span class=footnote>'+esc(caution)+'</span>':'')+pick+'</div></article>'
 }
 
 const menus=[]
@@ -405,6 +414,11 @@ function renderChips(){
  const chips=$('chips')
  const checked=menus.flatMap(m=>[...m.querySelectorAll(':checked')].map(el=>[m,el]))
  chips.replaceChildren()
+ if($('logic').value==='all'&&checked.filter(([m])=>m.id==='fields').length>1){
+  const hint=document.createElement('span')
+  hint.textContent='Match all selected clinical fields'
+  chips.append(hint)
+ }
  checked.forEach(([m,box],i)=>{
   const chip=document.createElement('button')
   chip.type='button'
@@ -449,11 +463,13 @@ function draw(){
  toggleCandidates(false)
  visible=found
  $('export').disabled=!found.length
- $('count').textContent='Showing '+found.length+' of '+rows.length+' releases'
+ $('count').textContent=found.length===rows.length?rows.length+' releases':found.length+' of '+rows.length+' releases'
+ $('clear').hidden=!q&&!document.querySelector('.filter input:checked')&&!$('big').checked
+ $('apply').textContent='Show '+found.length+(found.length===1?' result':' results')
  $('note').textContent=leads.length?'':words.includes('epilepsy')?'Epilepsy cohorts only. For mixed referrals, clear the keyword and choose Clinical archives.':words.some(x=>['updrs','mmse','moca','naart','raw','seizure','artifacts'].includes(x))?'Focused search uses documented release fields only. Unconfirmed matches are excluded.':(pop.includes(archive)||words.includes('epilepsy'))&&found.some(o=>o.p.includes(archive))?'Mixed archives may include epilepsy. Counts cover all referrals. Verify diagnoses.':''
  let last=''
  $('list').innerHTML=found.map(o=>{const section=o.p.includes(archive)?archive:o.ref&&(pop.includes(healthy)||words.some(w=>['healthy','hc','controls'].includes(w)))?'Reference cohorts':o.r.section
- const head=!sort&&section!==last?'<h2>'+esc(section)+'</h2>':''
+ const head=!sort&&section!==last&&found.length>1?'<h2>'+esc(section)+'</h2>':''
  last=section
  return head+item(o)}).join('')||'<p>No matches. '+(/matched|matching/.test(q)?'Try “healthy EO age” and compare ages manually. Individual matching needs participant data.':/external|validation/.test(q)?'Try a diagnosis and recording state such as “AD EC”. Compare overlap before external validation.':words.includes('raw')?'Raw requires explicit evidence. Remove “raw” and check processing with the provider.':'Try a shorter query like “PD EO” or “seizure detection”, or reset filters.')+'</p>'
  sync()
@@ -462,6 +478,7 @@ document.querySelector('form').oninput=draw
 $('big').onchange=draw
 $('clear').onclick=()=>{document.querySelector('form').reset();$('big').checked=false;draw();$('q').focus()}
 function sync(){
+ document.body.classList.toggle('comparing',$('selectMode').getAttribute('aria-pressed')==='true')
  $('dock').hidden=!selected.size
  $('picks').textContent=selected.size+' of 4 selected · '+[...selected].join('  /  ')
  $('compare').hidden=!selected.size
@@ -647,7 +664,7 @@ function download(items,chosen){
 }
 const openCount=rows.filter(r=>r.access==='public').length
 $('coverage').innerHTML=[[rows.length,'releases'],[openCount,'public'],[rows.length-openCount,'controlled']].map(([n,t])=>'<span><b>'+n+'</b> '+t+'</span>').join('')
-for(const btn of document.querySelectorAll('.examples button'))btn.onclick=()=>{$('clear').click();$('q').value=btn.textContent;draw()}
+for(const btn of document.querySelectorAll('.examples button'))btn.onclick=()=>{setFilters(false);$('clear').click();$('q').value=btn.textContent;draw()}
 restore()
 
 
@@ -660,3 +677,25 @@ examples.onscroll=()=>{
  $('advance').textContent=end?'‹':'›'
  $('advance').setAttribute('aria-label',end?'First example searches':'More example searches')
 }
+
+function setFilters(on){
+ $('filterBody').hidden=!on
+ $('filterBtn').setAttribute('aria-expanded',String(on))
+ if(!on)closeFilters()
+}
+$('filterBtn').onclick=()=>setFilters($('filterBody').hidden)
+$('apply').onclick=()=>{setFilters(false);$('filterBtn').focus()}
+$('about').onclick=()=>modal('About EEG Data Finder',$('info').innerHTML.replace('id="coverage"','class="totals"'))
+$('selectMode').onclick=()=>{
+ const active=$('selectMode').getAttribute('aria-pressed')!=='true'
+ $('selectMode').setAttribute('aria-pressed',String(active))
+ $('selectMode').textContent=active?'Done':'Compare'
+ sync()
+}
+document.addEventListener('click',e=>{
+ if(!e.target.closest('#options')||e.target.closest('#options button'))$('options').open=false
+})
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape'||$('dialog').open)return
+ if($('options').open){$('options').open=false;$('options').querySelector('summary').focus()}
+})
