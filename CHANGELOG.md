@@ -1,3 +1,8 @@
+# Download button and neurology scope
+
+- Open a single supported release’s download plan directly from its Download button.
+- Removed four general sleep resources (Sleep-EDF Expanded, CAP, NCH and the single PhysioNet SHHS sample). Sleep / PSG remains available for neurological cohorts. The catalog now lists 136 releases, with 116 public and 20 controlled routes.
+
 # 8.3
 
 - Simplified the release list. Open Details for clinical fields, acquisition, contributors and references.

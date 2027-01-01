@@ -11,7 +11,7 @@ with sync_playwright() as p:
    errors=[]
    t.on('pageerror',lambda e:errors.append(str(e)))
    t.goto(Path('index.html').resolve().as_uri())
-   assert t.locator('.free').count()==119 and t.locator('.restricted').count()==21
+   assert t.locator('.free').count()==116 and t.locator('.restricted').count()==20
    assert set(t.locator('.restricted').all_text_contents())=={'Permission required'}
    assert t.locator('#compare').is_hidden()
    assert t.evaluate("""rows.every(r=>{

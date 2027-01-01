@@ -712,3 +712,11 @@ dialog:has(#plan) #body,#plan{display:flex;flex-direction:column;min-height:0}
  .bar #count{grid-column:auto}
  .bar #options,.bar #clear{justify-self:end}
 }
+
+article .visit{flex-flow:row wrap;gap:14px;align-items:center;align-self:start}
+article .visit a{display:inline-flex;gap:4px;align-items:center;min-height:44px;font-size:15px;font-weight:500;padding:0}
+article .visit .singlePlan{order:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 14px;font-size:15px;font-weight:600;border:1px solid #00736b;border-radius:8px;background:#effaf7;color:#005f59}
+article .visit .singlePlan:hover{background:#d9f3ed;text-decoration:none}
+article .visit .singlePlan:focus-visible{outline:3px solid #185fc2;outline-offset:3px}
+@media(max-width:760px){article .visit{justify-content:flex-start;gap:16px;margin-top:14px}}
+@media(max-width:360px){article .visit{gap:12px;margin-top:6px}article .visit .singlePlan{padding:0 10px}}

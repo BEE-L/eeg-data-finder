@@ -15,7 +15,7 @@ with sync_playwright() as p:
    assert not errors,errors
    assert t.evaluate('document.documentElement.scrollWidth<=innerWidth')
   def ids():return t.locator('#list article').evaluate_all('xs=>xs.map(x=>x.dataset.id)')
-  assert len(ids())==140
+  assert len(ids())==136
   check()
   rect=t.locator('#list article').first.bounding_box()
   print('First card top and height',rect['y'],rect['height'])
@@ -49,7 +49,7 @@ with sync_playwright() as p:
    if q=='EEG test-retest age':assert hits==['ds007176']
    if q=='rest':assert 'nm001476' not in hits and 'CAUEEG' not in hits
    if q=='PD healthy EO':assert 'TDBRAIN syn25671079' not in hits
-   if q in ('xxxxzzz','age prediction'):assert not hits
+   if q in ('xxxxzzz','age prediction','sleep staging'):assert not hits
    elif q not in ['PD healthy EO','raw clinical iEEG']:assert hits,q
    check()
   t.click('#clear')

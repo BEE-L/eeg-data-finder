@@ -343,17 +343,6 @@
     "pages": "333",
     "source": "https://api.crossref.org/works/10.1038/s41597-022-01409-z"
   },
-  "https://doi.org/10.1038/s41597-022-01545-6": {
-    "title": "A large collection of real-world pediatric sleep studies",
-    "year": "2022",
-    "doi": "10.1038/s41597-022-01545-6",
-    "authors": "Lee H, Li B, et al.",
-    "journal": "Scientific Data",
-    "volume": "9",
-    "issue": "1",
-    "pages": "421",
-    "source": "https://api.crossref.org/works/10.1038/s41597-022-01545-6"
-  },
   "https://doi.org/10.1038/s41597-022-01713-8": {
     "title": "Multimodal Data for the Detection of Freezing of Gait in Parkinson’s Disease",
     "year": "2022",
@@ -1142,17 +1131,6 @@
     "issue": "5",
     "pages": "fcag329"
   },
-  "https://pmc.ncbi.nlm.nih.gov/articles/PMC13789273/": {
-    "title": "FetalSleepNet: A Transfer Learning Framework with Spectral Equalisation Domain Adaptation for Fetal Sleep State Classification",
-    "year": "2026",
-    "authors": "Tang W, Vargas-Calixto J, et al.",
-    "journal": "IEEE Journal of Biomedical and Health Informatics",
-    "source": "https://api.crossref.org/works/10.1109/jbhi.2026.3681572",
-    "doi": "10.1109/jbhi.2026.3681572",
-    "volume": "30",
-    "issue": "11",
-    "pages": "9352-9365"
-  },
   "https://pmc.ncbi.nlm.nih.gov/articles/PMC8042248/": {
     "title": "Scalp high-frequency oscillation rates are higher in younger children",
     "year": "2021",
@@ -1174,17 +1152,6 @@
     "volume": "41",
     "issue": "",
     "pages": "107839"
-  },
-  "https://pubmed.ncbi.nlm.nih.gov/14592270/": {
-    "title": "Atlas, rules, and recording techniques for the scoring of cyclic alternating pattern (CAP) in human sleep.",
-    "year": "2001",
-    "authors": "Terzano MG, Parrino L, et al.",
-    "journal": "Sleep Medicine",
-    "source": "https://api.crossref.org/works/10.1016/s1389-9457(01)00149-6",
-    "doi": "10.1016/s1389-9457(01)00149-6",
-    "volume": "2",
-    "issue": "6",
-    "pages": "537-553"
   },
   "https://pubmed.ncbi.nlm.nih.gov/24282396/": {
     "title": "Attention and P300-based BCI performance in people with amyotrophic lateral sclerosis.",
@@ -1229,17 +1196,6 @@
     "volume": "8",
     "issue": "9",
     "pages": "101039"
-  },
-  "https://pubmed.ncbi.nlm.nih.gov/8552926/": {
-    "title": "Age and gender affect different characteristics of slow waves in the sleep EEG.",
-    "year": "1995",
-    "authors": "Mourtazaev MS, Kemp B, et al.",
-    "journal": "Sleep",
-    "source": "https://api.crossref.org/works/10.1093/sleep/18.7.557",
-    "doi": "10.1093/sleep/18.7.557",
-    "volume": "18",
-    "issue": "7",
-    "pages": "557-564"
   },
   "https://www.mdpi.com/1099-4300/28/9/1034": {
     "title": "Impact of Recording Conditions and Feature Fusion on Dementia Classification Using Spectral, Entropy, and Complexity EEG Features",

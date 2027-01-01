@@ -345,7 +345,6 @@ function briefDemo(r){
  if(r.id==='Pennsieve 662 / nm000454')return '18 F, 12 M · full study, not iEEG subset'
  if(!d||/verify age|clinical metadata subset/i.test(d))return 'Not reported'
  if(r.id==='nm001711')return 'Study age bands only · no linked ages'
- if(r.id==='SHHS PhysioNet')return 'Age and sex recorded'
  if(r.id==='nm001279')return '51–85 years · 12 F, 15 M'
  if(r.id==='nm000376')return '24–49 years · 4 F, 5 M'
  if(r.id==='TDBRAIN syn25671079')return 'Age 5.04–87.89 · gender recorded'
@@ -373,10 +372,11 @@ function item({r,setting}){
  const caution=[warning,sourceDifferences[r.id]?'Sources differ':'',r.id==='CAUEEG'?'Labels count exams':''].filter(Boolean).join(' · ')
  const title=r.name.replace(' (HEEDB, 2025 snapshot)',' (HEEDB)')
  const sample=count+(r.id==='HEEDB 4.1'?' in 2025':'')
- return '<article data-id="'+esc(r.id)+'"><div class=essentials><h3>'+esc(title)+'</h3><p class=population>'+esc([sample,population].filter(Boolean).join(' · '))+'</p><p class=recording>'+esc(recording)+'</p></div>'+
- '<div class=visit>'+link(r.data,'Open dataset').replace('<a ','<a aria-label="Open dataset · '+esc(r.name)+'" ')+
- (r.access==='public'&&Object.hasOwn(routes,r.id)?'<button class="singlePlan" type="button" aria-haspopup="dialog" aria-label="Download · '+esc(r.name)+'">Download</button>':'')+
- '<span>'+access+'</span></div>'+
+ return '<article data-id="'+esc(r.id)+'"><div class=essentials><h3>'+esc(title)+'</h3><p class=population>'+esc([sample,population].filter(Boolean).join(' · '))+'</p><p class=recording>'+esc(recording)+' · '+access+'</p></div>'+
+ '<div class=visit>'+
+ (r.access==='public'&&Object.hasOwn(routes,r.id)?'<button class="singlePlan" type="button" aria-haspopup="dialog" aria-label="Download · '+esc(r.name)+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download</button>':'')+
+ link(r.data,'Open dataset').replace('<a ','<a aria-label="Open dataset · '+esc(r.name)+'" ')+
+ '</div>'+
  '<div class=expand>'+detail(r,setting).replace('<summary>Details</summary>','<summary aria-label="Details for '+esc(title)+'">Details</summary>')+
  (caution?'<span class=footnote>'+esc(caution)+'</span>':'')+pick+'</div></article>'
 }
