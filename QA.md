@@ -49,6 +49,7 @@ Common fields such as age, sex, diagnosis, MoCA, MMSE, UPDRS and surgical outcom
 - nm000144 and nm000158 repeat one age for every participant, so age is not listed as an individual field.
 - ds003800 has age, sex and MMSE columns, but identifiers do not match the recordings, so the link stays unconfirmed.
 - Medication state is recorded for 11 releases, from the dataset documentation or paper. It is not stated for the Iowa and NeuroEPO releases and was left blank.
+- Iowa overlap was recounted from participant numbers, without their final task digit. All four releases share 134 (91 PD, 43 controls). All participants in ds004574 (146), ds004579 (139) and ds004580 (147) are also in ds004584 (149). Age and sex agree for all but one. All 94 ds007020 IDs match labels in ds004584. That overlap stays marked as possible, because no source confirms it.
 
 Fields of releases without an open participant table were not rechecked.
 
@@ -91,7 +92,7 @@ Two releases, ds005420 and ds007801, name authors but no institution. They are m
 
 - 59 listed releases link a paper that has not been checked in full. Details says so. Another 11 have a pending paper check and no linked paper.
 - In the last automated link check, 12 provider pages refused the request and 40 returned only a portal page.
-- A panel of five simulated users (AI agents, not people) tried an earlier preview. No human usability test has been done.
+- Two panels of simulated users (AI agents, not people) tried previews, five and then three. The last panel reported no release blocker. Its main finding, that ALS matched inside the word also, was fixed. No human usability test has been done.
 
 ---
 

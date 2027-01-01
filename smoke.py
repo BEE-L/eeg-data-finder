@@ -54,6 +54,9 @@ with sync_playwright() as p:
    t.fill('#q',q)
    assert inside in ids(),(q,ids())
    check()
+  t.fill('#q','ALS')
+  als=ids();assert als and 'ds002778' not in als and 'HEEDB 4.1' not in als,als
+  t.fill('#q','amyotrophic lateral sclerosis');assert ids()==als
   t.fill('#q','')
   a=t.evaluate("(()=>{const f=x=>rows.find(r=>r.id===x);return [chain(f('PRED d014'),f('ds004584'))?.id,chain(f('ds002778'),f('ds003490'))?.id]})()")
   assert a==['ds004579',None],a
@@ -143,7 +146,7 @@ with sync_playwright() as p:
     assert 'pool' not in t.inner_text('#body').lower()
     t.keyboard.press('Escape')
   t.click('#compare')
-  assert '134 metadata keys' in t.inner_text('.notice')
+  assert '134 metadata keys' in t.inner_text('.notice') and 'also in the rest release ds004584' in t.inner_text('.notice')
   assert t.is_hidden('#dock')
   assert t.eval_on_selector('thead th','e=>getComputedStyle(e).position')=='sticky'
   assert t.eval_on_selector('tbody th','e=>getComputedStyle(e).position')=='sticky'

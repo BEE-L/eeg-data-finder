@@ -771,3 +771,7 @@ article{padding-block:16px!important}
 #labelNote{padding:6px 0}
 #dock #batch[hidden]{display:none}
 @media(max-width:760px){.bar{flex-wrap:wrap!important;row-gap:0!important}.bar #count{flex:1 0 100%;padding:0}.bar #options{margin-left:auto}.bar button,.bar #options summary{min-height:44px;display:inline-flex;align-items:center}}
+
+.compareFoot button{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:365px){#dock:has(#batch:not([hidden])) #picks{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+.compareFoot{align-items:center}.compareFoot button{margin:0}

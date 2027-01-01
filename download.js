@@ -8,16 +8,17 @@ function downloadPlan(ids=selected){
  const tables=supported.filter(r=>routes[r.id].table)
  const recordings=supported.filter(r=>routes[r.id].raw)
  const radio=(id,label,desc,checked)=>'<label class="planOption"><input type="radio" name="package" value="'+id+'" '+(checked?'checked':'')+'><span><strong>'+label+'</strong><small>'+desc+'</small></span></label>'
- modal('Download script','<div id="plan"><div class="planContent"><p class=planLead>This saves a small Python script, not the data. You run it to fetch files from the provider.</p>'+
+ modal('Download script','<div id="plan"><div class="planContent"><p class=planLead>This saves a small Python script, not the data. Run it on a computer to fetch files from the provider.</p>'+
  items.map(r=>{
   const route=supported.includes(r)?routes[r.id]:null
   const host=r.id.startsWith('ds')?'OpenNeuro':'NEMAR'
   const provider=route?(host==='OpenNeuro'?'https://openneuro.org/datasets/'+r.id+'/versions/'+route.version:'https://nemar.org/dataset/'+r.id+'?v=v'+route.version):r.data
-  return '<div class="planRow"><div><strong>'+esc(r.name)+'</strong><small>'+esc(r.id)+(route?' · v'+route.version:'')+(r.size_note?' · '+esc(r.size_note):'')+(r.owner_request?' · '+esc(r.owner_request):'')+'</small><small id="elig-'+esc(r.id)+'" class="reason">'+(route?'':r.access==='public'?'Excluded · No supported versioned route':'Excluded · Permission required')+'</small></div>'+link(provider,route?host:'Provider')+'</div>'
+  return '<div class="planRow"><div><strong>'+esc(r.name)+'</strong><small>'+esc(r.id)+(route?' · v'+route.version:'')+(r.size_note?' · '+esc(r.size_note):'')+(r.owner_request?' · '+esc(r.owner_request):'')+'</small><small id="elig-'+esc(r.id)+'" class="reason">'+(route?'':r.access==='public'?'Not available by script. Get it from the provider.':'Not available by script. Ask the provider for access.')+'</small></div>'+link(provider,route?host:'Provider')+'</div>'
  }).join('')+(supported.length?
  '<fieldset><legend>What the script will fetch</legend>'+
  radio('metadata','Metadata only (default)','Dataset description and field definitions.',true)+
  (recordings.length?radio('recordings','Recordings + metadata','BIDS files, possibly processed.',false):'')+
+ (recordings.length<supported.length?'<small>Recordings are not available through this script for '+supported.filter(r=>!routes[r.id].raw).map(r=>esc(r.id)).join(', ')+'. Use the provider link.</small>':'')+
  '<div id="planExtras" hidden>'+extras.map(x=>'<label><input type=checkbox value="'+x+'"> Include '+x+' where available</label>').join('')+
  '<small>Check free space first.</small></div>'+
  (tables.length?'<div id="tableOption"><label><input type="checkbox" id="includeTable"> Include participant table</label><small>participants.tsv. Often holds group, age or clinical scores. Check provider terms. <span id="tableCount"></span></small></div>':'')+
@@ -39,6 +40,7 @@ function downloadPlan(ids=selected){
  '<p>No eligible releases. Use the provider links above to review access.</p></div>')+'</div>')
  $('dialog').scrollTop=0
  if(!supported.length)return
+ if(/Windows/.test(navigator.userAgent))$('os').value='py -3'
  function update(){
   const mode=$('plan').querySelector('input[type=radio]:checked').value
   const raw=mode==='recordings'
@@ -72,7 +74,8 @@ function downloadPlan(ids=selected){
   }
   $('planCount').textContent=jobs.length+' of '+items.length+' included'
   $('cmd').textContent=$('os').value+' eeg_plan.py'
-  $('packageNote').textContent='Fetches '+(raw?'recordings and metadata, about '+fileSize(total)+' in total.':'metadata only, usually under 1 MB per release.')+' Asks you to type DOWNLOAD first.'
+  $('savePlan').textContent='Download script'
+  $('packageNote').textContent='Fetches '+(raw?'recordings and metadata'+(include?' with participants.tsv':'')+', about '+fileSize(total)+' in total.':'metadata only'+(include?' and participants.tsv':'')+', usually under 1 MB per release.')+' Asks you to type DOWNLOAD first.'
   $('cmd2').textContent=$('cmd').textContent+' --download'
   $('copyCmd').textContent=$('copyCmd2').textContent='Copy command'
   return jobs
@@ -91,6 +94,7 @@ function downloadPlan(ids=selected){
   a.download='eeg_plan.py'
   a.href=URL.createObjectURL(new Blob([source],{type:'text/plain;charset=utf-8'}))
   document.body.append(a);a.click();a.remove()
+  $('savePlan').textContent='Script saved'
   setTimeout(()=>URL.revokeObjectURL(a.href),60000)
  }
  update()
