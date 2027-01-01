@@ -35,6 +35,17 @@ for k,f in [('css','style.css'),('app','app.js'),('facets','facets.js')]:
     html=html.replace('@@'+k+'@@',P(f).read_text())
 for k,obj in [('rows',rows),('papers',papers)]:
     html=html.replace('@@'+k+'@@',json.dumps(obj,ensure_ascii=False).replace('<',r'\u003c'))
+routes=json.loads(P('routes.json').read_text())
+for key,r in routes.items():
+    import re
+    assert re.fullmatch(r'(ds|nm)[0-9]{6}',key) and re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+',r['version'])
+    source=registry[key]
+    assert key in tags and source['access']=='public' and key in source['data']
+    assert not source['release_version'] or source['release_version']==r['version']
+    assert all(c.isalnum() or c in '.,:_{}[] "/-' for c in json.dumps(r))
+html=html.replace('@@download@@',P('download.js').read_text())
+for name,obj in [('template',P('eeg_plan.py').read_text()),('routes',routes)]:
+    html=html.replace('@@'+name+'@@',json.dumps(obj,ensure_ascii=True).replace('<',r'\u003c'))
 assert all(x not in html for x in ['ds008768','ds008875','ds007526','@@'])
 P('index.html').write_text(html)
 print(len(rows),'listed releases,',len(papers),'paper titles')

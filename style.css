@@ -613,3 +613,51 @@ footer#contact{margin-top:36px}
 #fieldHint:empty,#fieldChoices label[hidden]{display:none}
 #fieldHint{padding:6px 8px;line-height:1.4}
 #fields .panel{color-scheme:light}
+
+#batch{display:flex;gap:6px;align-items:center;color:white;background:none;border:1px solid #8bafaf;border-radius:8px;padding:10px 12px;min-height:44px;font-size:15px;margin-left:auto}
+#batch:focus-visible{outline:3px solid white}
+#batch:hover{background:#255258}
+dialog:has(#plan){padding:0;width:min(520px,96%);max-height:94dvh;color-scheme:light}
+dialog:has(#plan) .line{position:sticky;top:0;z-index:1;justify-content:space-between;padding:12px 20px 6px}
+dialog:has(#plan) #heading{font-size:23px}
+#plan{padding:0 22px 20px;font-size:15px;line-height:1.4}
+#plan small,.planIntro{display:block;color:#4c6476;font-size:14px}
+.planRow,.commandHead,.planCmd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.planRow{padding:11px 0;border-bottom:1px solid #dae6e8}
+.planRow a{flex-shrink:0;font-size:14px}
+#plan .reason{color:#895203}
+#plan fieldset{border:0;min-width:0;padding:0;margin:16px 0 0}
+#plan legend{font-weight:650;margin-bottom:8px;padding:0}
+.planOption{display:flex;align-items:flex-start;border:1px solid #cbd8dc;gap:10px;border-radius:10px;padding:10px;margin-bottom:8px;cursor:pointer}
+.planOption:has(:checked){background:#f0f9f7;border-color:#007369}
+.planOption input{accent-color:#006b65;flex-shrink:0;width:18px;height:18px;margin:2px 0}
+#planExtras label{display:flex;align-items:center;gap:7px;min-height:44px}
+#planCount{margin:12px 0;color:#00645e;font-size:14px}
+.commandHead,.planCmd{flex-wrap:wrap}
+#os{width:auto;max-width:100%;padding:7px;font-size:16px}
+.planCmd{background:#f1f5f6;border-radius:8px;padding:3px 9px;gap:2px;margin:9px 0}
+.planCmd code{font-size:14px;padding:6px 0}
+#plan button{min-height:44px;font-size:14px}
+#plan #savePlan{background:#006b65;color:white;width:100%;border-radius:9px;padding:12px;font-size:16px;margin:13px 0 6px}
+#plan summary{color:#00645e;padding:9px 0}
+@media(max-width:600px){
+ #dock:not([hidden]){gap:6px;padding:9px}
+ #dock #compare,#batch{min-height:44px;font-size:14px;padding:8px}
+ #picks{font-size:13px}
+ dialog:has(#plan){width:100%;max-width:100%;margin:auto 0 0;border-radius:18px 18px 0 0}
+ #plan{padding:0 16px calc(16px + env(safe-area-inset-bottom))}
+ dialog:has(#plan) .line{padding:9px 16px 4px}
+}
+@media(max-width:365px){
+ #batch svg{display:none}
+ #dock #compare,#batch{padding:7px}
+ #plan .planRow{flex-wrap:wrap;gap:3px}
+ .planCmd code{font-size:13px}
+}
+
+
+#plan #os{flex:none;width:164px;min-height:42px}
+@media(max-width:365px){#plan .planCmd{display:grid;justify-items:start}#plan #copyCmd{padding:0}}
+#tableOption{margin:10px 0}
+#tableOption label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+#tableOption small{margin:3px 0 0 28px}

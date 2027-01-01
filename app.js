@@ -369,7 +369,7 @@ function item({r,setting}){
  let state=r.state.filter(x=>!(x==='Rest'&&r.state.some(y=>y.endsWith(' rest'))))
  const condition=state.map(x=>({'EO rest':'eyes open','EC rest':'eyes closed'}[x]||x)).join(', ')
  const recording=[r.mode.replace(/^scalp/,'Scalp'), r.id==='CAUEEG'?'Routine with photic stimulation':r.id==='nm001476'?'Neurofeedback task':r.id==='BDSP Neurotech 1.0'?'Routine and ambulatory':condition?(state.some(x=>x.endsWith(' rest'))?'Rest, ':'')+condition:setting==='Unclear'?'':setting].filter(Boolean).join(' · ')
- const pick='<label class=choice><input type=checkbox class=pick '+(selected.has(r.id)?'checked ':'')+'aria-label="Compare '+esc(r.name)+'"> Compare</label>'
+ const pick='<label class=choice><input type=checkbox class=pick '+(selected.has(r.id)?'checked ':'')+'aria-label="Select '+esc(r.name)+'"> Select</label>'
  const caution=[warning,sourceDifferences[r.id]?'Sources differ':'',r.id==='CAUEEG'?'Labels count exams':''].filter(Boolean).join(' · ')
  const title=r.name.replace(' (HEEDB, 2025 snapshot)',' (HEEDB)')
  const sample=count+(r.id==='HEEDB 4.1'?' in 2025':'')
@@ -511,7 +511,7 @@ $('clear').onclick=()=>{document.querySelector('form').reset();$('big').checked=
 function sync(){
  document.body.classList.toggle('comparing',$('selectMode').getAttribute('aria-pressed')==='true')
  $('dock').hidden=!selected.size
- $('picks').textContent=selected.size+' of 4 selected · '+[...selected].join('  /  ')
+ $('picks').textContent=selected.size+' selected'
  $('compare').hidden=!selected.size
  $('compare').textContent='Compare ('+selected.size+(selected.size===4?'/4':'')+')'
  $('compare').disabled=!selected.size
@@ -721,7 +721,7 @@ $('about').onclick=()=>modal('About EEG Data Finder',$('info').innerHTML.replace
 $('selectMode').onclick=()=>{
  const active=$('selectMode').getAttribute('aria-pressed')!=='true'
  $('selectMode').setAttribute('aria-pressed',String(active))
- $('selectMode').textContent=active?'Done':'Compare'
+ $('selectMode').textContent=active?'Done':'Select'
  sync()
 }
 document.addEventListener('click',e=>{
