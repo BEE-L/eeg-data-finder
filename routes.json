@@ -20,7 +20,12 @@
       1658,
       "git",
       "6f6c554e7708bc43ffd7e6b4e76e07907272403f"
-    ]
+    ],
+    "bytes": {
+      "core": 571469062,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "ds003029": {
     "version": "1.0.3",
@@ -43,7 +48,12 @@
       1745,
       "git",
       "69e0260b00daba3e2e0bbfc9a400c2685c76c87a"
-    ]
+    ],
+    "bytes": {
+      "core": 11083749722,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "ds003194": {
     "version": "1.0.3",
@@ -61,7 +71,12 @@
       246,
       "git",
       "0e71249073763adf42ae03b2af5c772e21e4631d"
-    ]
+    ],
+    "bytes": {
+      "core": 198333150,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "ds003195": {
     "version": "1.0.3",
@@ -79,7 +94,12 @@
       171,
       "git",
       "012db0ca57bb320be2fd9ea9fcc603ea15dcb59d"
-    ]
+    ],
+    "bytes": {
+      "core": 126956870,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "ds003490": {
     "version": "1.1.0",
@@ -104,7 +124,12 @@
       1699,
       "git",
       "5e3edbd2d24c826b3bddc48c7fe66e03939d1d8f"
-    ]
+    ],
+    "bytes": {
+      "core": 6275504479,
+      "derivatives": 0,
+      "stimuli": 1097855
+    }
   },
   "ds003506": {
     "version": "1.1.0",
@@ -127,7 +152,12 @@
       1900,
       "git",
       "5a2982856112d991d400e7af52cf6e161549c9e0"
-    ]
+    ],
+    "bytes": {
+      "core": 17394923017,
+      "derivatives": 0,
+      "stimuli": 4745685
+    }
   },
   "ds003509": {
     "version": "1.1.0",
@@ -150,7 +180,12 @@
       1900,
       "git",
       "5a2982856112d991d400e7af52cf6e161549c9e0"
-    ]
+    ],
+    "bytes": {
+      "core": 23897381041,
+      "derivatives": 0,
+      "stimuli": 90115667
+    }
   },
   "ds003523": {
     "version": "1.1.0",
@@ -173,7 +208,12 @@
       2776,
       "git",
       "90d3a2905742acae9fd7bb8025714757dc155d3e"
-    ]
+    ],
+    "bytes": {
+      "core": 40303538919,
+      "derivatives": 0,
+      "stimuli": 463574
+    }
   },
   "ds003555": {
     "version": "1.0.1",
@@ -198,7 +238,12 @@
       1959,
       "git",
       "1c58be99abe919634d79d51c22565292fbe22f2e"
-    ]
+    ],
+    "bytes": {
+      "core": 16177350654,
+      "derivatives": 14181887808,
+      "stimuli": 0
+    }
   },
   "ds003800": {
     "version": "1.0.0",
@@ -221,7 +266,12 @@
       285,
       "git",
       "57706f0eac1695410704bfa97a829a2c4772ca84"
-    ]
+    ],
+    "bytes": {
+      "core": 198443282,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "ds003844": {
     "version": "1.0.1",
@@ -244,7 +294,12 @@
       281,
       "git",
       "8ea3db9009edbbcdb68678e268c73b78fda2bc67"
-    ]
+    ],
+    "bytes": {
+      "core": 2795794123,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "ds003876": {
     "version": "1.0.2",
@@ -267,7 +322,12 @@
       2291,
       "git",
       "76a935ebd8471485e721e2a5629ae7abd14f1284"
-    ]
+    ],
+    "bytes": {
+      "core": 5368595886,
+      "derivatives": 152100910,
+      "stimuli": 0
+    }
   },
   "ds004080": {
     "version": "1.2.4",
@@ -290,7 +350,12 @@
       2462,
       "git",
       "f6299f8244aba2775222c49789e780c5a729bb16"
-    ]
+    ],
+    "bytes": {
+      "core": 288953103989,
+      "derivatives": 179579113,
+      "stimuli": 0
+    }
   },
   "ds004100": {
     "version": "1.1.3",
@@ -313,7 +378,12 @@
       3552,
       "git",
       "e64554b852c30e18b45ab501f4d5a53bac663ec4"
-    ]
+    ],
+    "bytes": {
+      "core": 14196256952,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "ds004381": {
     "version": "1.0.2",
@@ -336,7 +406,12 @@
       860,
       "git",
       "03dbced8cf97877cbfcb76b0d48f8e7a87f3cb2f"
-    ]
+    ],
+    "bytes": {
+      "core": 8296776561,
+      "derivatives": 4978742302,
+      "stimuli": 0
+    }
   },
   "ds004504": {
     "version": "1.0.9",
@@ -361,7 +436,12 @@
       1706,
       "git",
       "db9f8bf2720030e6b65753c0564cacc1360a7aad"
-    ]
+    ],
+    "bytes": {
+      "core": 2829895998,
+      "derivatives": 2951099688,
+      "stimuli": 0
+    }
   },
   "ds004574": {
     "version": "1.0.0",
@@ -384,7 +464,12 @@
       10452,
       "git",
       "4c4eef0832eff4e96c1f20c84b1fc74ef908e946"
-    ]
+    ],
+    "bytes": {
+      "core": 14469977128,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "ds004579": {
     "version": "1.0.0",
@@ -407,7 +492,12 @@
       5423,
       "git",
       "83718194c5c0b1cade149af544e8c44856c0b0a5"
-    ]
+    ],
+    "bytes": {
+      "core": 25896731941,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "ds004580": {
     "version": "1.0.0",
@@ -430,7 +520,12 @@
       10508,
       "git",
       "f381b39662ee5fcec87cc57c99b4f8237a2cbebb"
-    ]
+    ],
+    "bytes": {
+      "core": 17008427684,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "ds004584": {
     "version": "1.0.0",
@@ -453,7 +548,12 @@
       5915,
       "git",
       "cd1fd101f869f0300d45172eb6f3b3ed462af7d2"
-    ]
+    ],
+    "bytes": {
+      "core": 3078210511,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "ds004642": {
     "version": "1.0.1",
@@ -476,7 +576,12 @@
       324,
       "git",
       "86d08cf06b8f4d8a895503d6f582e71a1a76493c"
-    ]
+    ],
+    "bytes": {
+      "core": 1292805237,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "ds004752": {
     "version": "1.0.1",
@@ -501,7 +606,12 @@
       759,
       "git",
       "a74d671890f5d1abe4615ebc73bea62e2f73834c"
-    ]
+    ],
+    "bytes": {
+      "core": 10984447720,
+      "derivatives": 1845433798,
+      "stimuli": 0
+    }
   },
   "ds004789": {
     "version": "3.1.0",
@@ -526,7 +636,12 @@
       5082,
       "git",
       "f0d19b0402868e31275d77e64d06cd2a74c95ac6"
-    ]
+    ],
+    "bytes": {
+      "core": 618808948889,
+      "derivatives": 0,
+      "stimuli": 8740
+    }
   },
   "ds004796": {
     "version": "1.1.0",
@@ -549,7 +664,12 @@
       55582,
       "git",
       "7b272208de8570e93dbbcebcdb8ee4729e3b3c65"
-    ]
+    ],
+    "bytes": {
+      "core": 257896934200,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "ds004944": {
     "version": "1.1.0",
@@ -574,7 +694,12 @@
       859,
       "git",
       "24501c272bed16f72a87fb1bb352a0ebbb4ef8f7"
-    ]
+    ],
+    "bytes": {
+      "core": 473060784,
+      "derivatives": 2303806345,
+      "stimuli": 0
+    }
   },
   "ds005048": {
     "version": "1.0.1",
@@ -597,7 +722,12 @@
       973,
       "git",
       "2df49c9650cbf90cf03a7350de7e459a87da43da"
-    ]
+    ],
+    "bytes": {
+      "core": 373199417,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "ds005114": {
     "version": "1.0.0",
@@ -622,7 +752,12 @@
       2776,
       "git",
       "90d3a2905742acae9fd7bb8025714757dc155d3e"
-    ]
+    ],
+    "bytes": {
+      "core": 59996228390,
+      "derivatives": 0,
+      "stimuli": 87180
+    }
   },
   "ds005398": {
     "version": "1.1.3",
@@ -647,7 +782,12 @@
       6212,
       "git",
       "54f28509ab0c0309a947a263de6838560b5ac6ec"
-    ]
+    ],
+    "bytes": {
+      "core": 109729573643,
+      "derivatives": 67050318668,
+      "stimuli": 0
+    }
   },
   "ds005486": {
     "version": "1.0.1",
@@ -660,7 +800,12 @@
     },
     "pin": "b886d071e3a6f272459e5a4cf6fdaeb60539d96d793122997042a7fc0b0202dd",
     "raw": true,
-    "available": []
+    "available": [],
+    "bytes": {
+      "core": 398401151423,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "ds006036": {
     "version": "1.1.0",
@@ -683,7 +828,12 @@
       1706,
       "git",
       "db9f8bf2720030e6b65753c0564cacc1360a7aad"
-    ]
+    ],
+    "bytes": {
+      "core": 1091744993,
+      "derivatives": 1071614851,
+      "stimuli": 0
+    }
   },
   "ds006065": {
     "version": "1.0.0",
@@ -701,7 +851,12 @@
       75,
       "git",
       "6a2dfd26364707e66f2e76c127b775563d769736"
-    ]
+    ],
+    "bytes": {
+      "core": 10343281096,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "ds007020": {
     "version": "1.0.0",
@@ -724,7 +879,12 @@
       1862,
       "git",
       "dffcc7e29cdeb34eb5bdc791791ec06007a6f499"
-    ]
+    ],
+    "bytes": {
+      "core": 1870054700,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "ds007864": {
     "version": "1.0.0",
@@ -747,7 +907,12 @@
       783,
       "git",
       "29cc6971dd235cb4b46a0f20b78dfa2fdf4ef979"
-    ]
+    ],
+    "bytes": {
+      "core": 499587698,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "ds007865": {
     "version": "1.0.0",
@@ -770,7 +935,12 @@
       404,
       "git",
       "6a3295d35de0691a555dc7983bf80d8823672561"
-    ]
+    ],
+    "bytes": {
+      "core": 284173680,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "nm000144": {
     "version": "1.0.2",
@@ -795,7 +965,12 @@
       702,
       "git",
       "27b3f4c3fe1ac2c757e72ced73cb52c20e102da8"
-    ]
+    ],
+    "bytes": {
+      "core": 1143489641,
+      "derivatives": 13611523,
+      "stimuli": 0
+    }
   },
   "nm000149": {
     "version": "1.1.0",
@@ -820,7 +995,12 @@
       592,
       "git",
       "5600af133bfc012a296d2603a78f5068442a5f32"
-    ]
+    ],
+    "bytes": {
+      "core": 1695920154,
+      "derivatives": 15026711,
+      "stimuli": 0
+    }
   },
   "nm000158": {
     "version": "1.0.6",
@@ -845,7 +1025,12 @@
       4563,
       "git",
       "7110f7e4a9c13ce67ee1c9510141135246c4ff30"
-    ]
+    ],
+    "bytes": {
+      "core": 697467917,
+      "derivatives": 8647983,
+      "stimuli": 0
+    }
   },
   "nm000169": {
     "version": "1.0.3",
@@ -870,7 +1055,12 @@
       600,
       "git",
       "e50db538ac1d5c17507b0d7bd8ab141b904d3295"
-    ]
+    ],
+    "bytes": {
+      "core": 69110923,
+      "derivatives": 10389370,
+      "stimuli": 0
+    }
   },
   "nm000179": {
     "version": "1.0.0",
@@ -893,7 +1083,12 @@
       6710,
       "git",
       "6b0ef2ce2e60f9429595e862b672a634c56bc515"
-    ]
+    ],
+    "bytes": {
+      "core": 136284403138,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "nm000181": {
     "version": "1.0.1",
@@ -916,7 +1111,12 @@
       41112,
       "git",
       "b30f6b3e4c008c469b6696b4d89e7de8f6d90d00"
-    ]
+    ],
+    "bytes": {
+      "core": 14819690638,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "nm000183": {
     "version": "1.0.4",
@@ -939,7 +1139,12 @@
       441,
       "git",
       "49167703933ddbefc5177d0a5c49196d55824f9a"
-    ]
+    ],
+    "bytes": {
+      "core": 11609572514,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "nm000231": {
     "version": "1.0.3",
@@ -962,7 +1167,12 @@
       1730,
       "git",
       "21a98dd78b15eae146aa0a48390eec961d09c646"
-    ]
+    ],
+    "bytes": {
+      "core": 2086013556,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "nm000276": {
     "version": "1.0.0",
@@ -985,7 +1195,12 @@
       1637,
       "git",
       "6c147535fa0fa68d3a6aec8a0277de68acad4112"
-    ]
+    ],
+    "bytes": {
+      "core": 3254808171240,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "nm000306": {
     "version": "1.2.0",
@@ -1008,7 +1223,12 @@
       843,
       "git",
       "66f1553c6f2111809a670bcfdc4fc55ec7fb96c4"
-    ]
+    ],
+    "bytes": {
+      "core": 1129376280,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "nm000309": {
     "version": "1.0.1",
@@ -1031,7 +1251,12 @@
       1665,
       "git",
       "c9f1de7609c2ed2d06ffc7748fbdc50bc99f785a"
-    ]
+    ],
+    "bytes": {
+      "core": 5425696940,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "nm000349": {
     "version": "1.0.0",
@@ -1056,7 +1281,12 @@
       1957,
       "git",
       "53a477d40da10e7d984d5e80a916bf181a3ea3ec"
-    ]
+    ],
+    "bytes": {
+      "core": 16912863386,
+      "derivatives": 0,
+      "stimuli": 21028
+    }
   },
   "nm000362": {
     "version": "1.0.2",
@@ -1079,7 +1309,12 @@
       3642,
       "git",
       "f6095de497df8a2dfc94b0e72f649dcf82bdcf2d"
-    ]
+    ],
+    "bytes": {
+      "core": 1776831384,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "nm000376": {
     "version": "1.0.3",
@@ -1102,7 +1337,12 @@
       1096,
       "git",
       "a493572d0b6fabceb192545ff0502d20fd77fc2a"
-    ]
+    ],
+    "bytes": {
+      "core": 4733385274,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "nm000399": {
     "version": "1.0.3",
@@ -1125,7 +1365,12 @@
       1645,
       "git",
       "fc0865c8d86391459c4fe3a6131024e564345a9f"
-    ]
+    ],
+    "bytes": {
+      "core": 316281172,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "nm000401": {
     "version": "1.0.3",
@@ -1148,7 +1393,12 @@
       2822,
       "git",
       "2da14b21874ba7bda60377aa88606cf69fffb17d"
-    ]
+    ],
+    "bytes": {
+      "core": 220569096,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "nm000402": {
     "version": "1.0.3",
@@ -1173,7 +1423,12 @@
       4352,
       "git",
       "1c1e4ae77062e7a8032c8fd9dcad2ab156a27d7b"
-    ]
+    ],
+    "bytes": {
+      "core": 8535274535,
+      "derivatives": 399478,
+      "stimuli": 0
+    }
   },
   "nm000405": {
     "version": "1.0.5",
@@ -1196,7 +1451,12 @@
       1990,
       "git",
       "7c746118870b9daf02e0ffd71e78d39ef60e40d3"
-    ]
+    ],
+    "bytes": {
+      "core": 1444571039,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "nm000413": {
     "version": "1.0.3",
@@ -1221,7 +1481,12 @@
       6459,
       "git",
       "d844a4e7e73d5a30ac9813c1e99d11a4bf74f218"
-    ]
+    ],
+    "bytes": {
+      "core": 24200569229,
+      "derivatives": 5673896,
+      "stimuli": 0
+    }
   },
   "nm000424": {
     "version": "1.0.3",
@@ -1244,7 +1509,12 @@
       402,
       "git",
       "932db460c11315fea29b14b718d1074b66c1feec"
-    ]
+    ],
+    "bytes": {
+      "core": 85973969,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "nm000432": {
     "version": "1.0.2",
@@ -1267,7 +1537,12 @@
       871,
       "git",
       "b9693f1ace084f71f6e5bf5dcc95b4223068ee99"
-    ]
+    ],
+    "bytes": {
+      "core": 5734573194,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "nm000433": {
     "version": "1.0.3",
@@ -1290,7 +1565,12 @@
       93,
       "git",
       "615eaa8379a1e69a405f9b3319244f60004f111c"
-    ]
+    ],
+    "bytes": {
+      "core": 11213926594,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "nm000434": {
     "version": "1.0.1",
@@ -1313,7 +1593,12 @@
       393,
       "git",
       "b8471b9f08923e339e3c4ba9c468443bb05c44a5"
-    ]
+    ],
+    "bytes": {
+      "core": 2118424806,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "nm000441": {
     "version": "1.0.4",
@@ -1336,7 +1621,12 @@
       1252,
       "git",
       "4b1f3c847206a31265b59d93f57bc2a8d016ae4b"
-    ]
+    ],
+    "bytes": {
+      "core": 178033998,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "nm000443": {
     "version": "1.0.2",
@@ -1359,7 +1649,12 @@
       519,
       "git",
       "8a5b24c5a06f4cbd10476461913a08d0449a5d7e"
-    ]
+    ],
+    "bytes": {
+      "core": 18886992200,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "nm000444": {
     "version": "1.0.7",
@@ -1382,7 +1677,12 @@
       2049,
       "git",
       "b9a511524dd6ba6f7ff38e9dd7f850f61c12bf14"
-    ]
+    ],
+    "bytes": {
+      "core": 2129424390191,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "nm000446": {
     "version": "1.0.4",
@@ -1405,7 +1705,12 @@
       1309,
       "git",
       "fdaed15d7dbc481e96d249a11d2a476736cb0249"
-    ]
+    ],
+    "bytes": {
+      "core": 17956194280,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "nm000456": {
     "version": "1.0.2",
@@ -1430,7 +1735,12 @@
       4105,
       "git",
       "f3427175e74d7d01d27e48c6a60cd946c3008b27"
-    ]
+    ],
+    "bytes": {
+      "core": 266413665775,
+      "derivatives": 19547417933,
+      "stimuli": 0
+    }
   },
   "nm000463": {
     "version": "1.0.2",
@@ -1453,7 +1763,12 @@
       433,
       "git",
       "2f5df38ab6f98f444ece998ae703c7675f8cfcd1"
-    ]
+    ],
+    "bytes": {
+      "core": 73532540818,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "nm000465": {
     "version": "1.0.4",
@@ -1476,7 +1791,12 @@
       784,
       "git",
       "a5f15299021a782322a4492bc410eef7090e1840"
-    ]
+    ],
+    "bytes": {
+      "core": 11880180438,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "nm001001": {
     "version": "1.0.3",
@@ -1499,7 +1819,12 @@
       2743,
       "git",
       "9d334b2ee9f4d9930d84b74b4e1c0236d8cb85f0"
-    ]
+    ],
+    "bytes": {
+      "core": 65850795,
+      "derivatives": 0,
+      "stimuli": 0
+    }
   },
   "nm001279": {
     "version": "1.0.0",
@@ -1524,7 +1849,12 @@
       2265,
       "git",
       "2037062c460c7397469c180e52dcd9e6f267b860"
-    ]
+    ],
+    "bytes": {
+      "core": 33947173683,
+      "derivatives": 123713,
+      "stimuli": 0
+    }
   },
   "nm001340": {
     "version": "1.0.1",
@@ -1549,7 +1879,12 @@
       2557,
       "git",
       "32c5c5146a105a24160b6f64b0dbe5949f1e3fd8"
-    ]
+    ],
+    "bytes": {
+      "core": 577886997,
+      "derivatives": 123787,
+      "stimuli": 0
+    }
   },
   "nm001462": {
     "version": "1.0.0",
@@ -1574,7 +1909,12 @@
       103,
       "git",
       "bb2b8f8cc334d3dc3320d88559fe6623aec8415f"
-    ]
+    ],
+    "bytes": {
+      "core": 184821339,
+      "derivatives": 123945,
+      "stimuli": 0
+    }
   },
   "nm001476": {
     "version": "1.0.0",
@@ -1599,7 +1939,12 @@
       411,
       "git",
       "bd59b170b46a94448fd901cd05fb4db6960f242d"
-    ]
+    ],
+    "bytes": {
+      "core": 7956290764,
+      "derivatives": 122557,
+      "stimuli": 0
+    }
   },
   "nm001508": {
     "version": "1.0.2",
@@ -1624,7 +1969,12 @@
       1516,
       "git",
       "0e84e96bd803d5bac43c44f4443e0bfccb875977"
-    ]
+    ],
+    "bytes": {
+      "core": 165343552,
+      "derivatives": 124475,
+      "stimuli": 0
+    }
   },
   "nm001511": {
     "version": "1.0.3",
@@ -1649,7 +1999,12 @@
       1694,
       "git",
       "8fdf31741bf2a08e6c78aeffcfb54fb00e3858d6"
-    ]
+    ],
+    "bytes": {
+      "core": 1588611660,
+      "derivatives": 122628,
+      "stimuli": 0
+    }
   },
   "nm001513": {
     "version": "1.0.1",
@@ -1674,7 +2029,12 @@
       1296,
       "git",
       "46efdab4246cde80e4ac456b476d88d7b31925a3"
-    ]
+    ],
+    "bytes": {
+      "core": 779229539,
+      "derivatives": 124145,
+      "stimuli": 0
+    }
   },
   "nm001527": {
     "version": "1.0.1",
@@ -1699,7 +2059,12 @@
       1411,
       "git",
       "e8a6fc1f8efc7175db63971dd05269483f3b8b86"
-    ]
+    ],
+    "bytes": {
+      "core": 5976668230,
+      "derivatives": 122795,
+      "stimuli": 0
+    }
   },
   "nm001711": {
     "version": "1.0.3",
@@ -1724,6 +2089,11 @@
       421,
       "git",
       "5dd07436a855aa53ca8089b00892eaab976677e6"
-    ]
+    ],
+    "bytes": {
+      "core": 3990741396,
+      "derivatives": 1130,
+      "stimuli": 0
+    }
   }
 }

@@ -44,8 +44,10 @@ with sync_playwright() as p:
   t.click('#clear')
   assert t.get_attribute('#quick button','aria-pressed')=='false'
   t.fill('#q','ds004584')
-  assert 'ds004574' in t.inner_text('.footnote')
-  t.locator('.footnote .jump').first.click()
+  card=t.inner_text('#list article')
+  assert 'Confirmed overlap' in card and 'medication' not in card.lower() and t.locator('#list .essentials .jump').count()==0
+  t.click('#list .record summary')
+  t.locator('#list .full .jump').first.click()
   assert ids()==['ds004574']
   assert t.evaluate("rows.filter(r=>Object.hasOwn(routes,r.id)).every(r=>r.size_note)")
   for q,inside in [('frontotemporal dementia','ds004504'),('mild cognitive impairment','CAUEEG'),('off medication','FoG-Xuanwu'),('mixed medication','OSF PEHJ9'),('coma','PhysioNet i-care 2.1'),('seizure onset zone surgical outcome','ds004100'),('parkinson controls','PRED d013')]:
@@ -136,8 +138,9 @@ with sync_playwright() as p:
    check()
    if x=='ds003490':
     t.click('#compare')
-    assert t.locator('.notice').count()==0
-    assert 'ds004584 + ds003490' not in t.inner_text('.pool') and 'Recording condition' in t.locator('.pool').text_content()
+    note=t.inner_text('.notice')
+    assert 'No shared participants are documented' in note and 'does not show that the cohorts are independent' in note
+    assert 'pool' not in t.inner_text('#body').lower()
     t.keyboard.press('Escape')
   t.click('#compare')
   assert '134 metadata keys' in t.inner_text('.notice')
@@ -169,7 +172,10 @@ with sync_playwright() as p:
   t.locator('[data-index]:visible').first.click()
   assert t.locator('[data-index]').count()==3
   t.click('#empty')
+  assert 'Select up to 4 releases' in t.inner_text('#dock') and t.is_hidden('#batch')
+  t.click('#selectMode')
   assert t.is_hidden('#dock')
+  t.click('#selectMode')
   check()
   t.fill('#q','ds004584')
   t.check('#list .pick')

@@ -272,18 +272,18 @@ function detail(r,setting){
  const refs=(r.paper?'<b>'+articleRole(r)+'</b><ul>'+citation(r.paper)+'</ul>'+(r.paper_check==='verification pending'?'<p class=hint>Catalog details not yet checked against the full paper.</p>':''):'')+
  (reuse.length?'<b>Selected studies using the data</b><ul>'+reuse.map(citation).join('')+'</ul>':'')
  const route=r.source&&['CAUEEG','EPILEPSIAE'].includes(r.id)?link(r.source,'Access application'):''
- const tech=[['Channels',r.channels],['Sampling rate',r.sampling_rate],['Data format',r.data_format],['Standard',r.standard],['Size',r.size_note]]
+ const tech=[['Channels',r.channels],['Sampling rate',r.sampling_rate],['Data format',r.data_format],['Standard',r.standard]]
  const clinicalFields=r.fields.length?r.fields.join(', ')+' · '+r.clinical_status:''
  return '<details class=record><summary>Details</summary><div class=full>'+
  line('Research team',credit(r))+line('Medication state',r.medication_state)+line('Before you use it',r.owner_request)+line('On the provider page',lookFor(r))+line('Cohort',r.groups.length>85||['CAUEEG','HEEDB 4.1','syn51549340','TDBRAIN syn25671079','BDSP Neurotech 1.0'].includes(r.id)?r.groups:'')+line('Demographics',briefDemo(r))+
  line('Recordings',[r.recordings&&num(r.recordings)+' '+r.unit,setting==='Unclear'?'':setting,protocol(r)].filter(Boolean).join(' · '))+
- line('Release',[r.id,r.release_version&&!r.id.includes(r.release_version)?'v'+r.release_version:'',r.checked?'Evidence date '+r.checked:''].filter(Boolean).join(' · '))+
+ (r.size_note?line('Size',r.size_note.replace(' full release','')+' for the full release, including derivatives and source files'+(Object.hasOwn(routes,r.id)&&routes[r.id].raw?'. Recordings package about '+fileSize(routes[r.id].bytes.core):'')):'')+line('Release',[r.id,r.release_version&&!r.id.includes(r.release_version)?'v'+r.release_version:'',r.checked?'Evidence date '+r.checked:''].filter(Boolean).join(' · '))+
  line('Source differences',sourceDifferences[r.id])+line('Comparator',r.comparator.join(', '))+line('Age group',r.age_group.length?r.age_group.join(', ')+(/^Demographics/i.test(r.age_basis)?'':' · '+r.age_basis):'')+
  line('Study design',r.study_design.length?r.study_design.join(', ')+' · '+r.design_basis:'')+
  line('Clinical fields',clinicalFields||briefFields(r))+line('Clinical context',r.clinical&&r.clinical.length>52&&!/audit|repository|unverified|unconfirmed/i.test(r.clinical)?r.clinical:'')+line('Individual linkage unconfirmed',r.field_mentions.join(', '))+
  line('Annotations',r.annotations.join(', '))+line('Signal form',r.form.filter(v=>v!==signal).join(', '))+
  '<div class=technical>'+tech.filter(([,v],i)=>i<3||v).map(([k,v])=>line(k,v||'Unknown')).join('')+'</div>'+
- line('Overlap with other datasets',overlap(r))+
+ line('Overlap with other datasets',overlap(r)||'Not assessed')+overlapLinks(r)+
  line('Before analysis',r.caution)+line('Access',r.access+(r.terms?' · '+r.terms:''))+(r.access!=='public'&&r.route_check!=='Page returned'?'<p>Confirm access with the provider before planning a study.</p>':'')+route+
  (refs?'<h4>References</h4>'+refs:'')+'</div></details>'
 }
@@ -370,6 +370,7 @@ function briefDemo(r){
  if(/^(age, sex|age and sex|sex, age)$/i.test(d))return 'Age and sex recorded'
  return d==='sex'?'Sex recorded':d
 }
+const fileSize=n=>{const [d,u]=n>=1e12?[1e12,'TB']:n>=1e9?[1e9,'GB']:[1e6,'MB'];return (n/d>=100?Math.round(n/d):Math.max(.1,n/d).toFixed(1))+' '+u}
 const bytes=r=>{const m=(r.size_note||'').match(/([\d.]+) (MB|GB|TB)/);return m?m[1]*{MB:1,GB:1e3,TB:1e6}[m[2]]:Infinity}
 function lookFor(r){
  if(/^TU[A-Z]{2} /.test(r.id))return 'Look for '+r.id.split(' ')[0]+(r.release_version?' v'+r.release_version:'')
@@ -398,13 +399,11 @@ function chain(a,b){
  return rows.find(x=>x!==a&&x!==b&&linked(a,x)&&linked(x,b))
 }
 const shortId=x=>/^TU[A-Z]{2} /.test(x.id)?x.id.slice(0,4):/morgoth/.test(x.id)?'MORGOTH':/^HEEDB|^Cyclops/.test(x.id)?x.id.split(' ')[0]:(x.id.match(/(ds|nm)\d{6}/)||[x.id])[0]
-function overlapCard(r){
+function overlapLinks(r){
  const {confirmed,possible}=relatives(r)
  const go=list=>list.map(x=>'<button type=button class=jump data-go="'+esc(x.id)+'" title="'+esc(x.name)+'">'+esc(shortId(x))+'</button>').join(' ')
- const bits=[]
- if(r.overlap_status==='Confirmed overlap')bits.push(confirmed.length?'Overlaps with '+go(confirmed):'Overlap confirmed with a release outside this catalog')
- if(possible.length)bits.push('May overlap with '+go(possible))
- return bits.join(' · ')||esc(r.overlap_status)
+ const bits=[confirmed.length?'Confirmed with '+go(confirmed):'',possible.length?'Possible with '+go(possible):''].filter(Boolean)
+ return bits.length?'<p><b>Related listings</b>'+bits.join(' · ')+'</p>':''
 }
 // Typo suggestions use single words already present in the catalog.
 const vocabulary=[...new Set([...index.flatMap(o=>o.terms.split(/[^a-z]+/)),'parkinson','alzheimer','epilepsy','dementia','seizure','resting'])].filter(w=>w.length>4)
@@ -431,42 +430,11 @@ function noMatch(q,words){
  }
  return '<p><b>'+(absent.length?'Nothing in the catalog matches “'+esc(absent.join(' '))+'”.':'No release matches all of these together.')+'</b>'+(words.length>1&&!absent.length?' On their own: '+words.filter(Boolean).map(w=>({soz:'seizure onset zone',surgoutcome:'surgical outcome',medoff:'off medication',medon:'on medication',cardiacarrest:'cardiac arrest'}[w]||w)+' '+index.filter(o=>match(o,w)).length).join(', ')+'.':'')+'</p>'
 }
-// State what the catalog can and cannot say about combining the selected releases.
-function poolCheck(data){
- if(data.length<2)return ''
- const rs=data.map(o=>o.r),out=[]
- const pairs=[]
- let sure=false
- rs.forEach((a,i)=>rs.slice(i+1).forEach(b=>{
-  const x=relatives(a),y=relatives(b)
-  const c=x.confirmed.includes(b)||y.confirmed.includes(a)
-  const corpus=/^TU[A-Z]{2} /.test(a.id)&&/^TU[A-Z]{2} /.test(b.id)
-  if(c||corpus||x.possible.includes(b)||y.possible.includes(a)){pairs.push(shortId(a)+' + '+shortId(b)+(c?' (confirmed)':' (possible)'));sure||=c}
-  else{const via=chain(a,b);if(via)pairs.push(shortId(a)+' + '+shortId(b)+' (possible, both linked to '+shortId(via)+')')}
- }))
- const unassessed=rs.filter(r=>!['Confirmed overlap','Possible overlap'].includes(r.overlap_status)).map(shortId)
- out.push([pairs.length?'bad':'ask','Shared participants',pairs.length?pairs.join(', '):'None documented between these releases.'+(unassessed.length?' Not assessed for '+unassessed.join(', ')+'.':'')])
- const first=x=>(String(x||'').match(/\d[\d,.]*/)||[''])[0]
- const plain=r=>r.state.filter(s=>s!=='Rest'||!r.state.some(y=>y.endsWith(' rest'))).map(x=>({'EO rest':'eyes-open rest','EC rest':'eyes-closed rest'}[x]||x))
- const same=(label,get)=>{
-  const v=rs.map(get),blank=rs.filter((r,i)=>!v[i]).map(shortId)
-  out.push(blank.length?['ask',label,'Not recorded for '+blank.join(', ')]:new Set(v).size===1?['ok',label,'Same: '+v[0]]:['bad',label,'Descriptions differ. See the table.'])
- }
- const conditions=rs.map(plain),common=conditions[0].filter(x=>conditions.every(c=>c.includes(x)))
- const extra=rs.map((r,i)=>[shortId(r),conditions[i].filter(x=>!common.includes(x))]).filter(x=>x[1].length)
- out.push([!conditions.every(c=>c.length)?'ask':common.length?'ok':'bad','Recording condition',(common.length?'Shared: '+common.join(', ')+'.':conditions.every(c=>c.length)?'No condition in common.':'Not recorded for every release.')+(extra.length?' Also '+extra.map(([a,b])=>a+' '+b.join(', ')).join(' and ')+'.':'')])
- same('Channels',r=>first(r.channels))
- same('Sampling rate',r=>/hz/i.test(r.sampling_rate)&&first(r.sampling_rate)?first(r.sampling_rate)+' Hz':'')
- if(rs.some(r=>r.diagnosis.includes('Parkinson disease')))same('Medication state',r=>r.medication_state)
- out.push(['ask','EEG reference','Not recorded in this catalog. Check the file headers.'])
- const mark={ok:'Same',bad:'Check',ask:'Unknown'}
- return '<details class=pool><summary>Can I pool these? '+(pairs.length?'<span class="tag bad">'+(sure?'Shared participants':'Possible shared participants')+'</span>':'<span class="tag ask">No overlap documented'+(unassessed.length?', not fully assessed':'')+'</span>')+' <span class=more>See '+out.length+' checks</span></summary><ul>'+out.map(([k,a,b])=>'<li><span class="tag '+k+'">'+mark[k]+'</span><b>'+a+'</b> '+esc(b)+'</li>').join('')+'</ul></details>'
-}
 function item({r,setting}){
  const count=r.people?num(r.people)+' '+r.person_unit:r.recordings?num(r.recordings)+' '+r.unit:'Sample size not reported'
  const access=r.access==='public'?'Public':'Permission required'
  const shared=['Confirmed overlap','Possible overlap'].includes(r.overlap_status)
- const warning=shared?overlapCard(r):'<span class=quiet>Overlap not assessed</span>'
+ const warning=shared?r.overlap_status:''
  const population={
   'CAUEEG':'Exam labels: MCI 417, AD 230, VaD 79, FTD 14, PD 63, normal 459',
   'syn51549340':'Files: AD 35, bvFTD 19, PD 29, MS 33, controls 46',
@@ -479,16 +447,16 @@ function item({r,setting}){
  const condition=state.map(x=>({'EO rest':'eyes open','EC rest':'eyes closed'}[x]||x)).join(', ')
  const recording=[r.mode.replace(/^scalp/,'Scalp'), r.id==='CAUEEG'?'Routine with photic stimulation':r.id==='nm001476'?'Neurofeedback task':r.id==='BDSP Neurotech 1.0'?'Routine and ambulatory':condition?(state.some(x=>x.endsWith(' rest'))?'Rest, ':'')+condition:setting==='Unclear'?'':setting].filter(Boolean).join(' · ')
  const pick='<label class=choice><input type=checkbox class=pick '+(selected.has(r.id)?'checked ':'')+'aria-label="Select '+esc(r.name)+'"> Select</label>'
- const caution=[sourceDifferences[r.id]?'Sources differ':'',r.id==='CAUEEG'?'Labels count exams':'',r.owner_request].filter(Boolean).join(' · ')
+ const caution=[warning,sourceDifferences[r.id]?'Sources differ':'',r.id==='CAUEEG'?'Labels count exams':''].filter(Boolean).join(' · ')
  const title=r.name.replace(' (HEEDB, 2025 snapshot)',' (HEEDB)')
  const sample=count+(r.id==='HEEDB 4.1'?' in 2025':'')
- return '<article data-id="'+esc(r.id)+'"><div class=essentials><h3>'+esc(title)+'</h3><p class=population>'+esc([sample,population].filter(Boolean).join(' · '))+'</p><p class=recording>'+esc(recording)+(r.medication_state?' · '+esc(r.medication_state):'')+'</p><p class=facts><span class="tag '+(r.access==='public'?'open':'locked')+'">'+access+'</span>'+(r.size_note?'<span>'+esc(r.size_note.replace(' full release',''))+'</span>':'<span class=quiet>Size not recorded</span>')+(lookFor(r)?'<span>'+esc(lookFor(r))+'</span>':'')+'</p></div>'+
+ return '<article data-id="'+esc(r.id)+'"><div class=essentials><h3>'+esc(title)+'</h3><p class=population>'+esc([sample,population].filter(Boolean).join(' · '))+'</p><p class=recording>'+esc(recording)+'</p><p class=facts><span class="tag '+(r.access==='public'?'open':'locked')+'">'+access+'</span>'+(r.size_note?'<span>'+esc(r.size_note.replace(' full release',''))+'</span>':'')+'</p></div>'+
  '<div class=visit>'+
- (r.access==='public'&&Object.hasOwn(routes,r.id)?'<button class="singlePlan" type="button" aria-haspopup="dialog" aria-label="Get download script · '+esc(r.name)+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Get script</button>':'')+
+ (r.access==='public'&&Object.hasOwn(routes,r.id)?'<button class="singlePlan" type="button" aria-haspopup="dialog" aria-label="Download script · '+esc(r.name)+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download script</button>':'')+
  link(r.data,'Open dataset').replace('<a ','<a aria-label="Open dataset · '+esc(r.name)+'" ')+
  '</div>'+
  '<div class=expand>'+detail(r,setting).replace('<summary>Details</summary>','<summary aria-label="Details for '+esc(title)+'">Details</summary>')+
- (warning||caution?'<span class=footnote>'+[warning,esc(caution||'')].filter((x,i)=>i?caution:x).join(' · ')+'</span>':'')+pick+'</div></article>'
+ (caution?'<span class=footnote>'+esc(caution)+'</span>':'')+pick+'</div></article>'
 }
 
 const menus=[]
@@ -626,8 +594,10 @@ $('small').onchange=()=>{$('big').checked=false;draw()}
 $('clear').onclick=()=>{document.querySelector('form').reset();$('big').checked=$('small').checked=false;draw();$('q').focus()}
 function sync(){
  document.body.classList.toggle('comparing',$('selectMode').getAttribute('aria-pressed')==='true')
- $('dock').hidden=!selected.size
- $('picks').textContent=selected.size+' selected'
+ const choosing=$('selectMode').getAttribute('aria-pressed')==='true'
+ $('dock').hidden=!selected.size&&!choosing
+ $('picks').textContent=selected.size?selected.size+' selected':'Select up to 4 releases to compare or download'
+ $('batch').hidden=!selected.size
  $('compare').hidden=!selected.size
  $('compare').textContent='Compare ('+selected.size+(selected.size===4?'/4':'')+')'
  $('compare').disabled=!selected.size
@@ -657,19 +627,30 @@ function modal(title,body){
 }
 $('close').onclick=()=>$('dialog').close()
 $('dialog').onclose=()=>{if(!$('dialog').open&&!selected.size&&$('compare').disabled&&document.activeElement===document.body)$('q').focus()}
+// Report documented participant overlap only. Absence of a note is not evidence of independence.
 function pairNote(data){
  if(data.length<2)return ''
- const ids=data.map(o=>o.r.id)
- const notes=[]
+ const rs=data.map(o=>o.r),ids=rs.map(r=>r.id),notes=[],covered=new Set()
+ const cover=list=>list.forEach(a=>list.forEach(b=>covered.add(a+'|'+b)))
  const iowa=ids.filter(x=>['ds004584','ds004574','ds004579','ds004580'].includes(x))
- if(iowa.length&&ids.includes('ds007020'))notes.push('Possible overlap between Iowa mortality (ds007020) and '+iowa.join(', ')+'. Check participant independence before validation.')
- if(iowa.length>1)notes.push(iowa.join(' + ')+' · Iowa overlap. All four Iowa releases share 134 metadata keys (91 PD, 43 controls).')
- for(const [x,y,msg] of [['ds004504','ds006036','Same 88 participants, different protocols.'],['nm000444','nm000463','One participant in common.'],['HEEDB 4.1','BDSP morgoth1 1.0.0','HEEDB contributed pretraining data.'],['I-CARE 2.0','PhysioNet i-care 2.1','Shared training cohort.']]){
-  if(ids.includes(x)&&ids.includes(y))notes.push(x+' + '+y+' · '+msg)
+ if(iowa.length>1){notes.push('Confirmed overlap · '+iowa.join(', ')+'. All four Iowa releases share 134 metadata keys (91 PD, 43 controls).');cover(iowa)}
+ if(iowa.length&&ids.includes('ds007020')){notes.push('Possible overlap · ds007020 (Iowa mortality) with '+iowa.join(', ')+'.');cover([...iowa,'ds007020'])}
+ for(const [x,y,msg] of [['ds004504','ds006036','same 88 participants, different protocols'],['nm000444','nm000463','one participant in common'],['HEEDB 4.1','BDSP morgoth1 1.0.0','HEEDB contributed pretraining data'],['I-CARE 2.0','PhysioNet i-care 2.1','shared training cohort']]){
+  if(ids.includes(x)&&ids.includes(y)){notes.push('Confirmed overlap · '+shortId(rs.find(r=>r.id===x))+' and '+shortId(rs.find(r=>r.id===y))+', '+msg+'.');cover([x,y])}
  }
- if(ids.filter(x=>/^TU[A-Z]{2} /.test(x)).length>1)notes.push(ids.filter(x=>/^TU[A-Z]{2} /.test(x)).join(' + ')+' · may share recordings.')
- if(!notes.length)return ''
- return '<div class="notice '+(notes.length?'':'neutral')+'">'+esc(notes.join(' ')||'Check independence before pooling. Family notes can refer to releases outside this selection.')+'</div>'
+ const tuh=rs.filter(r=>/^TU[A-Z]{2} /.test(r.id))
+ if(tuh.length>1){notes.push('TUH corpora · '+tuh.map(shortId).join(', ')+' may share patients or recordings.');cover(tuh.map(r=>r.id))}
+ rs.forEach((a,i)=>rs.slice(i+1).forEach(b=>{
+  if(covered.has(a.id+'|'+b.id))return
+  const x=relatives(a),y=relatives(b),pair=shortId(a)+' and '+shortId(b)
+  if(x.confirmed.includes(b)||y.confirmed.includes(a))return notes.push('Confirmed overlap · '+pair+'.')
+  if(x.possible.includes(b)||y.possible.includes(a))return notes.push('Possible overlap · '+pair+'.')
+  const via=chain(a,b)
+  if(via)notes.push('Indirect link · '+pair+' each have a documented or possible overlap with '+shortId(via)+'.')
+ }))
+ const unassessed=rs.filter(r=>!['Confirmed overlap','Possible overlap'].includes(r.overlap_status)).map(shortId)
+ const gap=(notes.length?'':'No shared participants are documented between these releases. ')+(unassessed.length?'Overlap has not been assessed for '+unassessed.join(', ')+'. ':'')+(notes.length?'':'This does not show that the cohorts are independent.')
+ return '<div class="notice'+(notes.length?'':' neutral')+'"><b>Shared participants</b><ul>'+notes.concat(gap.trim()||[]).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>'
 }
 function selectionWarnings(id){
  const current=leads.find(l=>l.o.r.id===id)?.missing||[]
@@ -709,7 +690,7 @@ function compare(){
   const section=['Modality','Channels','Clinical fields','Access'].includes(k)
   return '<tr'+(section?' class=section':'')+'><th scope=row>'+k+'</th>'+values.map(v=>'<td'+(v?'':' class=missing')+'>'+cellText(v)+'</td>').join('')+'</tr>'
  }).join('')
- modal('Compare releases',pairNote(data)+poolCheck(data)+'<div class=pager><span>— Not reported</span>'+(data.length>1?'<span class=swipeHint>Swipe</span><button id=prev aria-label="Previous release">←</button><span id=position aria-live=polite></span><button id=next aria-label="Next release">→</button>':'')+'</div><div class=scroll style="--table-width:calc(var(--rowwidth) + '+data.length+' * var(--colwidth))" tabindex=0 role=region aria-label="Scrollable comparison"><table><thead><tr><th scope=col>Release</th>'+head+'</tr></thead><tbody>'+cells+'</tbody></table></div><div class=compareFoot><button id=empty>Clear comparison</button><button id=shareSet>Share comparison</button><button id=chosen>Export selection</button></div>')
+ modal('Compare releases',pairNote(data)+'<div class=pager><span>— Not reported</span>'+(data.length>1?'<span class=swipeHint>Swipe</span><button id=prev aria-label="Previous release">←</button><span id=position aria-live=polite></span><button id=next aria-label="Next release">→</button>':'')+'</div><div class=scroll style="--table-width:calc(var(--rowwidth) + '+data.length+' * var(--colwidth))" tabindex=0 role=region aria-label="Scrollable comparison"><table><thead><tr><th scope=col>Release</th>'+head+'</tr></thead><tbody>'+cells+'</tbody></table></div><div class=compareFoot><button id=empty>Clear comparison</button><button id=shareSet>Share comparison</button><button id=chosen>Export selection</button></div>')
 
  const sc=$('body').querySelector('.scroll')
  if(data.length>1){
@@ -858,7 +839,7 @@ $('about').onclick=()=>modal('About EEG Data Finder',$('info').innerHTML.replace
 $('selectMode').onclick=()=>{
  const active=$('selectMode').getAttribute('aria-pressed')!=='true'
  $('selectMode').setAttribute('aria-pressed',String(active))
- $('selectMode').textContent=active?'Done':'Compare'
+ $('selectMode').textContent=active?'Done':'Compare or download'
  sync()
 }
 document.addEventListener('click',e=>{

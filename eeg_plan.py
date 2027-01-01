@@ -264,7 +264,7 @@ def run(plan,args=None):
     require(1<=len(plan)<=4 and len({r['id'] for r in plan})==len(plan),'Empty or duplicate plan')
     base=a.dest.expanduser().absolute()
     require('..' not in base.parts,'Use a destination without ..')
-    print('DOWNLOAD PLAN' if a.download else 'DRY RUN')
+    print('DOWNLOAD PLAN' if a.download else 'DRY RUN. Nothing will be downloaded.')
     for r in plan:
         k,v=r['id'],r['version']
         release(k,v)
@@ -276,7 +276,8 @@ def run(plan,args=None):
         if table(r):
             print('   Includes public participants.tsv. May contain pseudonymized clinical data. Check provider terms.')
         if r['mode']=='recordings':
-            print('   Size not calculated here. The catalog lists the full release size. Check free space first.')
+            size=r.get('estimate')
+            print(f'   About {size/1e9:.1f} GB (catalog estimate). Check free space first.' if type(size)==int and size>=1e9 else f'   About {size/1e6:.0f} MB (catalog estimate). Check free space first.' if type(size)==int and size>0 else '   Size unknown. Check free space first.')
         if r['mode']=='recordings' and k.startswith('ds'):
             print('   Annex files: snapshot version and byte count only. Resume checks local SHA-256 receipts, not provider digests.')
     print('Use a private local directory. Existing files will never be overwritten.')
