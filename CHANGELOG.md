@@ -1,3 +1,16 @@
+# 8.4
+
+- Download script replaces Download. The dialog states that the default command is a dry run, that metadata is the default package, and how large the recordings package is.
+- Added release sizes for all 74 datasets with a download script. Team credits added for 25 releases, each with its source in the owner_source column.
+- Fixed NEMAR recording downloads. The script follows one signed redirect to NEMAR storage, only when the address names the expected dataset, size and SHA-256. Other redirects are still refused.
+- Checked listed clinical fields against 73 participant tables and corrected the differences. Seizure onset zone labels added for ds004100 and ds003876.
+- Comparison reports documented participant overlap, including an indirect link through a third release. It makes no statement about compatibility or independence. A link opens the comparison directly.
+- Search handles typos, full disease names, medication state, coma and seizure onset terms. Empty results explain which term failed.
+- Population shortcuts, filters for comparison group, medication state and download route, and sorting by download size.
+- Cards stay short. Medication state, related listings and owner requests are in Details.
+- About keeps the short introduction, with expandable notes on scope, abbreviations, license and citation. Added CITATION.cff and an issue form.
+- Catalog data under CC0 1.0 and code under MIT-0. Original datasets keep their own licenses.
+
 # Download button and neurology scope
 
 - Open a single supported release’s download plan directly from its Download button.

@@ -1,3 +1,103 @@
+# QA · version 8.4
+
+Reviewed 2027-01-01. 136 listed releases, 116 public and 20 controlled. 74 have a download script.
+
+## Interface tests
+
+| Engine | Widths | Result |
+|---|---|---|
+| Chromium (Playwright, smoke.py) | 1280, 390, 320 px | Pass |
+| Firefox 162 (Selenium, cross_browser.py) | 1280 px and a 390 px frame | Pass |
+| WebKitGTK 2.52 (Selenium, cross_browser.py) | 1280 px and a 390 px frame | Pass |
+
+Covered in all three engines are search, typo suggestions, filters, shortcuts, selection, comparison, share links, single and batch script dialogs, and horizontal overflow. Firefox and WebKit also covered opening and closing a dialog by keyboard, focus return, Details, filter menus and tab order. No page errors, console errors or warnings were recorded in any engine. A missing site icon, which caused a console error on the live site, was added.
+
+WebKitGTK shares Safari's engine but is not Safari. **Not tested** are Safari on macOS or iOS, a physical phone, a screen reader, and live clipboard copying.
+
+## Download scripts
+
+- For all 74 releases, the file inventory embedded in the script was rebuilt from the official OpenNeuro or NEMAR GitHub repository at the pinned version, and its fingerprint matched. All 217 metadata and participant table checksums matched.
+- Dry runs were executed for one OpenNeuro and two NEMAR scripts.
+- A real OpenNeuro download of ds002778 saved dataset_description.json and participants.json and verified both checksums, through the script's official GitHub fallback. participants.tsv stopped because the test environment blocks openneuro.org.
+- NEMAR recordings redirect to signed storage, which the script first refused with HTTP 302. It now follows one redirect, over HTTPS, to the exact NEMAR storage host, when the path holds the same dataset ID, byte count and SHA-256 as the manifest. Any other redirect, and any second one, is refused. The signed address is not printed.
+- test_eeg_plan.py runs the real request, redirect, checksum and saving code against a simulated network. It covers a successful recording, 18 altered addresses, a second redirect, an expired signature, changed bytes and wrong lengths. The success case fails on the previous script with the same HTTP 302.
+- The redirect rule accepted the storage names of all 10,300 large recording, derivative and stimulus files across 40 NEMAR releases, built from the official repositories.
+
+Reported by Daniel Vered, tested independently outside this environment:
+
+- A recording from OpenNeuro ds003195, and metadata from OpenNeuro and NEMAR, downloaded with the script.
+- The signed NEMAR address for nm001001 sub-01 returned 676,000 bytes whose SHA-256 matched the manifest. This was before the fix, by following the address directly.
+
+**Not yet verified** is a live NEMAR recording download with the corrected script. The test environment blocks NEMAR's servers.
+
+## Sizes
+
+Full release sizes are decimal units and include derivatives and source files. They were summed from file sizes recorded in the official repositories at the pinned version. The recordings package is listed separately because it is often smaller.
+
+- OpenNeuro's own figure was compared for 12 releases. Nine agree within 0.02 percent. ds004504 and ds003876 agree once derivatives are excluded, which OpenNeuro's figure leaves out. ds004080 agrees within 0.05 percent after the same adjustment.
+- NEMAR's own figure was compared for eight releases at the same version. All agree within 0.01 percent.
+- nm000276 is pinned to v1.0.0 (3.3 TB). The latest NEMAR version is larger (5.2 TB).
+- Sizes of the other releases were not compared with a provider total.
+
+## Clinical fields
+
+Common fields such as age, sex, diagnosis, MoCA, MMSE, UPDRS and surgical outcome were compared with the participant tables of 73 releases. Presence of values was checked, not their accuracy. ds005486 has no participant table.
+
+- Added missing fields for ds004574, nm000149, nm000169, nm000349, nm000399, nm000443 and nm000456.
+- Seizure onset zone labels were found in the channel tables of ds004100 (57 of 57 participants) and ds003876 (39 of 39). ds003029 mentions them, but they are not in its channel tables, so the link stays unconfirmed.
+- Electrode locations and surgery type were moved to unconfirmed for ds003029 and ds003876, and resection for ds003029.
+- nm000144 and nm000158 repeat one age for every participant, so age is not listed as an individual field.
+- ds003800 has age, sex and MMSE columns, but identifiers do not match the recordings, so the link stays unconfirmed.
+- Medication state is recorded for 11 releases, from the dataset documentation or paper. It is not stated for the Iowa and NeuroEPO releases and was left blank.
+- Iowa overlap was recounted from participant numbers, without their final task digit. All four releases share 134 (91 PD, 43 controls). All participants in ds004574 (146), ds004579 (139) and ds004580 (147) are also in ds004584 (149). Age and sex agree for all but one. All 94 ds007020 IDs match labels in ds004584. That overlap stays marked as possible, because no source confirms it.
+
+Fields of releases without an open participant table were not rechecked.
+
+## Team credits
+
+HEEDB was rechecked. The dataset citation for version 4.1 is led by Zafar. The descriptor paper is led by Sun and Jing. Both are now shown.
+
+Two releases, ds005420 and ds007801, name authors but no institution. They are marked as unconfirmed.
+
+| Release | Credit | Source |
+|---|---|---|
+| HEEDB 4.1 | Zafar et al. (dataset), Sun, Jing et al. (paper), four Boston hospitals | BDSP citation for version 4.1 and the descriptor paper, doi:10.1111/epi.18487 |
+| nm001001 | Kural et al., Aarhus University Hospital | Author affiliation in PubMed, doi:10.1212/WNL.0000000000009439 |
+| nm000456 | Shi et al., University of Pennsylvania | Dataset author list and README |
+| nm000413 | Wang, Lanzhou University | NEMAR dataset record. The README does not name the hospital. |
+| ds003498 | Fedele et al., University Hospital Zurich | Author affiliation in PubMed, doi:10.1038/s41598-017-13064-1 |
+| ds007445 | Panchavati et al., University of California, Los Angeles | Author affiliation in PubMed, doi:10.1212/WNL.0000000000218737 |
+| nm000183 | Nejedly et al., Mayo Clinic, Rochester | Author affiliation in PubMed, doi:10.1038/s41597-020-0532-5 |
+| nm000444 | Stacey and Gliske, University of Michigan | Dataset README |
+| nm000463 | Lin and Stacey, University of Michigan | Author affiliation in PubMed, doi:10.1093/braincomms/fcae032 |
+| nm000376 | Moraresku et al., Institute of Physiology, Czech Academy of Sciences | Author affiliation in PubMed, doi:10.1007/s12264-025-01371-x. Patients were recorded at Motol Epilepsy Center, Prague. |
+| ds007801 | Topuz, Institution unconfirmed | Dataset author list only. No affiliation found in the OpenNeuro or NEMAR record. |
+| nm001279 | Cassidy, University of North Carolina at Chapel Hill | Dataset record and ethics statement in the README |
+| ds007176 | Henao Isaza et al., Universidad de Antioquia | Funding and ethics statements in the dataset description |
+| ds005420 | Sánchez Gama et al., Institution unconfirmed | Dataset author list only. No affiliation found in the OpenNeuro record. |
+| nm001511 | He and Tan, University of Oxford | Dataset citation and author affiliation in PubMed, doi:10.1523/JNEUROSCI.0770-21.2021 |
+| nm001476 | He et al., University of Oxford | Dataset citation and author affiliation in PubMed, doi:10.7554/eLife.60979 |
+| nm001513 | Rodriguez et al., University of Oxford | Dataset citation in the README |
+| nm001527 | Thenaisie et al., Lausanne University Hospital and University of Lausanne | Author affiliation in PubMed, doi:10.1126/scitranslmed.abo1800 |
+| nm001462 | Noor et al., Duke University | Author affiliation in PubMed, doi:10.1016/j.clinph.2026.2111854 |
+| nm000433 | Dold et al., Radboud University, Nijmegen | Author affiliation in PubMed, doi:10.1088/1741-2552/adbb20. The patient was recorded at the Medical Center - University of Freiburg. |
+| nm000441 | Fischer et al., University of Oxford | Author affiliation in PubMed, doi:10.1523/JNEUROSCI.3596-17.2018 |
+| nm000424 | Szabo et al., HUN-REN Institute of Experimental Medicine, Budapest | Author affiliation in PubMed, doi:10.1038/s41467-026-71502-z. Patients were recruited at Semmelweis University. |
+| nm000432 | Zavala et al., National Institute of Neurological Disorders and Stroke, Bethesda | Author affiliation in PubMed, doi:10.7554/eLife.31007 |
+| nm000443 | Wiest et al., University of Oxford | Author affiliation in PubMed, doi:10.1002/mds.29302. Patients were recorded at St George's University Hospitals, London. |
+| nm000399 | Wang et al., University of Pittsburgh | Author affiliation in PubMed, doi:10.1523/JNEUROSCI.1332-21.2022 |
+| nm000401 | Pearson et al., Duke University | Author affiliation in PubMed, doi:10.3389/fnins.2017.00646 |
+
+## Open items
+
+- 59 listed releases link a paper that has not been checked in full. Details says so. Another 11 have a pending paper check and no linked paper.
+- In the last automated link check, 12 provider pages refused the request and 40 returned only a portal page.
+- Two panels of simulated users (AI agents, not people) tried previews, five and then three. The last panel reported no release blocker. Its main finding, that ALS matched inside the word also, was fixed. No human usability test has been done.
+
+---
+
+The report below describes version 7.2 and is kept as a record.
+
 # EEG Data Finder 7.2 · QA and evidence
 
 Version 7.2 includes the white checkbox treatment and streamlined filters. This report records pre-release verification. Open index.html for a local copy. The two independent missing-data handoffs are integrated below.

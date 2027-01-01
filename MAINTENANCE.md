@@ -26,6 +26,8 @@ This guide is for maintaining EEG Data Finder. The catalog is a static website; 
 
 Maintain one annotations.csv row per listed ID. Keep multi-value labels separated with ` | `. Supply age_basis and design_basis for each classification. Use ranges or named age groups, never means. Clinical fields require field-level evidence. Keep study-only mentions in field_mentions. Document column definitions, scope, exact peer or mirror relationships, units and processing. Use Not assessed when evidence is insufficient. Recheck clinical classifications against the release version on every update.
 
+medication_state describes how the recordings were made, not which scores were collected. owner_request records a condition the data owner asks for. size_note is the full pinned release, including derivatives and source files, summed from file sizes in the official OpenNeuro and NEMAR GitHub repositories. routes.json also holds the bytes of each download package. owner_source records where a team credit comes from. Write Institution unconfirmed when no source states it.
+
 Maintain papers.json by original URL. Preserve title, year, authors, journal or preprint source, DOI and reliable issue details and metadata provenance. Match title and DOI before adding a link. Keep paper role and evidence of reuse in datasets.csv.
 
 ## 3. Build and test
@@ -44,9 +46,10 @@ With Python, Playwright and Chromium installed:
 python -m pip install playwright
 python -m playwright install chromium
 python smoke.py
+python -m unittest test_eeg_plan
 ```
 
-For v8.3 use smoke.py. The older test.py and compare_test.py cover the previous interface. If using a different installed Chromium binary, set the `BROWSER` environment variable. The test suite includes snapshot-specific counts; update those expectations deliberately with each new registry version, rather than weakening them. Tests generate screenshots in the working directory.
+For v8.4 use smoke.py for Chromium and cross_browser.py for Firefox and WebKit. The older test.py and compare_test.py cover the previous interface. If using a different installed Chromium binary, set the `BROWSER` environment variable. The test suite includes snapshot-specific counts; update those expectations deliberately with each new registry version, rather than weakening them. Tests generate screenshots in the working directory.
 
 Before committing, also test at desktop and phone widths:
 - Search by PD, dementia/MCI, EEG, iEEG, DBS-LFP, clinical scores and dataset ID.

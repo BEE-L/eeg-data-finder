@@ -3,6 +3,7 @@
 No network or writes on preview. Files are data only. Never execute downloaded content.
 OpenNeuro: official tagged GitHub tree and OpenNeuro snapshot file routes.
 NEMAR: versioned manifest and HTTPS URLs (docs.nemar.org/cli/guides/downloading/).
+NEMAR recordings redirect once to signed storage. The address must name the expected file.
 """
 import shutil
 import time
@@ -51,25 +52,41 @@ def redirect(url,key,path):
             and parse_qs(u.query).get('versionId')!=['null'], 'Unexpected snapshot redirect')
     return url
 
-def direct(key,v,path=None,method='GET'):
+NEMAR_STORE='nemar.s3.us-east-2.amazonaws.com'
+
+def nemar_redirect(url,key,path,spec):
+    # Accept only the object that the verified manifest describes: this dataset, size and SHA-256.
+    # Messages never include the address, because its query is a temporary signature.
+    require(spec is not None and spec[1]=='sha256','Unexpected NEMAR redirect')
+    size,_,digest=spec
+    u=urlsplit(url or '')
+    name=re.fullmatch(r'/'+re.escape(key)+r'/objects/SHA256E-s([0-9]+)--([a-f0-9]{64})((?:\.[A-Za-z0-9]+)*)',u.path)
+    require(u.scheme=='https' and u.netloc==NEMAR_STORE and not u.fragment and name
+            and name[1]==str(size) and name[2]==digest and safe(path).endswith(name[3])
+            and {'x-amz-signature','signature'} & {q.lower() for q in parse_qs(u.query)}, 'Unexpected NEMAR redirect')
+    return url
+
+def direct(key,v,path=None,method='GET',spec=None):
     def request(url):
         return build_opener(NoRedirect()).open(Request(url,method=method,headers={'User-Agent':'EEG-Finder/1.0','Accept-Encoding':'identity'}),timeout=25)
     try:
         response=request(endpoint(key,v,path))
     except HTTPError as e:
-        if not (path and key.startswith('ds') and e.code in (301,302,303,307,308)):
+        if not path or e.code not in (301,302,303,307,308):
             raise
-        response=request(redirect(e.headers['Location'],key,path))
+        target=e.headers.get('Location')
+        # One validated hop. A second redirect raises an error.
+        response=request(redirect(target,key,path) if release(key,v) else nemar_redirect(target,key,path,spec))
     if response.status!=200 or response.headers.get_content_type()=='text/html':
         response.close()
         raise ValueError('Unexpected response')
     return response
 
-def fetch(key,v,path=None,method='GET'):
+def fetch(key,v,path=None,method='GET',spec=None):
     # Retry a transient connection once. Never follow arbitrary redirects.
     for attempt in range(2):
         try:
-            return direct(key,v,path,method)
+            return direct(key,v,path,method,spec)
         except (URLError,TimeoutError) as exc:
             if isinstance(exc,HTTPError) and exc.code not in (408,500,502,503,504):
                 raise
@@ -224,7 +241,7 @@ def save(key,v,root,path,spec):
         return 'Verified existing against local receipt' if alg=='annex' else 'Verified existing'
     tmp=None
     try:
-        with fetch(key,v,path) as response:
+        with fetch(key,v,path,spec=spec) as response:
             length=response.headers.get('Content-Length')
             if alg=='annex':
                 require(length and int(length)>0 and response.url.startswith('https://s3.amazonaws.com/'),'No versioned file length')
@@ -264,7 +281,7 @@ def run(plan,args=None):
     require(1<=len(plan)<=4 and len({r['id'] for r in plan})==len(plan),'Empty or duplicate plan')
     base=a.dest.expanduser().absolute()
     require('..' not in base.parts,'Use a destination without ..')
-    print('DOWNLOAD PLAN' if a.download else 'DRY RUN')
+    print('DOWNLOAD PLAN' if a.download else 'DRY RUN. Nothing will be downloaded.')
     for r in plan:
         k,v=r['id'],r['version']
         release(k,v)
@@ -276,7 +293,8 @@ def run(plan,args=None):
         if table(r):
             print('   Includes public participants.tsv. May contain pseudonymized clinical data. Check provider terms.')
         if r['mode']=='recordings':
-            print('   Total size unknown. Check free space before confirming.')
+            size=r.get('estimate')
+            print(f'   About {size/1e9:.1f} GB (catalog estimate). Check free space first.' if type(size)==int and size>=1e9 else f'   About {size/1e6:.0f} MB (catalog estimate). Check free space first.' if type(size)==int and size>0 else '   Size unknown. Check free space first.')
         if r['mode']=='recordings' and k.startswith('ds'):
             print('   Annex files: snapshot version and byte count only. Resume checks local SHA-256 receipts, not provider digests.')
     print('Use a private local directory. Existing files will never be overwritten.')

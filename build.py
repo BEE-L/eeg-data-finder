@@ -27,7 +27,7 @@ for r in rows:
             parsed=urlsplit(u)
             if key in ('paper','reuse'):assert u in papers or 'pending' in r['paper_check'].lower(),u
             assert parsed.scheme in ('http','https') and parsed.hostname and not parsed.username and not any(c.isspace() for c in u),u
-    r.update({k:v if k in ('signal_basis','clinical_status','sex_summary','age_range','age_basis','design_basis','channels','sampling_rate','data_format','field_source','field_basis','dictionary_url','overlap_status','related_releases','caution') else (v.split(' | ') if v else []) for k,v in tags[r['id']].items() if k!='id'})
+    r.update({k:v if k in ('signal_basis','clinical_status','sex_summary','age_range','age_basis','design_basis','channels','sampling_rate','data_format','field_source','field_basis','dictionary_url','overlap_status','related_releases','caution','medication_state','owner_request') else (v.split(' | ') if v else []) for k,v in tags[r['id']].items() if k!='id'})
     for key,basis in [('age_group','age_basis'),('study_design','design_basis')]:
         assert bool(r[key])==bool(r[basis]),r['id']
 html=P('page.html.in').read_text()
