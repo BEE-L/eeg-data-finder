@@ -770,3 +770,7 @@ article{padding-block:16px!important}
 #body .full p,#body .full{font-size:15px}
 @media(max-width:760px){.bar{gap:12px!important;flex-wrap:nowrap!important}.bar #count,.bar button,.bar #options summary{font-size:13.5px!important}.bar #count{white-space:nowrap}}
 @media(max-width:365px){.bar{gap:8px!important}.bar #count,.bar button,.bar #options summary{font-size:12px!important}}
+.aboutMore{margin-top:14px;border-top:1px solid var(--rule)}
+.aboutMore details{border-bottom:1px solid var(--rule)}
+.aboutMore summary{padding:11px 0;font-weight:600;color:#006b65;cursor:pointer}
+.aboutMore p{margin:0 0 12px;font-size:15px;line-height:1.5}
