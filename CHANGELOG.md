@@ -8,6 +8,7 @@
 - Search handles typos, full disease names, medication state, coma and seizure onset terms. Empty results explain which term failed.
 - Added population shortcuts, filters for comparison group, medication state and download route, and sorting by download size.
 - Added inclusion scope, abbreviations and citation to About, plus CITATION.cff and an issue form.
+- Released the catalog data under CC0 1.0 and the code under MIT-0, with a notice on warranty and user responsibility.
 - Larger touch targets, stronger focus outlines and clearer section headings.
 
 # Download button and neurology scope

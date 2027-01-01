@@ -45,6 +45,14 @@ For details about review coverage and unresolved source checks, see [QA & eviden
 
 This repository contains the source code for EEG Data Finder and the curated dataset registry that powers the website. The lightweight static interface is built with HTML, CSS and JavaScript. See [MAINTENANCE.md](MAINTENANCE.md) for how to contribute dataset records, rebuild the site, and run its tests.
 
+## License and responsibility
+
+The catalog data (`datasets.csv`, `annotations.csv`, `papers.json`, `routes.json`) are released under [CC0 1.0](LICENSE-DATA). The code is released under [MIT-0](LICENSE). You may use, change and share both without asking. Citation is appreciated but not required.
+
+These licenses do not cover the listed datasets or papers, which keep their own terms.
+
+The catalog is provided as is, without warranty. It may contain errors or be out of date. To the extent the law allows, the author is not liable for its use. Users are responsible for checking every detail, license and access condition with the original source.
+
 ## Help improve the catalog
 
 Use the dataset form under **Issues**, or email. To cite the catalog, see [CITATION.cff](CITATION.cff).
