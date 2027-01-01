@@ -19,7 +19,16 @@ WebKitGTK shares Safari's engine but is not Safari. **Not tested** are Safari on
 - For all 74 releases, the file inventory embedded in the script was rebuilt from the official OpenNeuro or NEMAR GitHub repository at the pinned version, and its fingerprint matched. All 217 metadata and participant table checksums matched.
 - Dry runs were executed for one OpenNeuro and two NEMAR scripts.
 - A real OpenNeuro download of ds002778 saved dataset_description.json and participants.json and verified both checksums, through the script's official GitHub fallback. participants.tsv stopped because the test environment blocks openneuro.org.
-- **Not verified** are a complete NEMAR download, any signal file download, and the primary OpenNeuro file route from the script. The test environment blocks those servers. The NEMAR manifest and metadata addresses did respond when opened separately.
+- NEMAR recordings redirect to signed storage, which the script first refused with HTTP 302. It now follows one redirect, over HTTPS, to the exact NEMAR storage host, when the path holds the same dataset ID, byte count and SHA-256 as the manifest. Any other redirect, and any second one, is refused. The signed address is not printed.
+- test_eeg_plan.py runs the real request, redirect, checksum and saving code against a simulated network. It covers a successful recording, 18 altered addresses, a second redirect, an expired signature, changed bytes and wrong lengths. The success case fails on the previous script with the same HTTP 302.
+- The redirect rule accepted the storage names of all 10,300 large recording, derivative and stimulus files across 40 NEMAR releases, built from the official repositories.
+
+Reported by Daniel Vered, tested independently outside this environment:
+
+- A recording from OpenNeuro ds003195, and metadata from OpenNeuro and NEMAR, downloaded with the script.
+- The signed NEMAR address for nm001001 sub-01 returned 676,000 bytes whose SHA-256 matched the manifest. This was before the fix, by following the address directly.
+
+**Not yet verified** is a live NEMAR recording download with the corrected script. The test environment blocks NEMAR's servers.
 
 ## Sizes
 

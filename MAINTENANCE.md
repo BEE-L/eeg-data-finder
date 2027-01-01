@@ -46,6 +46,7 @@ With Python, Playwright and Chromium installed:
 python -m pip install playwright
 python -m playwright install chromium
 python smoke.py
+python -m unittest test_eeg_plan
 ```
 
 For v8.4 use smoke.py for Chromium and cross_browser.py for Firefox and WebKit. The older test.py and compare_test.py cover the previous interface. If using a different installed Chromium binary, set the `BROWSER` environment variable. The test suite includes snapshot-specific counts; update those expectations deliberately with each new registry version, rather than weakening them. Tests generate screenshots in the working directory.
