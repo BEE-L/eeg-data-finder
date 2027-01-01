@@ -137,6 +137,10 @@ function classify(o,filters,words,picksForLink){
   if(match(o,word))continue
   if(['eo','ec','rest'].includes(word)&&o.r.id==='CAUEEG'){missing.add('spontaneous rest');continue}
   if(['eo','ec','rest'].includes(word)&&o.r.id==='nm001476'){missing.add('standalone rest');continue}
+  if(['ied','ieds','spike','spikes','epileptiform'].includes(word)&&o.r.field_mentions.includes('IED expert ratings')){missing.add('IED ratings held outside the release');continue}
+  if(['ischemic','ischaemic'].includes(word)&&match(o,'stroke')){missing.add('stroke type');continue}
+  if(word==='soz'&&(o.r.field_mentions.includes('Seizure onset zone')||/soz|onset zone/.test(o.terms))){missing.add('Seizure onset zone');continue}
+  if(['ad','alzheimer','alzheimers'].includes(word)&&o.r.id==='ds007427'){missing.add('at-risk carriers, not diagnosed AD');continue}
   if(Object.hasOwn(formWords,word)&&relax('form',formWords[word]))continue
   if(Object.hasOwn(fieldWords,word)&&relax('fields',fieldWords[word]))continue
   return null
@@ -170,10 +174,23 @@ function match(o,word){
  if(word==='sex'||word==='gender')return r.fields.includes('Sex / gender')
  if(Object.hasOwn(fieldWords,word))return r.fields.includes(fieldWords[word])
  switch(word){
+ case 'medon':case 'medoff':return r.medication.includes(word.slice(3).toUpperCase())
+ case 'medmixed':return r.medication.includes('Mixed')
+ case 'soz':return r.fields.includes('Seizure onset zone')||r.annotations.includes('Seizure onset zone')
+ case 'surgoutcome':case 'engel':return r.fields.some(x=>/^(Surgical outcome|Engel outcome|ILAE outcome|Outcome)$/.test(x))&&/epilep|surg/i.test(terms)
+ case 'cardiacarrest':return /cardiac arrest/.test(terms)
+ case 'coma':return /\bcoma\b|cardiac arrest|\buws\b|\bmcs\b/.test(norm(r.name+' '+r.groups))
+ case 'doc':case 'uws':case 'vegetative':return /\bdoc\b|\buws\b|\bmcs\b|consciousness/.test(norm(r.name+' '+r.groups))
+ case 'ischemic':case 'ischaemic':return /ischa?emic/.test(terms)
+ case 'stroke':return r.diagnosis.includes('Stroke')||/stroke/.test(norm(r.name+' '+r.groups))
+ case 'casecontrol':return r.group_type.includes('Patients + controls')
+ case 'small':case 'smallest':return true
+ case 'free':return r.access==='public'
+ case 'epileptiform':return r.annotations.includes('Spikes / IEDs')
  case 'vad':return r.diagnosis.includes('Vascular dementia (VaD)')
  case 'pdd':return r.diagnosis.includes('Parkinson disease dementia (PDD)')
  case 'healthy':case 'hc':return o.ref||o.hc
- case 'controls':case 'control':return o.ref||o.hc||r.comparator.includes('No neurological disease')
+ case 'controls':case 'control':return o.ref||o.hc||r.group_type.length>0
  case 'dbs':case 'lfp':return s.includes('DBS-LFP')
  case 'ieeg':return s.includes('iEEG')
  case 'eo':return s.includes('EO rest')
@@ -252,13 +269,13 @@ const sourceDifferences={
 function detail(r,setting){
  const line=(k,v)=>v?'<p><b>'+k+'</b>'+esc(v)+'</p>':''
  const reuse=r.reuse.split(' | ').filter(u=>u&&u!==r.paper)
- const refs=(r.paper?'<b>'+articleRole(r)+'</b><ul>'+citation(r.paper)+'</ul>':'')+
+ const refs=(r.paper?'<b>'+articleRole(r)+'</b><ul>'+citation(r.paper)+'</ul>'+(r.paper_check==='verification pending'?'<p class=hint>Catalog details not yet checked against the full paper.</p>':''):'')+
  (reuse.length?'<b>Selected studies using the data</b><ul>'+reuse.map(citation).join('')+'</ul>':'')
  const route=r.source&&['CAUEEG','EPILEPSIAE'].includes(r.id)?link(r.source,'Access application'):''
  const tech=[['Channels',r.channels],['Sampling rate',r.sampling_rate],['Data format',r.data_format],['Standard',r.standard],['Size',r.size_note]]
  const clinicalFields=r.fields.length?r.fields.join(', ')+' · '+r.clinical_status:''
  return '<details class=record><summary>Details</summary><div class=full>'+
- line('Research team',credit(r))+line('Cohort',r.groups.length>85||['CAUEEG','HEEDB 4.1','syn51549340','TDBRAIN syn25671079','BDSP Neurotech 1.0'].includes(r.id)?r.groups:'')+line('Demographics',briefDemo(r))+
+ line('Research team',credit(r))+line('Medication state',r.medication_state)+line('Before you use it',r.owner_request)+line('On the provider page',lookFor(r))+line('Cohort',r.groups.length>85||['CAUEEG','HEEDB 4.1','syn51549340','TDBRAIN syn25671079','BDSP Neurotech 1.0'].includes(r.id)?r.groups:'')+line('Demographics',briefDemo(r))+
  line('Recordings',[r.recordings&&num(r.recordings)+' '+r.unit,setting==='Unclear'?'':setting,protocol(r)].filter(Boolean).join(' · '))+
  line('Release',[r.id,r.release_version&&!r.id.includes(r.release_version)?'v'+r.release_version:'',r.checked?'Evidence date '+r.checked:''].filter(Boolean).join(' · '))+
  line('Source differences',sourceDifferences[r.id])+line('Comparator',r.comparator.join(', '))+line('Age group',r.age_group.length?r.age_group.join(', ')+(/^Demographics/i.test(r.age_basis)?'':' · '+r.age_basis):'')+
@@ -353,32 +370,125 @@ function briefDemo(r){
  if(/^(age, sex|age and sex|sex, age)$/i.test(d))return 'Age and sex recorded'
  return d==='sex'?'Sex recorded':d
 }
+const bytes=r=>{const m=(r.size_note||'').match(/([\d.]+) (MB|GB|TB)/);return m?m[1]*{MB:1,GB:1e3,TB:1e6}[m[2]]:Infinity}
+function lookFor(r){
+ if(/^TU[A-Z]{2} /.test(r.id))return 'Look for '+r.id.split(' ')[0]+(r.release_version?' v'+r.release_version:'')
+ if(r.id.startsWith('PRED '))return 'Look for '+r.id.slice(5)
+ return ''
+}
+// Listed releases named in the overlap note, split by how certain the note is.
+function relatives(r){
+ const out={confirmed:[],possible:[]}
+ for(const sentence of r.related_releases.replace(/v?\b(\d)\.(\d)/g,'$1_$2').split(/\. ?/)){
+  const only=sentence.match(/^Also check (d\d+) against/)
+  if(only&&r.id!=='PRED '+only[1])continue
+  const unsure=r.overlap_status!=='Confirmed overlap'||/possible|may|check|unknown/i.test(sentence)
+  for(const x of rows){
+   if(x===r)continue
+   const key=/^(TU[A-Z]{2}|PRED d\d+) ?/.test(x.id)?x.id.replace(/^(TU[A-Z]{2}) .*/,'$1').replace('PRED ',''):/morgoth/.test(x.id)?'morgoth1':/^Cyclops/.test(x.id)?'Cyclops':/^HEEDB/.test(x.id)?'HEEDB':x.id==='I-CARE 2.0'?'I-CARE 2_0':/i-care/.test(x.id)?'I-CARE 2_1':(x.id.match(/(ds|nm)\d{6}/)||[x.id])[0]
+   if(new RegExp('(^|[^A-Za-z0-9])'+key+'($|[^A-Za-z0-9])').test(sentence)&&!out.confirmed.includes(x)&&!out.possible.includes(x))out[unsure?'possible':'confirmed'].push(x)
+  }
+ }
+ return out
+}
+// Follow documented links through a third release, such as A with B and B with C.
+function chain(a,b){
+ const near=x=>{const y=relatives(x);return [...y.confirmed,...y.possible]}
+ const linked=(x,y)=>near(x).includes(y)||near(y).includes(x)
+ return rows.find(x=>x!==a&&x!==b&&linked(a,x)&&linked(x,b))
+}
+const shortId=x=>/^TU[A-Z]{2} /.test(x.id)?x.id.slice(0,4):/morgoth/.test(x.id)?'MORGOTH':/^HEEDB|^Cyclops/.test(x.id)?x.id.split(' ')[0]:(x.id.match(/(ds|nm)\d{6}/)||[x.id])[0]
+function overlapCard(r){
+ const {confirmed,possible}=relatives(r)
+ const go=list=>list.map(x=>'<button type=button class=jump data-go="'+esc(x.id)+'" title="'+esc(x.name)+'">'+esc(shortId(x))+'</button>').join(' ')
+ const bits=[]
+ if(r.overlap_status==='Confirmed overlap')bits.push(confirmed.length?'Overlaps with '+go(confirmed):'Overlap confirmed with a release outside this catalog')
+ if(possible.length)bits.push('May overlap with '+go(possible))
+ return bits.join(' · ')||esc(r.overlap_status)
+}
+// Typo suggestions use single words already present in the catalog.
+const vocabulary=[...new Set([...index.flatMap(o=>o.terms.split(/[^a-z]+/)),'parkinson','alzheimer','epilepsy','dementia','seizure','resting'])].filter(w=>w.length>4)
+function distance(a,b){
+ const d=[...Array(a.length+1)].map((_,i)=>[i])
+ for(let j=0;j<=b.length;j++)d[0][j]=j
+ for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){
+  d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]!==b[j-1]))
+  if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)
+ }
+ return d[a.length][b.length]
+}
+function noMatch(q,words){
+ const id=q.match(/^(ds|on|nm)\d{6}$/)
+ if(id)return '<p><b>'+esc(q)+' is not in this catalog.</b> It may still exist. '+link((id[1]==='ds'?'https://openneuro.org/datasets/':'https://nemar.org/dataset/')+q,'Check '+(id[1]==='ds'?'OpenNeuro':'NEMAR'))+'</p>'
+ const absent=words.filter(w=>w&&!index.some(o=>match(o,w))&&!Object.hasOwn(formWords,w)&&!Object.hasOwn(fieldWords,w))
+ for(const [test,name] of [[/\blewy|\bdlb\b/,'dementia with Lewy bodies'],[/\bpsp\b|supranuclear/,'progressive supranuclear palsy'],[/\bcbd\b|\bcbs\b|corticobasal/,'corticobasal syndrome'],[/\brbd\b/,'REM sleep behavior disorder']])
+  if(test.test(q)&&absent.length)return '<p><b>No listed release documents '+name+'.</b> That reflects this catalog, not every dataset that exists.</p>'
+ const fixes=absent.map(w=>[w,w.length<5||/\d/.test(w)?'':vocabulary.map(v=>[distance(w,v),v]).filter(x=>x[0]<=(w.length>7?2:1)).sort((a,b)=>a[0]-b[0])[0]?.[1]]).filter(x=>x[1])
+ if(fixes.length){
+  let better=q
+  for(const [a,b] of fixes)better=better.replace(a,b)
+  return '<p><b>No matches.</b> Did you mean <button type=button class=jump data-go="'+esc(better)+'">'+esc(better)+'</button>?</p>'
+ }
+ return '<p><b>'+(absent.length?'Nothing in the catalog matches “'+esc(absent.join(' '))+'”.':'No release matches all of these together.')+'</b>'+(words.length>1&&!absent.length?' On their own: '+words.filter(Boolean).map(w=>({soz:'seizure onset zone',surgoutcome:'surgical outcome',medoff:'off medication',medon:'on medication',cardiacarrest:'cardiac arrest'}[w]||w)+' '+index.filter(o=>match(o,w)).length).join(', ')+'.':'')+'</p>'
+}
+// State what the catalog can and cannot say about combining the selected releases.
+function poolCheck(data){
+ if(data.length<2)return ''
+ const rs=data.map(o=>o.r),out=[]
+ const pairs=[]
+ let sure=false
+ rs.forEach((a,i)=>rs.slice(i+1).forEach(b=>{
+  const x=relatives(a),y=relatives(b)
+  const c=x.confirmed.includes(b)||y.confirmed.includes(a)
+  const corpus=/^TU[A-Z]{2} /.test(a.id)&&/^TU[A-Z]{2} /.test(b.id)
+  if(c||corpus||x.possible.includes(b)||y.possible.includes(a)){pairs.push(shortId(a)+' + '+shortId(b)+(c?' (confirmed)':' (possible)'));sure||=c}
+  else{const via=chain(a,b);if(via)pairs.push(shortId(a)+' + '+shortId(b)+' (possible, both linked to '+shortId(via)+')')}
+ }))
+ const unassessed=rs.filter(r=>!['Confirmed overlap','Possible overlap'].includes(r.overlap_status)).map(shortId)
+ out.push([pairs.length?'bad':'ask','Shared participants',pairs.length?pairs.join(', '):'None documented between these releases.'+(unassessed.length?' Not assessed for '+unassessed.join(', ')+'.':'')])
+ const first=x=>(String(x||'').match(/\d[\d,.]*/)||[''])[0]
+ const plain=r=>r.state.filter(s=>s!=='Rest'||!r.state.some(y=>y.endsWith(' rest'))).map(x=>({'EO rest':'eyes-open rest','EC rest':'eyes-closed rest'}[x]||x))
+ const same=(label,get)=>{
+  const v=rs.map(get),blank=rs.filter((r,i)=>!v[i]).map(shortId)
+  out.push(blank.length?['ask',label,'Not recorded for '+blank.join(', ')]:new Set(v).size===1?['ok',label,'Same: '+v[0]]:['bad',label,'Descriptions differ. See the table.'])
+ }
+ const conditions=rs.map(plain),common=conditions[0].filter(x=>conditions.every(c=>c.includes(x)))
+ const extra=rs.map((r,i)=>[shortId(r),conditions[i].filter(x=>!common.includes(x))]).filter(x=>x[1].length)
+ out.push([!conditions.every(c=>c.length)?'ask':common.length?'ok':'bad','Recording condition',(common.length?'Shared: '+common.join(', ')+'.':conditions.every(c=>c.length)?'No condition in common.':'Not recorded for every release.')+(extra.length?' Also '+extra.map(([a,b])=>a+' '+b.join(', ')).join(' and ')+'.':'')])
+ same('Channels',r=>first(r.channels))
+ same('Sampling rate',r=>/hz/i.test(r.sampling_rate)&&first(r.sampling_rate)?first(r.sampling_rate)+' Hz':'')
+ if(rs.some(r=>r.diagnosis.includes('Parkinson disease')))same('Medication state',r=>r.medication_state)
+ out.push(['ask','EEG reference','Not recorded in this catalog. Check the file headers.'])
+ const mark={ok:'Same',bad:'Check',ask:'Unknown'}
+ return '<details class=pool><summary>Can I pool these? '+(pairs.length?'<span class="tag bad">'+(sure?'Shared participants':'Possible shared participants')+'</span>':'<span class="tag ask">No overlap documented'+(unassessed.length?', not fully assessed':'')+'</span>')+' <span class=more>See '+out.length+' checks</span></summary><ul>'+out.map(([k,a,b])=>'<li><span class="tag '+k+'">'+mark[k]+'</span><b>'+a+'</b> '+esc(b)+'</li>').join('')+'</ul></details>'
+}
 function item({r,setting}){
  const count=r.people?num(r.people)+' '+r.person_unit:r.recordings?num(r.recordings)+' '+r.unit:'Sample size not reported'
  const access=r.access==='public'?'Public':'Permission required'
  const shared=['Confirmed overlap','Possible overlap'].includes(r.overlap_status)
- const warning=shared?r.overlap_status:''
+ const warning=shared?overlapCard(r):'<span class=quiet>Overlap not assessed</span>'
  const population={
-  'CAUEEG':'Dementia, MCI, parkinsonism and clinical comparators',
-  'syn51549340':'AD, bvFTD, Parkinson disease, MS and controls',
+  'CAUEEG':'Exam labels: MCI 417, AD 230, VaD 79, FTD 14, PD 63, normal 459',
+  'syn51549340':'Files: AD 35, bvFTD 19, PD 29, MS 33, controls 46',
   'TDBRAIN syn25671079':'Mixed indications and controls · EEG linkage uncertain',
   'BDSP Neurotech 1.0':'Clinical referrals',
+  '10.5061/dryad.8gtht76pw':'Paper reports 230 · AD 40, MCI 25, referred controls 95, others 70',
   'HEEDB 4.1':'Mixed clinical referrals',
  }[r.id] || (r.groups.length<=85?r.groups:r.diagnosis.length?r.diagnosis.join(', '):r.area)
  let state=r.state.filter(x=>!(x==='Rest'&&r.state.some(y=>y.endsWith(' rest'))))
  const condition=state.map(x=>({'EO rest':'eyes open','EC rest':'eyes closed'}[x]||x)).join(', ')
  const recording=[r.mode.replace(/^scalp/,'Scalp'), r.id==='CAUEEG'?'Routine with photic stimulation':r.id==='nm001476'?'Neurofeedback task':r.id==='BDSP Neurotech 1.0'?'Routine and ambulatory':condition?(state.some(x=>x.endsWith(' rest'))?'Rest, ':'')+condition:setting==='Unclear'?'':setting].filter(Boolean).join(' · ')
  const pick='<label class=choice><input type=checkbox class=pick '+(selected.has(r.id)?'checked ':'')+'aria-label="Select '+esc(r.name)+'"> Select</label>'
- const caution=[warning,sourceDifferences[r.id]?'Sources differ':'',r.id==='CAUEEG'?'Labels count exams':''].filter(Boolean).join(' · ')
+ const caution=[sourceDifferences[r.id]?'Sources differ':'',r.id==='CAUEEG'?'Labels count exams':'',r.owner_request].filter(Boolean).join(' · ')
  const title=r.name.replace(' (HEEDB, 2025 snapshot)',' (HEEDB)')
  const sample=count+(r.id==='HEEDB 4.1'?' in 2025':'')
- return '<article data-id="'+esc(r.id)+'"><div class=essentials><h3>'+esc(title)+'</h3><p class=population>'+esc([sample,population].filter(Boolean).join(' · '))+'</p><p class=recording>'+esc(recording)+' · '+access+'</p></div>'+
+ return '<article data-id="'+esc(r.id)+'"><div class=essentials><h3>'+esc(title)+'</h3><p class=population>'+esc([sample,population].filter(Boolean).join(' · '))+'</p><p class=recording>'+esc(recording)+(r.medication_state?' · '+esc(r.medication_state):'')+'</p><p class=facts><span class="tag '+(r.access==='public'?'open':'locked')+'">'+access+'</span>'+(r.size_note?'<span>'+esc(r.size_note.replace(' full release',''))+'</span>':'<span class=quiet>Size not recorded</span>')+(lookFor(r)?'<span>'+esc(lookFor(r))+'</span>':'')+'</p></div>'+
  '<div class=visit>'+
- (r.access==='public'&&Object.hasOwn(routes,r.id)?'<button class="singlePlan" type="button" aria-haspopup="dialog" aria-label="Download · '+esc(r.name)+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download</button>':'')+
+ (r.access==='public'&&Object.hasOwn(routes,r.id)?'<button class="singlePlan" type="button" aria-haspopup="dialog" aria-label="Get download script · '+esc(r.name)+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Get script</button>':'')+
  link(r.data,'Open dataset').replace('<a ','<a aria-label="Open dataset · '+esc(r.name)+'" ')+
  '</div>'+
  '<div class=expand>'+detail(r,setting).replace('<summary>Details</summary>','<summary aria-label="Details for '+esc(title)+'">Details</summary>')+
- (caution?'<span class=footnote>'+esc(caution)+'</span>':'')+pick+'</div></article>'
+ (warning||caution?'<span class=footnote>'+[warning,esc(caution||'')].filter((x,i)=>i?caution:x).join(' · ')+'</span>':'')+pick+'</div></article>'
 }
 
 const menus=[]
@@ -451,7 +561,7 @@ function renderChips(){
   hint.textContent='Match all selected clinical fields'
   chips.append(hint)
  }
- checked.forEach(([m,box],i)=>{
+ checked.filter(([m,box])=>![...document.querySelectorAll('#quick button')].some(b=>(b.dataset.menu||'pop')===m.id&&b.dataset.pop===box.value)).forEach(([m,box],i)=>{
   const chip=document.createElement('button')
   chip.type='button'
   const label=box.value==='Unconfirmed'?m.dataset.label+' unknown':box.value
@@ -468,12 +578,13 @@ function renderChips(){
 
 let visible=[]
 function draw(){
- const q=norm($('q').value.trim()),words=q.replace(/\bseizure detection\b/g,'seizure').replace(/\bsleep staging\b/g,'staging').replace(/\bage prediction\b/g,'ageprediction').replace(/\btest +retest\b/g,'retest').replace(/\b(\d+) *(?:channels?|ch)\b/g,'$1ch').replace(/\b(\d+) +hz\b/g,'$1hz').replace(/\b(?:eeg )?signal files?(?: documented)?\b/g,'signal').replace(/\bvascular dementia\b/g,'vad').replace(/\bparkinsons? (?:disease )?dementia\b/g,'pdd').replace(/\b(y bocs|dass 42|fog q)\b/g,x=>x.replace(' ','-')).replace(/\b(crs|alsfrs) r\b/g,'$1-r').replace(/\bclinical (scores?|assessments?|scales?)\b/g,'$1').replace(/\b(seizure|artifact|ied|spike)s? (labels?|annotations?)\b/g,'$1').replace(/\b(?:resting|rest) state\b/g,'rest').replace(/eyes? open/g,'eo').replace(/eyes? closed/g,'ec').split(/\s+/)
+ const q=norm($('q').value.trim()),words=q.replace(/\b(?:patients?|cases?) (?:vs|versus|and|with|or) (?:healthy|controls?)(?: (?:controls?|people|subjects?|volunteers?))?\b/g,'casecontrol').replace(/\bfrontotemporal dementia\b/g,'ftd').replace(/\bmild cognitive impairment\b/g,'mci').replace(/\b(?:alzheimers? disease|alzheimers? dementia)\b/g,'ad').replace(/\bparkinsons? disease(?! dementia)\b/g,'pd').replace(/\bdeep brain stimulation\b/g,'dbs').replace(/\bhealthy (?:controls?|people|volunteers?|subjects?)\b/g,'healthy').replace(/\b(?:patients?|people|datasets?|data|with|and|versus|compared|to|for|the|of|in)\b/g,' ').trim().replace(/\bseizure detection\b/g,'seizure').replace(/\bsleep staging\b/g,'staging').replace(/\bage prediction\b/g,'ageprediction').replace(/\btest +retest\b/g,'retest').replace(/\b(\d+) *(?:channels?|ch)\b/g,'$1ch').replace(/\b(\d+) +hz\b/g,'$1hz').replace(/\b(?:eeg )?signal files?(?: documented)?\b/g,'signal').replace(/\bvascular dementia\b/g,'vad').replace(/\bparkinsons? (?:disease )?dementia\b/g,'pdd').replace(/\b(y bocs|dass 42|fog q)\b/g,x=>x.replace(' ','-')).replace(/\b(crs|alsfrs) r\b/g,'$1-r').replace(/\bclinical (scores?|assessments?|scales?)\b/g,'$1').replace(/\b(seizure|artifact|ied|spike)s? (labels?|annotations?)\b/g,'$1').replace(/\b(?:resting|rest) state\b/g,'rest').replace(/eyes? open/g,'eo').replace(/eyes? closed/g,'ec').replace(/\b(on|off|mixed) (?:medications?|meds)\b/g,(x,y)=>'med'+y).replace(/\bseizure onset zones?\b/g,'soz').replace(/\bsurgical outcomes?\b/g,'surgoutcome').replace(/\b(?:cardiac arrest|post anoxic|postanoxic|anoxic)\b/g,'cardiacarrest').replace(/\b(?:disorders? of consciousness|vegetative state|unresponsive wakefulness|minimally conscious)\b/g,'doc').split(/\s+/)
  const mod=picks('modality'),pop=picks('pop'),state=picks('state'),setting=picks('setting'),a=picks('access'),exact=index.find(o=>norm(o.r.id)===q)
  $('fields').querySelector('.tools span').textContent='Match '+$('logic').value
  const filters=advanced.map(k=>[k,picks(k)]),n=filters.flatMap(x=>x[1]).length
  $('extra').querySelector('summary').textContent='Advanced filters'+(n?' ('+n+')':'')
  renderChips()
+ for(const b of document.querySelectorAll('#quick button'))b.setAttribute('aria-pressed',String(picks(b.dataset.menu||'pop').includes(b.dataset.pop)))
  const found=[]
  leads=[]
  for(const o of index){
@@ -484,10 +595,12 @@ function draw(){
   if(missing.length)leads.push({o,missing})
   else found.push(o)
  }
- const sort=$('big').checked||words.some(w=>['large','largest'].includes(w))
+ const small=$('small').checked||words.some(w=>['small','smallest'].includes(w))
+ const sort=!small&&$('big').checked||words.some(w=>['large','largest'].includes(w))
  if(!sort&&(pop.includes(healthy)||words.some(w=>['healthy','hc','controls'].includes(w))))found.sort((x,y)=>Number(y.ref)-Number(x.ref))
  if(sort)leads.sort((x,y)=>Number(y.o.r.people||-1)-Number(x.o.r.people||-1))
  if(sort)found.sort((x,y)=>Number(y.r.people||-1)-Number(x.r.people||-1))
+ if(small)found.sort((x,y)=>bytes(x.r)-bytes(y.r))
  $('sortnote').hidden=!sort
  $('more').hidden=!leads.length
  const requested=[...new Set(leads.flatMap(l=>l.missing))].join(', ').replace('Raw documented','raw status')
@@ -496,20 +609,21 @@ function draw(){
  visible=found
  $('export').disabled=!found.length
  $('count').textContent=found.length===rows.length?rows.length+' releases':found.length+' of '+rows.length+' releases'
- $('clear').hidden=!q&&!document.querySelector('.filter input:checked')&&!$('big').checked
+ $('clear').hidden=!q&&!document.querySelector('.filter input:checked')&&!$('big').checked&&!$('small').checked
  $('apply').textContent='Show '+found.length+(found.length===1?' result':' results')
  $('note').textContent=leads.length?'':words.includes('epilepsy')?'Epilepsy cohorts only. For mixed referrals, clear the keyword and choose Clinical archives.':words.some(x=>['updrs','mmse','moca','naart','raw','seizure','artifacts'].includes(x))?'Focused search uses documented release fields only. Unconfirmed matches are excluded.':(pop.includes(archive)||words.includes('epilepsy'))&&found.some(o=>o.p.includes(archive))?'Mixed archives may include epilepsy. Counts cover all referrals. Verify diagnoses.':''
  if(!found.length&&picks('fields').includes('UPDRS III'))$('note').textContent='No matching release explicitly lists UPDRS III. Try UPDRS instead to include reports that do not specify the part.'
  let last=''
  $('list').innerHTML=found.map(o=>{const section=o.p.includes(archive)?archive:o.ref&&(pop.includes(healthy)||words.some(w=>['healthy','hc','controls'].includes(w)))?'Reference cohorts':o.r.section
- const head=!sort&&section!==last&&found.length>1?'<h2>'+esc(section)+'</h2>':''
+ const head=!sort&&!small&&section!==last&&found.length>1?'<h2>'+esc(section)+'</h2>':''
  last=section
- return head+item(o)}).join('')||'<p>No matches. '+(/matched|matching/.test(q)?'Try “healthy EO age” and compare ages manually. Individual matching needs participant data.':/external|validation/.test(q)?'Try a diagnosis and recording state such as “AD EC”. Compare overlap before external validation.':words.includes('raw')?'Raw requires explicit evidence. Remove “raw” and check processing with the provider.':'Try a shorter query like “PD EO” or “seizure detection”, or reset filters.')+'</p>'
+ return head+item(o)}).join('')||noMatch(q,words)+'<p>'+(/matched|matching/.test(q)?'Try “healthy EO age” and compare ages manually. Individual matching needs participant data.':/external|validation/.test(q)?'Try a diagnosis and recording state such as “AD EC”. Compare overlap before external validation.':words.includes('raw')?'Raw requires explicit evidence. Remove “raw” and check processing with the provider.':'Try fewer words, such as “Parkinson healthy” or “seizure detection”, or reset filters.')+'</p>'
  sync()
 }
 document.querySelector('form').oninput=draw
-$('big').onchange=draw
-$('clear').onclick=()=>{document.querySelector('form').reset();$('big').checked=false;draw();$('q').focus()}
+$('big').onchange=()=>{$('small').checked=false;draw()}
+$('small').onchange=()=>{$('big').checked=false;draw()}
+$('clear').onclick=()=>{document.querySelector('form').reset();$('big').checked=$('small').checked=false;draw();$('q').focus()}
 function sync(){
  document.body.classList.toggle('comparing',$('selectMode').getAttribute('aria-pressed')==='true')
  $('dock').hidden=!selected.size
@@ -534,6 +648,7 @@ $('candidates').onchange=$('list').onchange=e=>{
  }
  else selected.delete(id)
  sync()
+ if(e.target.checked)e.target.closest('article').scrollIntoView({block:'nearest'})
 }
 function modal(title,body){
  $('heading').textContent=title
@@ -553,6 +668,7 @@ function pairNote(data){
   if(ids.includes(x)&&ids.includes(y))notes.push(x+' + '+y+' · '+msg)
  }
  if(ids.filter(x=>/^TU[A-Z]{2} /.test(x)).length>1)notes.push(ids.filter(x=>/^TU[A-Z]{2} /.test(x)).join(' + ')+' · may share recordings.')
+ if(!notes.length)return ''
  return '<div class="notice '+(notes.length?'':'neutral')+'">'+esc(notes.join(' ')||'Check independence before pooling. Family notes can refer to releases outside this selection.')+'</div>'
 }
 function selectionWarnings(id){
@@ -572,7 +688,7 @@ function compare(){
  ['Design',r=>r.study_design.join(', ')],
  ['Age range',r=>r.age_range],['Age groups',r=>r.age_group.join(', ')],['Sex / gender',r=>r.sex_summary],
  ['Modality',r=>r.mode],['Setting',(r,o)=>o.setting==='Unclear'?'':o.setting],
- ['State / task',protocol],['Signal form',r=>r.form.filter(v=>v!==signal).join(', ')],
+ ['State / task',protocol],['Medication',r=>r.medication_state],['Signal form',r=>r.form.filter(v=>v!==signal).join(', ')],
  ['Channels',r=>r.channels],['Sampling rate',r=>r.sampling_rate],['Format',r=>r.data_format],['Standard',r=>r.standard],['Size',r=>r.size_note],
  ['Clinical fields',r=>r.fields.filter(v=>!['Age','Sex / gender','Diagnosis'].includes(v)).join(', ')],
  ['Annotations',r=>r.annotations.join(', ')],
@@ -589,11 +705,11 @@ function compare(){
  const head=data.map(({r},i)=>'<th scope=col>'+link(r.data,r.name)+'<div class=compareID>'+esc(r.id)+'</div>'+caution(r)+'<button data-index="'+i+'" aria-label="Remove '+esc(r.name)+'">Remove</button></th>').join('')
  const cells=lines.map(([k,fn])=>{
   const values=data.map(o=>fn(o.r,o))
-  if(!values.some(Boolean)&&['Related releases','Signal form','Caveats'].includes(k))return ''
+  if(!values.some(Boolean)&&k!=='Participants')return ''
   const section=['Modality','Channels','Clinical fields','Access'].includes(k)
   return '<tr'+(section?' class=section':'')+'><th scope=row>'+k+'</th>'+values.map(v=>'<td'+(v?'':' class=missing')+'>'+cellText(v)+'</td>').join('')+'</tr>'
  }).join('')
- modal('Compare releases',pairNote(data)+'<div class=pager><span>— Not reported</span>'+(data.length>1?'<span class=swipeHint>Swipe</span><button id=prev aria-label="Previous release">←</button><span id=position aria-live=polite></span><button id=next aria-label="Next release">→</button>':'')+'</div><div class=scroll style="--table-width:calc(var(--rowwidth) + '+data.length+' * var(--colwidth))" tabindex=0 role=region aria-label="Scrollable comparison"><table><thead><tr><th scope=col>Release</th>'+head+'</tr></thead><tbody>'+cells+'</tbody></table></div><div class=compareFoot><button id=chosen>Export selection</button><button id=empty>Clear comparison</button></div>')
+ modal('Compare releases',pairNote(data)+poolCheck(data)+'<div class=pager><span>— Not reported</span>'+(data.length>1?'<span class=swipeHint>Swipe</span><button id=prev aria-label="Previous release">←</button><span id=position aria-live=polite></span><button id=next aria-label="Next release">→</button>':'')+'</div><div class=scroll style="--table-width:calc(var(--rowwidth) + '+data.length+' * var(--colwidth))" tabindex=0 role=region aria-label="Scrollable comparison"><table><thead><tr><th scope=col>Release</th>'+head+'</tr></thead><tbody>'+cells+'</tbody></table></div><div class=compareFoot><button id=empty>Clear comparison</button><button id=shareSet>Share comparison</button><button id=chosen>Export selection</button></div>')
 
  const sc=$('body').querySelector('.scroll')
  if(data.length>1){
@@ -629,6 +745,7 @@ function compare(){
   new ResizeObserver(()=>{if(sc.isConnected&&sc.clientWidth)sc.onscroll()}).observe(sc)
   sc.onscroll()
  }
+ $('shareSet').onclick=()=>shareLink('Share comparison','Opens directly on these '+data.length+' releases.',address()+'&open=1')
  $('chosen').onclick=()=>download(data,true)
  $('empty').onclick=()=>{selected.clear();sync();$('dialog').close();$('q').focus()}
  for(const b of $('body').querySelectorAll('[data-index]'))b.onclick=()=>{
@@ -645,6 +762,7 @@ function address(){
  if($('toggle').getAttribute('aria-expanded')==='true')v.set('candidates','1')
  if($('logic').value==='all')v.set('logic','all')
  if($('big').checked)v.set('largest','1')
+ if($('small').checked)v.set('smallest','1')
  for(const id of selected){
   v.append('compare',id)
   for(const label of warnings.get(id)||[])v.append('check.'+id,label)
@@ -658,6 +776,7 @@ function restore(){
  $('logic').value=v.get('logic')==='all'?'all':'any'
  for(const el of $('modality').querySelectorAll('input'))if(v.getAll('state').includes(el.value))el.checked=true
  $('big').checked=v.has('largest')
+ $('small').checked=v.has('smallest')
  $('extra').open=advanced.some(k=>picks(k).length)
  selected.clear()
  warnings.clear()
@@ -670,11 +789,13 @@ function restore(){
  }
  draw()
  if(leads.length&&v.has('candidates'))toggleCandidates(true)
+ if(v.has('open')&&selected.size)compare()
 }
 window.addEventListener('hashchange',restore)
-$('share').onclick=()=>{
- modal('Share search','<p>Includes keywords, filters, sort and comparison choices. Avoid entering sensitive information.</p>'+(location.protocol==='file:'?'<p>Offline preview. This link only works at the same local path.</p>':'')+'<input readonly id=url aria-label="Search link"><button id=copy>Copy link</button><span id=copied role=status></span>')
- $('url').value=address()
+$('share').onclick=()=>shareLink('Share search','Includes keywords, filters, sort and comparison choices. Avoid entering sensitive information.',address())
+function shareLink(title,text,url){
+ modal(title,'<p>'+text+'</p>'+(location.protocol==='file:'?'<p>Offline preview. This link only works at the same local path.</p>':'')+'<input readonly id=url aria-label="Search link"><button id=copy>Copy link</button><span id=copied role=status></span>')
+ $('url').value=url
  $('url').select()
  $('copy').onclick=async()=>{
   try{await navigator.clipboard.writeText($('url').value);$('copied').textContent=' Link copied'}
@@ -688,7 +809,7 @@ function cell(v){
 }
 $('export').onclick=()=>download(visible,false)
 function download(items,chosen){
- const ds=items.map(({r,setting,p,s})=>({...r,selection_uncertainty:chosen?selectionWarnings(r.id).join(' | '):'',setting,population_filters:p,recording_filters:s,publication:r.paper?paperName(r.paper):'',reuse_titles:r.reuse.split(' | ').filter(Boolean).map(paperName),publication_doi:papers[r.paper]?.doi||'',reuse_dois:r.reuse.split(' | ').map(u=>papers[u]?.doi).filter(Boolean)}))
+ const ds=items.map(({r:{group_type,medication,script_route,...r},setting,p,s})=>({...r,comparison_group:group_type.join(' | '),download_script:script_route[0],selection_uncertainty:chosen?selectionWarnings(r.id).join(' | '):'',setting,population_filters:p,recording_filters:s,publication:r.paper?paperName(r.paper):'',reuse_titles:r.reuse.split(' | ').filter(Boolean).map(paperName),publication_doi:papers[r.paper]?.doi||'',reuse_dois:r.reuse.split(' | ').map(u=>papers[u]?.doi).filter(Boolean)}))
  if(!ds.length)return
  const csv=[Object.keys(ds[0]),...ds.map(Object.values)].map(row=>row.map(cell).join(',')).join('\r\n')
  const a=document.createElement('a')
@@ -718,12 +839,26 @@ function setFilters(on){
  if(!on)closeFilters()
 }
 $('filterBtn').onclick=()=>setFilters($('filterBody').hidden)
+for(const b of document.querySelectorAll('#quick button'))b.onclick=()=>{
+ const box=[...$(b.dataset.menu||'pop').querySelectorAll('.choices input')].find(i=>i.value===b.dataset.pop)
+ box.checked=!box.checked
+ draw()
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-go]')
+ if(!b)return
+ document.querySelector('form').reset()
+ $('q').value=b.dataset.go
+ draw()
+ scrollTo(0,0)
+ $('q').focus()
+})
 $('apply').onclick=()=>{setFilters(false);$('filterBtn').focus()}
 $('about').onclick=()=>modal('About EEG Data Finder',$('info').innerHTML.replace('id="coverage"','class="totals"'))
 $('selectMode').onclick=()=>{
  const active=$('selectMode').getAttribute('aria-pressed')!=='true'
  $('selectMode').setAttribute('aria-pressed',String(active))
- $('selectMode').textContent=active?'Done':'Select multiple'
+ $('selectMode').textContent=active?'Done':'Compare'
  sync()
 }
 document.addEventListener('click',e=>{

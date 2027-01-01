@@ -23,7 +23,7 @@ with sync_playwright() as p:
   if os.getenv('SCREENSHOTS'):t.screenshot(path=f'shots/home{w}.png')
   assert t.is_hidden('#clear')
   t.click('#about')
-  assert 'v8.3' in t.inner_text('#body')
+  assert '8.4' in t.inner_text('#body')
   t.keyboard.press('Escape')
   for i,n in enumerate([1,3,1,14]):
    t.click('#filterBtn')
@@ -31,6 +31,41 @@ with sync_playwright() as p:
    if i==2 and w<600:t.click('#advance')
    t.locator('.examples button').nth(i).click()
    assert len(ids())==n
+  for q,text in [('alzhiemer','Did you mean'),('lewy body','No listed release documents'),('ds007526','not in this catalog')]:
+   t.fill('#q',q)
+   assert text in t.inner_text('#list'),q
+   check()
+  t.fill('#q','alzhiemer')
+  t.click('#list .jump')
+  assert ids() and t.input_value('#q')=='alzheimer'
+  t.fill('#q','')
+  t.click('#quick button')
+  assert 0<len(ids())<136 and t.get_attribute('#quick button','aria-pressed')=='true'
+  t.click('#clear')
+  assert t.get_attribute('#quick button','aria-pressed')=='false'
+  t.fill('#q','ds004584')
+  assert 'ds004574' in t.inner_text('.footnote')
+  t.locator('.footnote .jump').first.click()
+  assert ids()==['ds004574']
+  assert t.evaluate("rows.filter(r=>Object.hasOwn(routes,r.id)).every(r=>r.size_note)")
+  for q,inside in [('frontotemporal dementia','ds004504'),('mild cognitive impairment','CAUEEG'),('off medication','FoG-Xuanwu'),('mixed medication','OSF PEHJ9'),('coma','PhysioNet i-care 2.1'),('seizure onset zone surgical outcome','ds004100'),('parkinson controls','PRED d013')]:
+   t.fill('#q',q)
+   assert inside in ids(),(q,ids())
+   check()
+  t.fill('#q','')
+  a=t.evaluate("(()=>{const f=x=>rows.find(r=>r.id===x);return [chain(f('PRED d014'),f('ds004584'))?.id,chain(f('ds002778'),f('ds003490'))?.id]})()")
+  assert a==['ds004579',None],a
+  t.click('#quick [data-pop=Parkinsonism]')
+  n=len(ids())
+  t.click('#quick [data-menu]')
+  assert 0<len(ids())<n
+  t.click('#clear')
+  t.click('#options summary')
+  t.check('#small')
+  sizes=t.evaluate("visible.map(o=>bytes(o.r))")
+  assert sizes[:5]==sorted(sizes)[:5] and sizes[0]<1000
+  t.click('#clear')
+  t.keyboard.press('Escape')
   t.fill('#q','EO')
   assert t.evaluate("leads.some(z=>z.o.r.id==='CAUEEG')") and 'CAUEEG' not in ids()
   t.fill('#q','PD healthy EO')
@@ -70,7 +105,8 @@ with sync_playwright() as p:
   choose('state',['EO rest'])
   assert 'ds004584' in ids()
   t.click('#extra summary')
-  t.click('#apply')
+  if w<761:t.click('#apply')
+  else:t.click('#filterBtn')
   t.evaluate('scrollTo(0,0)')
   t.locator('#filterBtn').blur()
   if os.getenv('SCREENSHOTS'):t.screenshot(path=f'shots/results{w}.png')
@@ -100,7 +136,8 @@ with sync_playwright() as p:
    check()
    if x=='ds003490':
     t.click('#compare')
-    assert '134 metadata keys' not in t.inner_text('.notice')
+    assert t.locator('.notice').count()==0
+    assert 'ds004584 + ds003490' not in t.inner_text('.pool') and 'Recording condition' in t.locator('.pool').text_content()
     t.keyboard.press('Escape')
   t.click('#compare')
   assert '134 metadata keys' in t.inner_text('.notice')

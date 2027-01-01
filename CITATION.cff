@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use EEG Data Finder, please cite it together with the original datasets and their papers."
+type: software
+title: "EEG Data Finder"
+version: "8.4"
+authors:
+  - family-names: Vered
+    given-names: Daniel
+    affiliation: "BEE-Lab, Tel Aviv Sourasky Medical Center"
+url: "https://bee-l.github.io/eeg-data-finder/"
+repository-code: "https://github.com/BEE-L/eeg-data-finder"

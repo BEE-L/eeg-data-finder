@@ -1,3 +1,13 @@
+# Current release · 8.4
+
+136 listed releases, 116 public and 20 controlled. smoke.py passes in Chromium at 1280, 390 and 320 CSS pixels. Sizes come from file sizes recorded in the official GitHub mirrors at the pinned version. Medication states were taken from existing registry text. Five simulated users (AI agents, not people) tried a preview of this version and their findings informed it.
+
+Not tested for 8.4: a complete download with the generated script, Safari, Firefox, a physical phone or a screen reader. 70 listed releases still have a paper check marked as pending, 12 provider links refused the earlier automated check and 40 returned only a portal page.
+
+The report below describes version 7.2 and is kept as a record.
+
+---
+
 # EEG Data Finder 7.2 · QA and evidence
 
 Version 7.2 includes the white checkbox treatment and streamlined filters. This report records pre-release verification. Open index.html for a local copy. The two independent missing-data handoffs are integrated below.

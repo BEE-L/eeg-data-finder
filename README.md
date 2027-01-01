@@ -33,7 +33,7 @@ Search by dataset, diagnosis or clinical measure, then open **Filters** to combi
 
 Try `PD EO UPDRS`, `raw clinical iEEG`, `healthy eyes open age`, `AD MCI` or `DBS`. No download or account is needed to browse the catalog. Individual data providers may require access approval.
 
-Compare up to four releases across searches. The **•••** menu offers sorting, sharing and CSV export. Share search preserves the current choices. Export CSV includes exact matches only. Unconfirmed candidates are shown separately. Local links require the same file path.
+Compare up to four releases across searches. The comparison includes a pooling check for documented shared participants, recording condition, channels, sampling rate and medication state. The **Sort & export** menu offers sorting, sharing and CSV export. Share search preserves the current choices. Export CSV includes exact matches only. Unconfirmed candidates are shown separately. Local links require the same file path.
 
 ## A note on the data
 
@@ -47,6 +47,8 @@ This repository contains the source code for EEG Data Finder and the curated dat
 
 ## Help improve the catalog
 
+Use the dataset form under **Issues**, or email. To cite the catalog, see [CITATION.cff](CITATION.cff).
+
 Know a relevant dataset, spotted a correction, or have a suggestion? I'd love to hear from you.
 
 **Daniel Vered** · Data Scientist  
@@ -57,5 +59,5 @@ Built in collaboration with OpenAI Codex.
 
 ---
 
-<sub>Release: v8.3 · [Changelog](CHANGELOG.md) · [Maintenance and updates](MAINTENANCE.md)</sub>
+<sub>Release: v8.4 · [Changelog](CHANGELOG.md) · [Maintenance and updates](MAINTENANCE.md)</sub>
 

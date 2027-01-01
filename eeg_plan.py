@@ -276,7 +276,7 @@ def run(plan,args=None):
         if table(r):
             print('   Includes public participants.tsv. May contain pseudonymized clinical data. Check provider terms.')
         if r['mode']=='recordings':
-            print('   Total size unknown. Check free space before confirming.')
+            print('   Size not calculated here. The catalog lists the full release size. Check free space first.')
         if r['mode']=='recordings' and k.startswith('ds'):
             print('   Annex files: snapshot version and byte count only. Resume checks local SHA-256 receipts, not provider digests.')
     print('Use a private local directory. Existing files will never be overwritten.')

@@ -1,0 +1,27 @@
+name: Suggest or correct a dataset
+description: Add a clinical EEG dataset or report an error in a listing
+title: "[Dataset] "
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type
+      options: [New dataset, Correction, Broken link, Overlap between datasets]
+    validations: {required: true}
+  - type: input
+    id: link
+    attributes:
+      label: Dataset ID or provider link
+      placeholder: ds002778 or https://...
+    validations: {required: true}
+  - type: textarea
+    id: details
+    attributes:
+      label: What should be added or changed?
+    validations: {required: true}
+  - type: input
+    id: evidence
+    attributes:
+      label: Source that supports it
+      description: Provider page, README or paper. Please do not post participant-level data.
+    validations: {required: true}

@@ -1,3 +1,15 @@
+# 8.4
+
+- Renamed Download to Get script. The dialog shows size, preview and download commands, and warns when the participant table is left out.
+- Added release sizes for every dataset with a download script, team credits for 25 releases, PD medication state for eight releases and data owner requests for two.
+- Tagged seizure onset zone labels in ds004100 and ds003876 after checking their channel tables.
+- Overlapping releases are named and linked on each card. Cards also say when overlap was not assessed.
+- Comparison has a pooling check, including indirect overlap through a third release, and a link that opens the comparison directly.
+- Search handles typos, full disease names, medication state, coma and seizure onset terms. Empty results explain which term failed.
+- Added population shortcuts, filters for comparison group, medication state and download route, and sorting by download size.
+- Added inclusion scope, abbreviations and citation to About, plus CITATION.cff and an issue form.
+- Larger touch targets, stronger focus outlines and clearer section headings.
+
 # Download button and neurology scope
 
 - Open a single supported release’s download plan directly from its Download button.
