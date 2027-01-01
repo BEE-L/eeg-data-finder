@@ -661,3 +661,54 @@ dialog:has(#plan) #heading{font-size:23px}
 #tableOption{margin:10px 0}
 #tableOption label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
 #tableOption small{margin:3px 0 0 28px}
+
+/* Single-release plans leave the batch selection untouched. */
+.visit .singlePlan{font-size:15px;font-weight:500;color:#435d6a;padding:6px 0;min-height:36px}
+.visit .singlePlan:hover{text-decoration:underline}
+.visit:has(.singlePlan) span{order:1}
+.visit .singlePlan{order:2}
+.bar #selectMode{font-weight:600;color:#006b65}
+dialog[open]:has(#plan){display:flex;flex-direction:column;overflow:hidden}
+dialog:has(#plan) .line{flex:none}
+dialog:has(#plan) #body,#plan{display:flex;flex-direction:column;min-height:0}
+#plan{padding:0}
+.planContent{min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 20px 5px;scroll-padding:8px}
+.planFoot{flex:none;display:flex;align-items:center;gap:8px;justify-content:space-between;padding:10px 20px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid #dce5e8;background:white}
+#plan #savePlan{width:auto;flex:none;margin:0;padding:10px 16px}
+#planCount{margin:0}
+#plan .planRow{padding:8px 0}
+#plan fieldset{margin-top:12px}
+#plan .planOption{padding:8px 10px;margin-bottom:6px}
+#tableOption{margin:0 0 10px}
+#tableOption label{min-height:36px}
+#tableOption small{margin-top:0}
+#plan #os{width:135px}
+#plan .planCmd{margin:6px 0;display:flex;align-items:center;justify-content:space-between}
+#plan summary{min-height:44px}
+@media(max-width:760px){
+ .visit .singlePlan{min-height:44px;order:0}
+ .visit:has(.singlePlan) span{margin-right:auto}
+ .planContent{padding:0 16px 4px}
+ .planFoot{padding-inline:16px}
+}
+@media(max-width:410px){
+ .bar:has(#clear:not([hidden])) #count{font-size:14px}
+ .bar #selectMode{font-size:14px}
+ .bar{column-gap:9px}
+}
+@media(max-width:365px){
+ .visit{gap:6px}
+ .visit .singlePlan{font-size:14px}
+ #plan #savePlan{font-size:15px;padding-inline:10px}
+ .planFoot,.planContent{padding-inline:12px}
+ #plan .planRow{flex-wrap:nowrap;gap:8px}
+ #plan .planCmd{padding-inline:5px}
+ #plan .planCmd code{font-size:13px}
+ #plan #copyCmd{font-size:14px}
+}
+
+@media(max-width:375px){
+ .bar:has(#clear:not([hidden])){display:grid;grid-template-columns:1fr auto;row-gap:0;justify-items:start}
+ .bar #count{grid-column:auto}
+ .bar #options,.bar #clear{justify-self:end}
+}

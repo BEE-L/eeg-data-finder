@@ -374,7 +374,9 @@ function item({r,setting}){
  const title=r.name.replace(' (HEEDB, 2025 snapshot)',' (HEEDB)')
  const sample=count+(r.id==='HEEDB 4.1'?' in 2025':'')
  return '<article data-id="'+esc(r.id)+'"><div class=essentials><h3>'+esc(title)+'</h3><p class=population>'+esc([sample,population].filter(Boolean).join(' · '))+'</p><p class=recording>'+esc(recording)+'</p></div>'+
- '<div class=visit>'+link(r.data,'Open dataset').replace('<a ','<a aria-label="Open dataset · '+esc(r.name)+'" ')+'<span>'+access+'</span></div>'+
+ '<div class=visit>'+link(r.data,'Open dataset').replace('<a ','<a aria-label="Open dataset · '+esc(r.name)+'" ')+
+ (r.access==='public'&&Object.hasOwn(routes,r.id)?'<button class="singlePlan" type="button" aria-haspopup="dialog" aria-label="Download · '+esc(r.name)+'">Download</button>':'')+
+ '<span>'+access+'</span></div>'+
  '<div class=expand>'+detail(r,setting).replace('<summary>Details</summary>','<summary aria-label="Details for '+esc(title)+'">Details</summary>')+
  (caution?'<span class=footnote>'+esc(caution)+'</span>':'')+pick+'</div></article>'
 }
@@ -721,7 +723,7 @@ $('about').onclick=()=>modal('About EEG Data Finder',$('info').innerHTML.replace
 $('selectMode').onclick=()=>{
  const active=$('selectMode').getAttribute('aria-pressed')!=='true'
  $('selectMode').setAttribute('aria-pressed',String(active))
- $('selectMode').textContent=active?'Done':'Select'
+ $('selectMode').textContent=active?'Done':'Select multiple'
  sync()
 }
 document.addEventListener('click',e=>{
