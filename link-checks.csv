@@ -416,3 +416,7 @@ nm000443,data,https://nemar.org/dataset/nm000443,Page returned
 nm000399,data,https://nemar.org/dataset/nm000399,Page returned
 nm000401,data,https://nemar.org/dataset/nm000401,Page returned
 ds007445,data,https://github.com/OpenNeuroDatasets/ds007445,URL format only
+ds003775,data,https://openneuro.org/datasets/ds003775/versions/1.2.1,Provider documentation returned
+CHBMP,data,https://portal.conp.ca/dataset?id=projects%2FCHBMP,Provider documentation returned
+EEGCAP,data,https://doi.org/10.18710/KQIA63,Provider documentation returned
+MINDMAP,data,https://doi.org/10.18710/D5IO4R,Provider documentation returned

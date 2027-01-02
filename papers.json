@@ -1364,5 +1364,37 @@
     "authors": "Peterson, S. M., Singh, S. H., Dichter, B., et al.",
     "journal": "Scientific Data",
     "source": "https://doi.org/10.1038/s41597-022-01280-y"
+  },
+  "https://doi.org/10.1016/j.dib.2022.108647": {
+    "title": "BIDS-structured resting-state electroencephalography (EEG) data extracted from an experimental paradigm",
+    "year": "2022",
+    "authors": "Hatlestad-Hall, C., Rygvold, T. W., Andersson, S.",
+    "journal": "Data in Brief",
+    "doi": "10.1016/j.dib.2022.108647",
+    "source": "https://doi.org/10.1016/j.dib.2022.108647"
+  },
+  "https://doi.org/10.1038/s41597-021-00829-7": {
+    "title": "The Cuban Human Brain Mapping Project, a young and middle age population-based EEG, MRI, and cognition dataset",
+    "year": "2021",
+    "authors": "Valdes-Sosa, P. A., et al.",
+    "journal": "Scientific Data",
+    "doi": "10.1038/s41597-021-00829-7",
+    "source": "https://doi.org/10.1038/s41597-021-00829-7"
+  },
+  "https://doi.org/10.1016/j.neurobiolaging.2024.04.009": {
+    "title": "Degree of multilingual engagement modulates resting state oscillatory activity across the lifespan",
+    "year": "2024",
+    "authors": "Voits, T., et al.",
+    "journal": "Neurobiology of Aging",
+    "doi": "10.1016/j.neurobiolaging.2024.04.009",
+    "source": "https://doi.org/10.1016/j.neurobiolaging.2024.04.009"
+  },
+  "https://doi.org/10.1016/j.neuroimage.2025.121312": {
+    "title": "Flanking age: Multilingualism and its role in shaping cognitive decline and neural dynamics",
+    "year": "2025",
+    "authors": "Elin, K., Gallo, F., Gabrielsen, A., Voits, T., Rothman, J., DeLuca, V.",
+    "journal": "NeuroImage",
+    "doi": "10.1016/j.neuroimage.2025.121312",
+    "source": "https://doi.org/10.1016/j.neuroimage.2025.121312"
   }
 }

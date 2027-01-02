@@ -8,7 +8,7 @@
 
 A lightweight web application for discovering publicly available EEG and related neurophysiology datasets for clinical neuroscience research.
 
-**136 dataset releases** &nbsp;·&nbsp; **116 open routes** &nbsp;·&nbsp; **20 controlled-access routes**
+**140 dataset releases** &nbsp;·&nbsp; **119 open routes** &nbsp;·&nbsp; **21 controlled-access routes**
 
 **[Visit EEG Data Finder](https://bee-l.github.io/eeg-data-finder/)** · [Dataset registry](datasets.csv) · [Maintenance guide](MAINTENANCE.md)
 
@@ -67,5 +67,5 @@ Built in collaboration with OpenAI Codex.
 
 ---
 
-<sub>Release: v8.4 · [Changelog](CHANGELOG.md) · [Maintenance and updates](MAINTENANCE.md)</sub>
+<sub>Release: v8.5 · [Changelog](CHANGELOG.md) · [Maintenance and updates](MAINTENANCE.md)</sub>
 

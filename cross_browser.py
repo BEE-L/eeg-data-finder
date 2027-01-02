@@ -43,12 +43,12 @@ def fits():assert js('return document.documentElement.scrollWidth<=innerWidth+1'
 def clean():
  e=js('return window.__errors');assert not e,e
 def suite(label):
- wait(lambda:len(ids())==136);fits()
+ wait(lambda:len(ids())==140);fits()
  for q,n in [('parkinsons eyes closed','ds003490'),('frontotemporal dementia','ds004504'),('off medication','nm001511'),('coma','I-CARE 2.0'),('ds002778','ds002778')]:
   query(q);assert n in ids(),(q,ids());fits()
  query('alzhiemer');assert 'Did you mean' in text('#list');click('#list .jump');assert ids()
  query('lewy body');assert 'No listed release documents' in text('#list')
- click('#clear');assert len(ids())==136
+ click('#clear');assert len(ids())==140
  click('#quick [data-pop=Parkinsonism]');n=len(ids());click('#quick [data-menu]');assert 0<len(ids())<n
  click('#filterBtn');click('#modality summary');js('document.querySelector("#modality input[value=\\"Scalp EEG\\"]").click()');assert ids();fits()
  click('#clear');click('#filterBtn')

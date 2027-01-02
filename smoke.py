@@ -15,7 +15,7 @@ with sync_playwright() as p:
    assert not errors,errors
    assert t.evaluate('document.documentElement.scrollWidth<=innerWidth')
   def ids():return t.locator('#list article').evaluate_all('xs=>xs.map(x=>x.dataset.id)')
-  assert len(ids())==136
+  assert len(ids())==140
   check()
   rect=t.locator('#list article').first.bounding_box()
   print('First card top and height',rect['y'],rect['height'])
@@ -23,9 +23,9 @@ with sync_playwright() as p:
   if os.getenv('SCREENSHOTS'):t.screenshot(path=f'shots/home{w}.png')
   assert t.is_hidden('#clear')
   t.click('#about')
-  assert '8.4' in t.inner_text('#body')
+  assert '8.5' in t.inner_text('#body')
   t.keyboard.press('Escape')
-  for i,n in enumerate([1,3,1,14]):
+  for i,n in enumerate([1,3,2,14]):
    t.click('#filterBtn')
    if not t.is_visible('.examples'):t.click('#samples summary')
    if i==2 and w<600:t.click('#advance')
@@ -35,12 +35,21 @@ with sync_playwright() as p:
    t.fill('#q',q)
    assert text in t.inner_text('#list'),q
    check()
+  # Verify each newly curated aging dataset has a searchable card, details, and exact provider link.
+  for key in ('ds003775','CHBMP','EEGCAP','MINDMAP'):
+   t.fill('#q',key)
+   card=t.locator(f'#list article[data-id="{key}"]')
+   assert card.count()==1 and card.is_visible(),key
+   assert card.locator('a[aria-label^="Open dataset"]').get_attribute('href')==t.evaluate('(key)=>rows.find(r=>r.id===key).data',key)
+   card.locator('summary').click()
+   assert card.locator('details').first.evaluate('(d)=>d.open'),key
+   check()
   t.fill('#q','alzhiemer')
   t.click('#list .jump')
   assert ids() and t.input_value('#q')=='alzheimer'
   t.fill('#q','')
   t.click('#quick button')
-  assert 0<len(ids())<136 and t.get_attribute('#quick button','aria-pressed')=='true'
+  assert 0<len(ids())<140 and t.get_attribute('#quick button','aria-pressed')=='true'
   t.click('#clear')
   assert t.get_attribute('#quick button','aria-pressed')=='false'
   t.fill('#q','ds004584')
@@ -86,7 +95,7 @@ with sync_playwright() as p:
    if w==1280:print(q,len(hits),hits[:2])
    if q=='age prediction':assert t.is_visible('#more')
    if q=='AD vs MCI public':assert t.evaluate("visible.every(({r})=>r.diagnosis.includes('MCI')&&r.diagnosis.includes('Alzheimer disease')&&r.access==='public')")
-   if q=='EEG test-retest age':assert hits==['ds007176']
+   if q=='EEG test-retest age':assert set(hits)=={'ds007176','ds003775'}
    if q=='rest':assert 'nm001476' not in hits and 'CAUEEG' not in hits
    if q=='PD healthy EO':assert 'TDBRAIN syn25671079' not in hits
    if q in ('xxxxzzz','age prediction','sleep staging'):assert not hits
