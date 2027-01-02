@@ -1,8 +1,19 @@
-# QA · version 8.4
+# QA · version 8.5
 
-Reviewed 2027-01-01. 136 listed releases, 116 public and 20 controlled. 74 have a download script.
+Catalog updated 2027-01-02: 140 listed releases, 119 public and 21 controlled. 74 have a download script. Prior full interface and download review: 2027-01-01 (v8.4).
 
-## Interface tests
+## 2027-01-02 healthy aging reference additions
+
+- SRM ds003775 v1.2.1: tagged tree contains 153 raw EDF paths from 111 IDs (111 first visits, 42 second visits); all 111 participant-table ages and sexes present. NEMAR mirror not added separately.
+- CHBMP: CONP portal lists 282 parent-cohort participants and registered CC BY-NC-SA access; CONP Git tree has 250 unique EEG EDF IDs. Age/clinical fields described for the parent cohort; actual EEG-subset linkage is unverified.
+- EEGCAP (DOI 10.18710/KQIA63) v1: official Dataverse file inventory, 129 unique EEG IDs, 128 complete EC-rest triplets, 255 total EEG recordings; source reports 129 people.
+- MINDMAP (DOI 10.18710/D5IO4R) v1: 91 unique EEG IDs, 91 complete EC-rest triplets, 260 total EEG recordings; source reports 93.
+- For the two Dataverse releases, README and one BrainVision header each confirm EC protocol and 35 signals in the inspected header, sampling interval 2000 microseconds (500 Hz); the EEGCAP BIDS JSON reports 512 Hz. Use individual headers for sampling. Questionnaire Q2/Q3/Q4/Q6 age/gender/education/handedness mapping checked against distributed column headers; values and completeness not audited. No matching resting EEG file IDs between releases; independent participants not established (same group and linked papers). All counts are file inventory evidence, not waveform QA.
+- LIFE-Adult and Stockton not listed in this update: no specific publicly released EEG file inventory or confirmed direct release; LIFE-Adult institutional project applications are possible, but the specific article says authors lack permission to share. CHBMP's registered access is a documented release.
+- No new download scripts were enabled. Existing 74 inventories and routes are unchanged.
+- Rebuilt static HTML and ran Chromium smoke tests at 1280, 390 and 320 px, including search, source links, details for all four new releases, existing filters and download flows. All passed. The 12 download unit tests passed. Firefox/WebKit, physical devices and full recording downloads were not rerun for this data-only update.
+
+## Interface tests (v8.4 baseline)
 
 | Engine | Widths | Result |
 |---|---|---|

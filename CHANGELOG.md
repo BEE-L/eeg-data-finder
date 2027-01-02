@@ -1,3 +1,9 @@
+# 8.5
+
+- Added SRM Oslo, CHBMP, EEGCAP and MINDMAP as additional aging references, with source-specific count and access caveats. Potential EEGCAP/MINDMAP overlap remains unassessed beyond file-ID comparison.
+- Registry now lists 140 releases (119 public and 21 controlled). The download-script inventory is unchanged.
+- Updated source verification and QA notes. No interface redesign or other existing registry changes.
+
 # 8.4
 
 - Download script replaces Download. The dialog states that the default command is a dry run, that metadata is the default package, and how large the recordings package is.

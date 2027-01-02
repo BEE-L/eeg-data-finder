@@ -24,7 +24,7 @@ with sync_playwright() as p:
   def names():return set(t.locator('h3').all_text_contents())
   def reset():
    tap(t.locator('#clear'))
-   assert t.locator('article').count()==136
+   assert t.locator('article').count()==140
   def check(id):
    item=t.locator('article').filter(has_text=id).first
    tap(item.locator('summary'))
@@ -32,8 +32,8 @@ with sync_playwright() as p:
    assert item.locator('a').first.get_attribute('href').startswith('http')
    tap(item.locator('summary'))
   reset()
-  assert t.locator('article .origin').count()==136 and t.locator('article dt').count()==544
-  assert t.locator('article .line a').count()==136
+  assert t.locator('article .origin').count()==140 and t.locator('article dt').count()==560
+  assert t.locator('article .line a').count()==140
   assert t.evaluate("Array.from(document.querySelectorAll('article a')).every(a=>/^https?:/.test(a.href))")
   assert t.locator('footer a').first.get_attribute('href')=='mailto:vereddan@tlvmc.gov.il'
   assert t.locator('footer a').first.inner_text()=='vereddan@tlvmc.gov.il'
@@ -235,7 +235,7 @@ with sync_playwright() as p:
   t.goto(url)
   assert ids()==expected
   query('doesnotexist')
-  assert t.is_disabled('#export') and t.inner_text('#count')=='Showing 0 of 136 datasets'
+  assert t.is_disabled('#export') and t.inner_text('#count')=='Showing 0 of 140 datasets'
   reset()
   fit()
   print('Workflow passed',w,len(data),'exported')
@@ -264,7 +264,7 @@ with sync_playwright() as p:
    assert ids()==[one]
    t.locator('#toggle').press('Enter')
    assert t.locator('#candidates article').count()==n
-   assert t.locator('#list article').count()==1 and 'Showing 1 of 136' in t.inner_text('#count')
+   assert t.locator('#list article').count()==1 and 'Showing 1 of 140' in t.inner_text('#count')
    assert not t.locator('#candidates article[data-id="nm000463"]').count()
    tap(t.locator('#candidates article[data-id="'+lead+'"] .pick'))
    tap(t.locator('#list .pick'))
